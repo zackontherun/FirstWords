@@ -38,27 +38,33 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 <body>
 
 <style>
-header{background:var(--sun);padding-block:12px 14px}
+header{background:var(--sun);padding-block:12px 4px}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .who svg{width:clamp(74px,13vw,124px);display:block;transform-origin:50% 100%}
 .yay{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-14px) rotate(-5deg)}}
 h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 #sub{margin-top:2px;font-weight:600}
-.bub{position:relative;background:var(--card);border-radius:20px;padding:10px;margin-top:10px;max-width:640px;display:grid;gap:8px}
+.bub{position:relative;background:var(--card);border-radius:20px;padding:8px;max-width:640px;display:grid;gap:8px}
 .bub::before{content:"";position:absolute;left:34px;top:-12px;border:solid transparent;border-width:0 5px 13px 18px;border-bottom-color:var(--card)}
-#ad{display:flex;flex-wrap:wrap;gap:8px}#ad p{flex:1 0 100%;font-weight:600;padding-inline:4px}#ad button{flex:1 1 auto;padding:8px 5px}
+/* The field and the tabs stay in reach however long the album gets */
+#bar{position:sticky;top:0;z-index:3;background:var(--sun)}#bar>.in:first-child{padding-block:12px 10px}
+@media(max-height:480px){#bar{position:static}}
+.srt #f{visibility:hidden;position:absolute}.srt #bar>.in:first-child{padding:0}
+.qw{position:relative}#qx{position:absolute;right:2px;top:2px;width:44px;padding:0;font:600 26px/1 var(--disp);color:var(--soft)}#q{padding-right:48px}
+#hits{display:flex;flex-wrap:wrap;gap:8px;max-height:158px;overflow:auto;padding:2px}#hits p{flex:1 0 100%;font-weight:600;padding-inline:2px}
+#hits button{padding:5px 13px;font:800 18px/1.15 var(--disp);border-radius:13px}#hits small{display:block;font:600 14px/1.2 "Nunito Sans",sans-serif}
+#ad{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ad p,#ad [data-asnew]{grid-column:1/-1}#ad p{font-weight:600;padding-inline:4px}#ad button{padding:8px 5px}
 #q{font:600 21px var(--disp);border-color:transparent;background:light-dark(#f6f1e8,#322a3e)}
-#ms{max-width:640px;margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+#ms{max-width:420px;margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 #ms p{font-weight:600;font-size:15px;line-height:1.3}
 #ms div div{height:13px;margin-top:4px;border-radius:7px;background:light-dark(#fff9,#0006);overflow:hidden}#ms i{display:block;height:100%;border-radius:7px;background:#e8483b;transition:width .6s}
-#ms span{display:grid;place-items:center;width:46px;height:46px;padding-top:3px;font:800 17px var(--disp);background:#d63a2e;color:#fff;clip-path:polygon(50% 0,61% 13%,78% 7%,81% 24%,98% 27%,90% 43%,100% 57%,85% 66%,85% 84%,67% 82%,58% 98%,45% 87%,29% 95%,24% 78%,6% 76%,12% 59%,0 47%,14% 36%,11% 19%,29% 19%,36% 3%)}
-#ms span:last-child{background:var(--card);color:var(--ink)}
+#ms span{display:grid;place-items:center;width:46px;height:46px;padding-top:3px;font:800 17px var(--disp);background:var(--card);color:var(--ink);clip-path:polygon(50% 0,61% 13%,78% 7%,81% 24%,98% 27%,90% 43%,100% 57%,85% 66%,85% 84%,67% 82%,58% 98%,45% 87%,29% 95%,24% 78%,6% 76%,12% 59%,0 47%,14% 36%,11% 19%,29% 19%,36% 3%)}
 /* Messages float above the bottom edge, and above the phone's keyboard, so they show wherever you are on the page */
 #toast{position:fixed;z-index:8;left:50%;bottom:calc(var(--kb,0px) + 14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100vw - 24px));padding:10px 10px 10px 18px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 6px 24px #0006;animation:up .25s}
 @keyframes up{from{transform:translate(-50%,20px);opacity:0}}
 .srt #toast{bottom:calc(var(--kb,0px) + 92px)}
-#toast div{display:flex;align-items:center;gap:8px;min-height:44px}#toast span{flex:1}
-#toast button{color:inherit;font-weight:700}#toast [data-undo]{text-decoration:underline}
+#toast div{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:44px}#toast span{flex:1 1 9em}#toast div button{padding-inline:12px}
+#toast button{color:inherit;font-weight:700}#toast div button{text-decoration:underline}
 #toast form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:4px 0 2px -8px}#toast input{color:var(--ink)}#toast form button{border:2px solid currentColor}
 </style>
 <header><div class="in">
@@ -73,28 +79,43 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
       <circle cx="37" cy="87" r="9" fill="#f29a86" opacity=".75"/><circle cx="112" cy="87" r="9" fill="#e88a76" opacity=".75"/>
       <path d="M58 86h33c1 17-7 25-17 25S57 103 58 86z" fill="#7c2018"/><path d="M66 106c5-6 13-6 18 0-5 6-13 6-18 0z" fill="#f0766b"/><path d="M69 86h12v5H69z" fill="#fff"/>
     </svg>
-    <div><h1 id="h">First words</h1><p id="sub">Opening the album…</p></div>
+    <div><h1 id="h">First words</h1><p id="sub">Opening the album…</p>
+      <div id="ms" role="img" hidden><div><p id="say"></p><div><i></i></div></div><span></span></div></div>
   </div>
-  <form class="bub" id="f" autocomplete="off" hidden><input id="q" aria-label="New word" placeholder="New word" maxlength="40" enterkeyhint="done">
-    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><button type="button" class="go" data-add="says">Uses</button><button type="button" class="go" data-add="copies">Repeats</button><button type="button" class="go" data-add="understands">Understands</button></div></form>
-  <div id="ms" role="img" hidden><span></span><div><p id="say"></p><div><i></i></div></div><span></span></div>
 </div></header>
+<div id="bar"><div class="in">
+  <form class="bub" id="f" role="search" autocomplete="off" hidden><div class="qw"><input id="q" aria-label="Find or add a word" placeholder="Find or add a word" maxlength="40" enterkeyhint="search" autocapitalize="none"><button type="button" id="qx" aria-label="Clear" hidden>×</button></div>
+    <div id="hits" role="group" aria-label="Words already in the album" hidden></div>
+    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><button type="button" class="go" data-add="says">Uses it</button><button type="button" class="go" data-add="copies">Repeats it</button><button type="button" class="go" data-add="understands">Understands it</button><button type="button" class="go" data-add="working">Working on it</button><button type="button" class="ln" data-asnew hidden></button></div></form>
+</div>
+<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Changes are locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
+</div>
 <div id="toast" role="status" hidden></div>
 
 <style>
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line)}
+nav{background:var(--bg);border-bottom:2px solid var(--line)}
 nav .in{display:flex;gap:6px}
 nav a{padding:12px 14px 9px;min-height:50px;color:var(--soft);text-decoration:none;font:600 20px/1.4 var(--disp);border-bottom:4px solid transparent}
 #lk{margin-left:auto;align-self:center;width:48px;padding:0;display:grid;place-items:center}
 #lk svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#lk rect{fill:light-dark(#ffcf33,#6a5410)}
 nav a[aria-current]{color:var(--ink);border-color:var(--go)}
 main{padding-block:20px 110px}
-#v-words{scroll-margin-top:72px}
+#v-words{scroll-margin-top:66px}
 .sec{margin-bottom:34px}.sec h2{font-size:clamp(21px,5.8vw,28px)}.sec p{color:var(--soft);margin:2px 0 12px}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}.sh button{flex:none;padding:6px 12px;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
-.st.copies{background:light-dark(color-mix(in srgb,var(--c) 28%,#fff),color-mix(in srgb,var(--c) 14%,#191420));border:3px dashed var(--c);border-color:light-dark(color-mix(in srgb,var(--c) 70%,#241a10),var(--c));color:var(--ink);box-shadow:none}
-.st.understands,.st.working{background:none;border:3px solid var(--line);color:var(--ink);box-shadow:none}.st.working{color:var(--soft)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.fl button{display:flex;align-items:center;gap:7px;padding:6px 13px;border:2px solid var(--line);font-weight:600;font-size:16px}
+.fl b{font:800 18px/1 var(--disp)}.fl [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fl i{width:16px;height:16px;border-radius:5px;background:var(--ink);opacity:.9}.fl [aria-pressed=true] i{background:var(--bg)}.fl .gesture{border-radius:9px 9px 9px 0}
+.fl .copies,.fl .understands,.fl .working{background:none!important;border:2.5px dashed currentColor}.fl .understands{border-style:solid}.fl .working{border-style:dotted}
+.gesture{--tint:light-dark(color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 22%,#191420))}
+.st.gesture,.st.copies,.st.understands,.st.working,#hits button{border:3px solid light-dark(color-mix(in srgb,var(--c) 70%,#241a10),var(--c));color:var(--ink);box-shadow:none}
+.st.gesture,#hits .gesture{background:var(--tint);border-radius:22px 22px 22px 4px}
+.st.copies,#hits .copies{background:light-dark(color-mix(in srgb,var(--c) 28%,#fff),color-mix(in srgb,var(--c) 14%,#191420));border-style:dashed}
+.st.understands,#hits .understands{background:none}
+.st.working,#hits .working{background:none;border:3px dotted light-dark(#9a8b78,#8b7fa0);color:var(--soft)}
+#hits .says{background:var(--c);color:#241a10}
+.pv{color:var(--soft);font-size:15px;max-width:34em}
 .wait i{height:50px;border-radius:16px;background:var(--line);animation:wait 1.2s infinite alternate}@keyframes wait{to{opacity:.45}}
 .dn{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 0;background:var(--bg);border-top:2px solid var(--line);font-weight:600}
 .st{--r:0deg;padding:9px 15px 8px;border:4px solid light-dark(#fff,#f3ecff);border-radius:16px;background:var(--c);color:#241a10;font:800 clamp(21px,3.4vw,28px)/1.1 var(--disp);transform:rotate(var(--r));box-shadow:0 1px 5px light-dark(#0003,#000a);transition:transform .15s}
@@ -104,7 +125,6 @@ main{padding-block:20px 110px}
 .jig{animation:jig .5s 2}@keyframes jig{25%{transform:rotate(-9deg) scale(1.15)}75%{transform:rotate(9deg) scale(1.15)}}
 .big{font:600 20px/1.4 var(--disp);max-width:26em}
 </style>
-<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
 <main class="in">
 <section id="v-words"><div id="wall"><div class="row wait" aria-hidden="true"><i style="width:92px"></i><i style="width:134px"></i><i style="width:84px"></i><i style="width:76px"></i><i style="width:88px"></i><i style="width:112px"></i><i style="width:80px"></i><i style="width:104px"></i><i style="width:70px"></i><i style="width:120px"></i><i style="width:96px"></i><i style="width:84px"></i><i style="width:110px"></i><i style="width:74px"></i><i style="width:126px"></i><i style="width:90px"></i></div></div></section>
 
@@ -114,11 +134,11 @@ main{padding-block:20px 110px}
 .k h2{font-size:25px}.k p{margin-top:8px}
 .k .num{font:800 76px/1 var(--disp);margin:0 0 4px}
 .k .h3{font-size:21px;margin-top:22px}.k .ln{min-height:46px}
-#gr{display:block;width:100%;margin-top:12px;touch-action:pan-y;overflow:visible}#gr text{font:600 11.5px "Nunito Sans",sans-serif;fill:var(--ink)}#gr .nm{font:800 14px var(--disp)}
-#gr .g{stroke:var(--ink);opacity:.14}#gr .bd{fill:var(--ink);opacity:.13}#gr .md{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;opacity:.7}#gr .cr{stroke:var(--ink);opacity:.5}
-#gr .me{fill:none;stroke:var(--me);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}#gr .dt{fill:var(--me);stroke:var(--c);stroke-width:2}
+.gr{display:block;width:100%;margin-top:12px;touch-action:pan-y;overflow:visible}.gr text{font:600 11.5px "Nunito Sans",sans-serif;fill:var(--ink)}.gr .nm{font:800 14px var(--disp)}
+.gr .g{stroke:var(--ink);opacity:.14}.gr .bd{fill:var(--ink);opacity:.13}.gr .md{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;opacity:.7}.gr .cr{stroke:var(--ink);opacity:.5}
+.gr .me{fill:none;stroke:var(--me);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.gr .dt{fill:var(--me);stroke:var(--c);stroke-width:2}
 .k{--me:light-dark(#c42c22,#ffa294)}
-details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}summary::before{content:"+";font:800 22px var(--disp)}details[open] summary::before{content:"\2212"}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}summary::before{content:"+";font:800 22px var(--disp)}details[open]>summary::before{content:"\2212"}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid light-dark(#0002,#fff3)}th:first-child,td:first-child{text-align:left}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ch button{background:var(--card);font:600 18px var(--disp);padding:8px 14px}
 dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}dt{font:800 20px/1.2 var(--disp)}dd{margin:0;font-weight:600}
@@ -126,8 +146,11 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}dt{f
 .bars i{height:22px;border-radius:0 8px 8px 0;background:var(--ink);opacity:.82}.bars .l{font:800 22px/1 var(--disp)}
 .flip{display:grid;place-content:center;text-align:center;width:100%;min-height:104px;margin-top:14px;padding:12px;border-radius:18px;background:var(--card);font:800 clamp(28px,8vw,38px)/1.1 var(--disp);overflow-wrap:anywhere}
 .flip small{margin-top:6px;font:600 15px "Nunito Sans",sans-serif;color:var(--soft)}
-.k .ln{margin-top:12px;border-color:currentColor}
+.k .ln{margin-top:12px;border-color:currentColor}.k .ch button:disabled{color:inherit;cursor:default}
 .k .src{font-size:14px}
+.k .row{margin-top:14px}.k .st{font-size:21px}.k h3{margin:24px 0 0;font:800 20px/1.15 var(--disp)}
+.k .two{gap:8px;margin-top:8px}.k .two button{flex:1 1 8em;padding-inline:8px}
+.pl{--c:var(--card);border:2px solid var(--line)}.pl>summary h2{font-size:25px}.pl[open]>summary{margin-bottom:4px}
 </style>
 <section id="v-stats" hidden></section>
 </main>
@@ -151,18 +174,18 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;min-height:0;mar
   <label><span id="e-hl">How it sounds</span><input id="e-h" maxlength="40" placeholder="Optional"></label>
   <fieldset><legend id="e-kl"></legend>
     <label><input type="radio" name="s" value="says">Uses it</label><label><input type="radio" name="s" value="copies">Repeats it</label>
-    <label><input type="radio" name="s" value="understands">Understands it</label><label><input type="radio" name="s" value="working">Working on it</label></fieldset>
+    <label><input type="radio" name="s" value="understands">Understands it</label><label><input type="radio" name="s" value="working">Working on it</label><label style="grid-column:1/-1"><input type="radio" name="s" value="gesture">Shows it with a gesture</label></fieldset>
   <div class="ft"><button class="go">Save</button><button type="button" class="ln" id="e-x">Cancel</button><button type="button" class="rm" id="e-r">Remove</button></div>
 </form></dialog>
 <dialog id="pd" aria-labelledby="pdh"><form id="pf" method="dialog" autocomplete="off">
-  <h2 id="pdh"></h2>
+  <div><h2 id="pdh"></h2><p id="p-w" hidden>The PIN is only for changing words. Anyone with this link can already see them.</p></div>
   <label><span id="p-1l">4 digits</span><input class="pin" id="p-1" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-1p-ignore></label>
   <label id="p-2l">Same again<input class="pin" id="p-2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-1p-ignore></label>
   <p id="p-m" role="status"></p>
   <div class="ft"><button class="go" id="p-go"></button><button type="button" class="ln" id="p-x">Cancel</button></div>
 </form></dialog>
 <dialog id="ld" aria-labelledby="ldh"><form method="dialog">
-  <h2 id="ldh">Words can be changed</h2><p>Lock it so the PIN is needed again.</p>
+  <h2 id="ldh">Words can be changed</h2><p id="l-p"></p>
   <div class="ft"><button type="button" class="go" id="l-lock">Lock</button><button type="button" class="ln" id="l-new">New PIN</button><button class="ln">Cancel</button></div>
 </form></dialog>
 <dialog id="kd" aria-labelledby="kdh"><form id="kf" method="dialog">
@@ -188,12 +211,16 @@ Sound:'woof woofwoof meow moo quack baa vroom beep beepbeep yum yumyum choochoo 
 Body:'eye ear nose mouth teeth tooth hair head hand finger feet foot leg toe tummy belly stomach bellybutton knee face tongue neck bum',
 Feeling:'scared happy sad angry tired hungry hot cold pain ouch wet dirty yucky nice',
 'Question & place':'where there here out outside in inside down what who that this on off home park school'};
-/* How well a word is known, weakest first: name in the Google Sheet, heading, meaning, what to say after adding one. */
-const STAGE={working:['Working on','Working on','Not there yet. Keep trying these.'],
-  understands:['Understands','Understands, but doesn\'t say','Points, looks or reacts to it, but no word yet.'],
-  copies:['Repeats','Repeats after us','Says it only right after hearing it.'],
-  says:['Uses','Uses on her own','Says it for a reason, without hearing it first.']};
-const RANK=Object.keys(STAGE),stageOf=t=>/^\s*(repeat|cop)/i.test(t)?'copies':/^\s*under/i.test(t)?'understands':/^\s*work/i.test(t)?'working':'says';
+/* How well a word is known, weakest first: name in the Google Sheet, heading, meaning, verb. */
+const STAGE={working:['Working on','Working on','Not there yet. Keep trying these.','is working on'],
+  understands:['Understands','Understands, but doesn\'t say','Points, looks or reacts to it, but no word yet.','understands'],
+  gesture:['Gesture','Shows with a gesture','Means it with her hands or head. Kept here, but not counted as a spoken word.','has a gesture for'],
+  copies:['Repeats','Repeats after us','Says it only right after hearing it.','repeats'],
+  says:['Uses','Uses on her own','Says it for a reason, without hearing it first.','uses']};
+const RANK=Object.keys(STAGE),stageOf=t=>/^\s*(repeat|cop)/i.test(t)?'copies':/^\s*under/i.test(t)?'understands':/^\s*work/i.test(t)?'working':/^\s*gest/i.test(t)?'gesture':'says';
+/* "Waves" or "shakes head" under How she says it means a gesture, unless someone has said she speaks the word too. */
+const GEST=/^\s*(shakes|waves|nods|points|claps|signs|blows|raises|reaches|gestures?)\b/i;
+const tidy=x=>x.s==='says'&&!x.spoken&&GEST.test(x.h||'')?{...x,s:'gesture'}:x;
 /* What to do for a word that isn't said yet, from the family's own list. */
 const TIPS={grandpa:'Use one name for him, and have everyone use it.',thankyou:'Say it each time she hands you something. "Ta" counts.',peekabooboo:'Pause before "boo" and let her fill it in.',nightnight:'Say it at every bedtime, as part of the routine.',
   woofwoof:'Say it whenever Mochi barks or a dog turns up in a book.',vroombeepbeep:'Say it with toy cars, and when you start the car.',mooquack:'Make the sound at an animal book, then pause for her.',book:'Name it whenever she brings you one.',
@@ -228,7 +255,7 @@ let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,f
 let sorting=null;
 let lock=null,sure=false,key4='',pend=null,making=false,misses=0,waitTill=0;
 const at=(...s)=>all.filter(x=>s.includes(x.s)).sort((a,b)=>(b.added||'').localeCompare(a.added||'')||a.w.localeCompare(b.w));
-const says=()=>at('says');
+const says=()=>at('says');                       // the one number the headline, stars, chart and comparisons all use
 const find=w=>{const k=stem(key(w));return k?all.find(x=>names(x).includes(k)):null};
 const said=()=>at('says','copies');
 const start=()=>okDate(kid?.start)?kid.start:today();
@@ -251,7 +278,7 @@ const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
    Column C of the sheet holds how well a word is known; the script passes it through as t. Changes show at once,
    wait in line, and are sent one at a time. */
 const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,todo=[],line=Promise.resolve(),pin='',alias={},ok=false;
-  const rows=(a,c)=>c==='words'?todo.reduce((w,f)=>f(w),a.words).map(({t,...x})=>({...x,s:stageOf(t),t:names(x).map(k=>groupOf.get(k)).find(Boolean)||'Thing',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
+  const rows=(a,c)=>c==='words'?todo.reduce((w,f)=>f(w),a.words).map(({t,...x})=>({...x,s:stageOf(t),spoken:/spoken/i.test(t),t:names(x).map(k=>groupOf.get(k)).find(Boolean)||'Thing',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
     [{id:'child',name:a.name||'Your child',born:a.born,start:okDate(since)?since:a.words.reduce((m,x)=>x.said&&x.said<m?x.said:m,today())},...(a.pinSet?[{id:'lock',h:'sheet',salt:'sheet'}]:[])];
   const push=cached=>subs.forEach(([c,cb])=>cb(rows(now,c),cached));
   const take=a=>{now=a;ok=true;try{localStorage.setItem(K,JSON.stringify(a))}catch{}};
@@ -262,10 +289,10 @@ const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,t
     return line=line.catch(()=>{}).then(()=>ask(body())).then(a=>{todo=todo.filter(f=>f!==local);take(a);push(false)},e=>{todo=todo.filter(f=>f!==local);push(false);throw e})};
   addEventListener('beforeunload',e=>{if(todo.length)e.preventDefault()});
   const real=id=>{while(alias[id]&&alias[id]!==id)id=alias[id];return id};
-  return{shared:true,remote:true,
+  return{shared:true,remote:true,refresh:()=>pull().catch(()=>{}),
     sub(c,cb,bad){subs.push([c,cb]);if(now)cb(rows(now,c),true);if(subs.length===2){pull().catch(()=>subs.length&&bad());setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})})}},
     async check(p){await ask({op:'check',pin:p});pin=p},
-    async set(path,v){const id=real(path.split('/')[1]),nid=idOf(v.w),t=STAGE[v.s][0],said=okDate(v.said)?v.said:today();
+    async set(path,v){const id=real(path.split('/')[1]),nid=idOf(v.w),t=STAGE[v.s][0]+(v.s==='says'&&v.spoken?', spoken':''),said=okDate(v.said)?v.said:today();
       if(!rows(now,'words').some(x=>x.id===id))return void await change(w=>w.some(x=>x.id===nid)?w:[...w,{id:nid,w:v.w,h:v.h,t,said,n:1e5+w.length}],()=>({op:'add',w:v.w,h:v.h,t,said}));
       await change(w=>w.map(x=>x.id===id?{...x,id:nid,w:v.w,h:v.h,t,said}:x),()=>({op:'edit',id,w:v.w,h:v.h,t,said}));delete alias[nid];if(nid!==id)alias[id]=nid},
     async del(path){const id=real(path.split('/')[1]);await change(w=>w.filter(x=>x.id!==id),()=>({op:'remove',id}))}}};
@@ -274,20 +301,38 @@ const run=(path,job)=>queue[path]=(queue[path]||Promise.resolve()).catch(()=>{})
   try{return await job()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*900));return job()}});
 const put=(c,{id,...v})=>run(`${c}/${id}`,()=>store.set(`${c}/${id}`,v));
 const drop=id=>run(`words/${id}`,()=>store.del(`words/${id}`));
-const failed=e=>{if(e?.code==='invalid_argument'){ro=true;draw();tell('Not saved. You can look at this album but not change it.')}
-  else if(e?.code==='pin'){key4='';padlock();tell('The PIN has changed. Enter the new one and try again.')}
-  else if(e?.code==='dup')tell('That word is already in the album.')
-  else if(e?.code==='wait')tell('Too many wrong PINs. Changes are paused for a while.')
-  else tell(e?.code==='quota_exceeded'?'Not saved. The album is full.':'Not saved. Check your connection and try again.')};
-function tell(msg,undoing,ask){clearTimeout(sayT);undo=undoing||null;const t=$('toast');
-  t.innerHTML=`<div><span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}</div>${ask?`<form data-ask="${esc(ask)}" autocomplete="off"><input aria-label="How does ${esc(Kid())} say it?" placeholder="How does ${esc(Kid())} say it?" maxlength="40" enterkeyhint="done"><button>Save</button></form>`:''}`;
-  t.hidden=true;void t.offsetWidth;t.hidden=false;sayT=setTimeout(quiet,ask?14000:9000)}
-function quiet(){clearTimeout(sayT);sayT=0;undo=null;$('toast').hidden=true;$('toast').textContent=''}
+/* A change that could not be saved is kept, with its name, until it is tried again or let go. */
+let stuck=[],why='';
+const failed=(e,again,name,letGo)=>{const c=e?.code;
+  if(c==='invalid_argument'){ro=true;draw();tell('Not saved. You can look at this album but not change it.');return}
+  if(c==='dup'||c==='gone'){store.refresh?.();tell(c==='dup'?'That word is already in the album.':'That word was changed on another phone. Look again.');return}
+  if(c==='pin'){key4='';padlock()}
+  why=c==='pin'?'The PIN has changed.':c==='wait'?'Too many wrong PINs, so changes are paused for a while.':c==='quota_exceeded'?'The album is full.':c==='offline'||c==='unavailable'?'Check your connection.':'The album did not answer.';
+  if(again){stuck.push({again,name,letGo});nag()}else tell(`Not saved. ${why}`)};
+function nag(){const n=stuck.length;tell(`${n>1?`${n} changes aren't`:`${stuck[0].name} ${/changes$/.test(stuck[0].name)?"aren't":"isn't"}`} saved yet. ${why}`,null,'',[
+  ['Try again',()=>gate(()=>{const l=stuck;stuck=[];tell('Saving…');for(const j of l)j.again()})],
+  ['Discard',()=>{const l=stuck;stuck=[];quiet();for(const j of l)j.letGo?.()}]]);clearTimeout(sayT)}
+addEventListener('beforeunload',e=>{if(stuck.length)e.preventDefault()});
+let acts=[];
+function tell(msg,undoing,ask,more){clearTimeout(sayT);undo=undoing||null;acts=more||[];const t=$('toast');
+  t.innerHTML=`<div><span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}${acts.map(([l],i)=>`<button type="button" data-act="${i}">${esc(l)}</button>`).join('')}</div>${ask?`<form data-ask="${esc(ask)}" autocomplete="off"><input aria-label="How does ${esc(Kid())} say it?" placeholder="How does ${esc(Kid())} say it?" maxlength="40" enterkeyhint="done"><button>Save</button></form>`:''}`;
+  t.hidden=true;void t.offsetWidth;t.hidden=false;sayT=setTimeout(quiet,undoing?20000:9000)}
+function quiet(){clearTimeout(sayT);sayT=0;undo=null;acts=[];if(stuck.length){nag();return}$('toast').hidden=true;$('toast').textContent=''}
+/* Save one word, or many. Whatever fails can be tried again, and Undo puts everything back as it was. */
+const save=(y,then,name=show(y))=>{const job=()=>put('words',y).then(()=>then(),e=>failed(e,job,name));return job()};
+const erase=(x,then)=>{const job=()=>drop(x.id).then(()=>then(),e=>failed(e,job,`Removing ${show(x)}`));return job()};
+const undoTo=x=>()=>save(x,undone,'The undo');
+function batch(l,then,kept=[]){let ok=0,err;const miss=[],count=()=>{tell(`Saving ${ok} of ${l.length}…`);clearTimeout(sayT)};count();
+  return Promise.all(l.map(c=>put('words',c.to).then(()=>{ok++;kept.push(c);count()},e=>{err=e;miss.push(c)}))).then(()=>{
+    if(!miss.length){then(kept);return}
+    if(['dup','gone'].includes(err?.code)){failed(err);return}
+    failed(err,()=>batch(miss,then,kept),miss.length>1?`${miss.length} of ${kept.length+miss.length} changes`:show(miss[0].to),()=>{if(kept.length)then(kept)})})}
+const undoAll=kept=>()=>batch(kept.map(c=>({from:c.to,to:c.from})),undone);
 /* The optional "How does she say it?" box waits while someone is typing in it */
 $('toast').addEventListener('focusin',e=>{if(e.target.matches('input'))clearTimeout(sayT)});
 $('toast').addEventListener('focusout',e=>{if(e.target.matches('input')&&!e.target.value.trim()){clearTimeout(sayT);sayT=setTimeout(quiet,5000)}});
 $('toast').addEventListener('submit',e=>{e.preventDefault();const x=all.find(y=>y.id===e.target.dataset.ask),h=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!x||!h){quiet();return}
-  gate(()=>{tell('Saving…');put('words',{...x,h}).then(()=>tell(`${show(x)} is “${h}”. Got it.`,()=>put('words',x).then(undone,failed)),failed)})});
+  gate(()=>{tell('Saving…');save({...x,h},()=>tell(GEST.test(h)&&x.s==='says'?`${show(x)} is now under gestures.`:`${show(x)} is “${h}”. Got it.`,undoTo(x)))})});
 if(window.visualViewport){const v=visualViewport,lift=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px');v.addEventListener('resize',lift);v.addEventListener('scroll',lift)}
 const undone=()=>tell('Undone.');
 
@@ -302,9 +347,9 @@ function gate(job){if(ro)return;if(unlocked()){job();return}
   if(!lock&&!sure){tell('Still connecting. Try again in a moment.');return}
   pend=job;askPin(!lock)}
 function askPin(make){making=make;$('pdh').textContent=make?(lock?'Choose a new PIN':'Choose a PIN'):'Enter the PIN';$('p-1l').textContent=make?"4 digits. You'll need it to add, change or remove words.":'4 digits';
-  $('p-2l').hidden=!make;$('p-go').textContent=make?'Save PIN':'Unlock';$('p-1').value=$('p-2').value='';$('p-m').textContent='';if(!$('pd').open)$('pd').showModal();$('p-1').focus()}
+  $('p-w').hidden=make||!store.remote;$('p-2l').hidden=!make;$('p-go').textContent=make?'Save PIN':'Unlock';$('p-1').value=$('p-2').value='';$('p-m').textContent='';if(!$('pd').open)$('pd').showModal();$('p-1').focus()}
 function passed(msg){$('pd').close();const j=pend;pend=null;padlock();j?j():tell(msg)}
-function padlock(){const u=unlocked();$('lk').hidden=ro||!kid;$('lkp').setAttribute('d',u?'M7 11V7a5 5 0 0 1 9.6-2':'M7 11V7a5 5 0 0 1 10 0v4');$('lk').setAttribute('aria-label',!lock?'Choose a PIN':u?'Unlocked. Lock or change the PIN':'Locked. Enter the PIN')}
+function padlock(){const u=unlocked();$('lk').hidden=ro||!kid;$('lkp').setAttribute('d',u?'M7 11V7a5 5 0 0 1 9.6-2':'M7 11V7a5 5 0 0 1 10 0v4');$('lk').setAttribute('aria-label',!lock?'Choose a PIN':u?'Changes are unlocked. Lock them':'Changes are locked. Enter the PIN')}
 let checking=false;
 async function tryPin(){if(checking)return;const a=$('p-1').value,b=$('p-2').value,no=m=>{$('p-m').textContent=m};
   if(!/^\d{4}$/.test(a)){no('Type 4 digits.');$('p-1').focus();return}
@@ -329,41 +374,49 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();tryPin()});
 for(const i of ['p-1','p-2'])$(i).addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');if(v!==e.target.value)e.target.value=v;if(v)$('p-m').textContent='';
   if(v.length===4){if(making&&i==='p-1')$('p-2').focus();else tryPin()}});
 $('p-x').addEventListener('click',()=>$('pd').close());$('pd').addEventListener('close',()=>{pend=null;$('p-1').value=$('p-2').value=''});
-$('lk').addEventListener('click',()=>{pend=null;if(unlocked()){$('l-new').hidden=!!store.remote;$('ld').showModal()}else if(store.remote&&!lock)tell('Set a 4-digit PIN in the Google Sheet first.');else if(lock||sure)askPin(!lock)});
-$('l-lock').addEventListener('click',()=>{key4='';$('ld').close();padlock();tell('Locked.')});
+$('lk').addEventListener('click',()=>{pend=null;if(unlocked()){$('l-new').hidden=!!store.remote;$('l-p').textContent=store.remote?"Lock it so the PIN is needed again. This doesn't hide the album: anyone with the link can still see the words.":'Lock it so the PIN is needed again.';$('ld').showModal()}else if(store.remote&&!lock)tell('Set a 4-digit PIN in the Google Sheet first.');else if(lock||sure)askPin(!lock)});
+$('l-lock').addEventListener('click',()=>{key4='';$('ld').close();padlock();tell('Locked. Changes need the PIN again.')});
 $('l-new').addEventListener('click',()=>{$('ld').close();pend=null;askPin(true)});
 
 /* ---------- Collecting ---------- */
 const Kid=()=>kid?.name||'Your child';
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+(a.length>=b.length))===b.slice(i+(b.length>=a.length))};
+/* Looks through spellings, other names ("Mama / Mummy") and how she says it. 0 is the word itself, 1 is exactly how she says it, then looser. */
+function search(w){const k=key(w),st=stem(k);if(!k)return[];
+  return at(...RANK).map((x,i)=>{const n=names(x),h=[x.h||'',...(x.h||'').split(/[\/,]/)].map(key).filter(Boolean),r=n.includes(st)?0:h.includes(k)?1:n.some(v=>v.startsWith(k))?2:h.some(v=>v.startsWith(k))?3:
+    k.length>1&&[...n,...h].some(v=>v.includes(k))?4:k.length>3&&[...n,...h].some(v=>near(v,k))?5:9;return{x,r,i}}).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||a.i-b.i)}
+let asNew='';
 function add(to){
-  const w=$('q').value.trim().replace(/\s+/g,' '),hit=find(w);if(!key(w)||!store||ro){$('q').focus();return}
-  if(!to){const b=document.querySelector('[data-add]:not([hidden])');if(b){tell('Tap how well she knows it.');b.focus();return}to='says'}
-  if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to)){tell(`${Kid()} already ${STAGE[hit.s][0].toLowerCase()} ${show(hit)}!`);
-    if(location.hash==='#stats'){location.hash='words';route()}
-    const el=document.querySelector(`[data-w="${CSS.escape(hit.id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig')}
-    $('q').select();return}
+  const w=$('q').value.trim().replace(/\s+/g,' '),hit=find(w);if(!key(w)||!store){$('q').focus();return}
+  if(!to){const R=search(w);if(R[0]?.r<2){peel(R[0].x.id);return}if(ro){tell('That word is not in the album.');return}tell('Tap how well she knows it.');document.querySelector('[data-add]:not([hidden])')?.focus();return}
+  if(ro)return;
+  if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to)){tell(`${Kid()} already ${STAGE[hit.s][3]} ${show(hit)}!`);reveal(hit.id);$('q').select();return}
   gate(()=>commit(w,to))}
-function typing(){const w=$('q').value,hit=key(w)?find(w):null,rank=hit?RANK.indexOf(hit.s):-1;$('ad').hidden=!key(w);
-  $('adl').textContent=!hit?`Add as a word ${Kid()}…`:hit.s==='says'?`${Kid()} already uses ${show(hit)}.`:hit.s==='working'?`You're working on ${show(hit)}. Now ${Kid()}…`:`${Kid()} already ${STAGE[hit.s][0].toLowerCase()} ${show(hit)}. Now she…`;
-  for(const b of document.querySelectorAll('[data-add]'))b.hidden=rank>=RANK.indexOf(b.dataset.add)}
+function reveal(id){const x=all.find(y=>y.id===id);if(!x)return;only='';open.add(x.s);wall();if(location.hash==='#stats')location.hash='words';go();
+  const el=document.querySelector(`#wall [data-w="${CSS.escape(id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig')}}
+const MAX=8;
+function typing(){const w=$('q').value,k=key(w),R=search(w),hit=k?find(w):null,rank=hit?RANK.indexOf(hit.s):-1,same=hit?[]:R.filter(o=>o.r===1).map(o=>o.x),ask=!hit&&same.length>0&&asNew!==k;
+  $('qx').hidden=!w;$('hits').hidden=!R.length;
+  $('hits').innerHTML=R.slice(0,MAX).map(({x})=>`<button type="button" class="${x.s}" data-w="${esc(x.id)}" style="--c:${INK[hash(x.id)%8]}" aria-label="${esc(`${show(x)}${sounds(x)?`, “${sounds(x)}”`:''}. ${STAGE[x.s][1]}. Open`)}">${esc(show(x))}${sounds(x)?`<small>${esc(sounds(x))}</small>`:''}</button>`).join('')+(R.length>MAX?`<p>And ${R.length-MAX} more. Keep typing to narrow it down.</p>`:'');
+  $('ad').hidden=!k||(ro&&R.length>0);
+  $('adl').textContent=ro?'That word is not in the album.':ask?`“${w.trim()}” is how ${Kid()} says ${list(same.map(show))}.`:!hit?`New word. How well does ${Kid()} know “${w.trim()}”?`:hit.s==='says'?`${Kid()} already uses ${show(hit)}.`:hit.s==='working'?`You're working on ${show(hit)}. Now ${Kid()}…`:`${Kid()} already ${STAGE[hit.s][3]} ${show(hit)}. Now she…`;
+  for(const b of document.querySelectorAll('[data-add]')){b.hidden=ro||ask||rank>=RANK.indexOf(b.dataset.add)}
+  const n=document.querySelector('[data-asnew]');n.hidden=!ask;n.textContent=`Add “${w.trim()}” as a new word`}
 $('q').addEventListener('input',typing);
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('q').value){e.preventDefault();$('q').value='';typing()}});
+$('qx').addEventListener('click',()=>{$('q').value='';typing();$('q').focus()});
 async function commit(w,to){
-  const hit=find(w);if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to))return;
-  const n=at(to).length+1,m=said().length+1,big=to!=='understands'&&hit?.s!=='copies'&&STEPS.includes(m);let id=hit?.id;
+  const hit=find(w);if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to))return;let id=hit?.id;
   if(!id){const base=idOf(w);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
-  const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:to,said:today(),approx:false,added:new Date().toISOString()};
-  $('q').value='';typing();$('q').blur();fresh=id;if(store.remote)tell('Saving…');
-  try{await put('words',x);
-    tell(big?`${show(x)} makes ${m} words!`:to!=='says'?`Added. ${Kid()} ${STAGE[to][0].toLowerCase()} ${show(x)}.`:`${show(x)}! ${Kid()} uses ${n} words.`,()=>(hit?put('words',hit):drop(id)).then(undone,failed),to!=='understands'&&!x.h?id:'');party(big)}
-  catch(e){fresh='';if(!$('q').value){$('q').value=w;typing()}failed(e)}
+  const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:to,spoken:to==='says'&&GEST.test(hit?.h||''),said:today(),approx:false,added:new Date().toISOString()};
+  if(key($('q').value)===key(w)){$('q').value='';typing();$('q').blur()}fresh=id;if(only&&only!==to)only='';if(store.remote)tell('Saving…');
+  return save(x,()=>{const n=new Set([...says().map(y=>y.id),...(to==='says'?[id]:[])]).size,big=to==='says'&&STEPS.includes(n);
+    tell(big?`${show(x)} makes ${n} words!`:to==='says'?`${show(x)}! ${Kid()} uses ${n} word${n===1?'':'s'}.`:`Added. ${Kid()} ${STAGE[to][3]} ${show(x)}.`,()=>hit?undoTo(hit)():erase(x,undone),(to==='says'||to==='copies')&&!x.h?id:'',big?[['Share',()=>share(n)]]:null);party(big)})
 }
 /* ---------- Sorting many at once: tap the ones that are only repeated ---------- */
-async function sorted(){const l=[...sorting].filter(([id,s])=>{const x=all.find(y=>y.id===id);return x&&x.s!==s});sorting=null;wall();$('v-words').scrollIntoView({block:'start'});
+async function sorted(){const l=[...sorting].flatMap(([id,s])=>{const x=all.find(y=>y.id===id);return x&&x.s!==s?[{from:x,to:{...x,s}}]:[]});sorting=null;wall();$('v-words').scrollIntoView({block:'start'});
   if(!l.length){quiet();return}
-  let done=0,err=null;const count=()=>tell(`Saving ${done} of ${l.length}…`);count();clearTimeout(sayT);
-  await Promise.all(l.map(([id,s])=>put('words',{...all.find(y=>y.id===id),s}).then(()=>{done++;if(!err&&done<l.length){count();clearTimeout(sayT)}},e=>{err=e})));
-  if(!err)tell(`Saved. ${Kid()} uses ${says().length} and repeats ${at('copies').length}.`);
-  else if(done)tell(`Saved ${done} of ${l.length}. Tap Mark repeats to finish the rest.`);else failed(err)}
+  return batch(l,kept=>tell(`Saved. ${Kid()} uses ${says().length} and repeats ${at('copies').length}.`,undoAll(kept)))}
 function party(big){const k=$('kidpic');k.classList.remove('yay');void k.getBoundingClientRect();k.classList.add('yay');
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!k.animate)return;
   const r=$('f').getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(40,r.top);
@@ -375,97 +428,120 @@ function party(big){const k=$('kidpic');k.classList.remove('yay');void k.getBoun
 function draw(){
   if(!(ready.words&&ready.settings))return;
   const n=says().length,name=kid?.name||'Your child',bits=[];
-  $('f').hidden=ro||!kid;typing();$('q').placeholder=kid?`${name}'s new word`:'New word';
+  $('f').hidden=!kid;typing();$('q').placeholder=ro?'Find a word':'Find or add a word';
   $('h').textContent=!kid?'First words':n?`${name} uses ${n} word${n===1?'':'s'}`:`${name}'s first words`;
   if(okDate(kid?.born)){const m=months(kid.born,today());bits.push(`${m} month${m===1?'':'s'} old`)}
   if(ro)bits.push('You can look but not add. Ask for an Editor invite.');else if(!store.shared)bits.push('Changes stay on this device.');
   $('sub').textContent=bits.join('. ');
-  const m=said().length,next=STEPS.find(s=>s>m),prev=[0,...STEPS].filter(s=>s<=m).at(-1);$('ms').hidden=!m||!next;
-  if(next){const [a,,c]=$('ms').children;a.textContent=prev;c.textContent=next;$('ms').querySelector('i').style.width=(m-prev)/(next-prev)*100+'%';
-    $('say').textContent=`${m===n?'':`Says ${m} with the repeats. `}${next-m} more to the next star`;$('ms').setAttribute('aria-label',`${m} words said. Next star at ${next}.`)}
+  const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;
+  if(n&&next){$('ms').lastElementChild.textContent=next;$('ms').querySelector('i').style.width=(n-prev)/(next-prev)*100+'%';
+    $('say').textContent=`${next-n} more to ${next} words`;$('ms').setAttribute('aria-label',`${n} words. ${next-n} more to ${next}.`)}
   padlock();wall();stats();
 }
 const sticker=(x,s,extra)=>{const q=hash(x.id),h=sounds(x);
   return `<button class="st ${s}${x.id===fresh?' pop':''}" ${extra||`data-w="${esc(x.id)}"`} style="--c:${INK[q%8]};--r:${s==='says'?(q>>>3)%7-3:0}deg">${esc(show(x))}${h?`<small>${esc(h)}</small>`:''}</button>`};
+const CHIP={says:'Uses',gesture:'Gestures',copies:'Repeats',understands:'Understands',working:'Working on'},CAP=40;let only='';const open=new Set();
 function wall(){document.documentElement.classList.toggle('srt',!!sorting);
   if(sorting){const l=at('says','copies');for(const x of l)if(!sorting.has(x.id))sorting.set(x.id,x.s);const n=l.filter(x=>sorting.get(x.id)==='copies').length;
     $('wall').innerHTML=`<div class="sec"><h2>Tap the words ${esc(Kid())} only repeats</h2><p>Leave the ones she says without hearing them first.</p><div class="row">${l.map(x=>{const s=sorting.get(x.id);return sticker(x,s,`data-sort="${esc(x.id)}" aria-pressed="${s==='copies'}"`)}).join('')}</div>
       <div class="dn"><button class="go" data-sorted>Save</button><button class="ln" data-unsort>Cancel</button><span>Uses ${l.length-n}, repeats ${n}</span></div></div>`;return}
-  const top=says().length?'says':'copies';
-  $('wall').innerHTML=all.length?RANK.slice().reverse().map(s=>{const l=at(s);if(!l.length)return'';
-    return `<div class="sec"><div class="sh"><h2>${STAGE[s][1]}: ${l.length}</h2>${s===top&&!ro?'<button class="ln" data-tosort>Mark repeats</button>':''}</div><p>${STAGE[s][2]}</p><div class="row">${l.map(x=>sticker(x,s)).join('')}</div></div>`}).join(''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
+  const order=['says','copies','gesture','understands','working'].filter(s=>at(s).length),top=says().length?'says':'copies';if(only&&!order.includes(only))only='';
+  $('wall').innerHTML=all.length?`<div class="fl" role="group" aria-label="Show">${['',...order].map(s=>`<button data-only="${s}" aria-pressed="${s===only}">${s?`<i class="${s}"></i>${CHIP[s]}`:'All'} <b>${s?at(s).length:all.length}</b></button>`).join('')}</div>`+
+    order.filter(s=>!only||s===only).map(s=>{const l=at(s),part=!only&&!open.has(s)&&l.length>CAP+8;
+    return `<div class="sec"><div class="sh"><h2>${STAGE[s][1]}: ${l.length}</h2>${s===top&&!ro?'<button class="ln" data-tosort>Mark repeats</button>':''}</div><p>${STAGE[s][2]}</p><div class="row">${(part?l.slice(0,CAP):l).map(x=>sticker(x,s)).join('')}${part?`<button class="ln" data-more="${s}">Show all ${l.length}</button>`:''}</div></div>`}).join('')+(store.remote?'<p class="pv">Anyone with this link can see the album. The PIN only protects changes.</p>':''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
   if(fresh&&all.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
 function newMix(){const l=said().filter(x=>longer(x).length),p=l.filter(x=>x.id!==mix?.id),x=pick(p.length?p:l);mix=x?{id:x.id,say:pick(longer(x))}:null}
-function newQuiz(){const l=says().filter(sounds),p=l.filter(x=>x.id!==quiz);quiz=(p.length?pick(p):l[0])?.id||null;quizOpen=false}
+function newQuiz(){const l=says().filter(x=>sounds(x)&&!GEST.test(x.h)),p=l.filter(x=>x.id!==quiz);quiz=(p.length?pick(p):l[0])?.id||null;quizOpen=false}
 /* ---------- What is typical: typical.json, worked out from Wordbank's parent checklists ----------
    A child counted as 13 months old is somewhere from 13.0 to 13.9, so each month's figures sit at its middle. */
 const col=x=>{x=Math.min(30,Math.max(12,x-.5));const a=Math.floor(x),b=Math.min(30,a+1);return typ.girls[a].map((v,i)=>v+(typ.girls[b][i]-v)*(x-a))};
 const mid=x=>Math.round(col(x)[3]);
 function percentile(x,n){const c=col(x),q=typ.q;if(n<c[0])return 0;if(n>=c[7])return 99;const i=c.findIndex(v=>v>n);return q[i-1]+(q[i]-q[i-1])*(n-c[i-1])/(c[i]-c[i-1]||1)}
 let norms=null;const norm=x=>{if(!norms)norms=new Map(Object.entries(typ.words).map(([w,v])=>[stem(key(w)),{w,v}]));return names(x).map(k=>norms.get(k)).find(Boolean)};
-const share=(v,x)=>1/(1+Math.exp(-(v[0]+v[1]*(x-.5-16))));
+const share01=(v,x)=>1/(1+Math.exp(-(v[0]+v[1]*(x-.5-16))));
 function growth(name,age,l){
   const lo=12.5,hi=Math.max(16,Math.min(30,age+2.2)),X=v=>34+(v-lo)/(hi-lo)*(330-34-14),top=Math.max(col(hi)[5],l.length*1.15),step=[10,20,50,100,200].find(v=>top/v<=4.5)||200,max=Math.ceil(top/step)*step,Y=v=>176-v/max*160;
   const xs=[];for(let v=lo;v<hi;v+=.25)xs.push(v);xs.push(hi);const path=(i,rev)=>(rev?xs.slice().reverse():xs).map(v=>`${X(v).toFixed(1)},${Y(col(v)[i]).toFixed(1)}`).join(' ');
   const age0=d=>(day(d)-day(kid.born))/30.4375,ds=[...new Set(l.map(x=>x.said).filter(d=>okDate(d)&&d>start()))].sort(),pts=[[start(),countAt(start())],...ds.map(d=>[d,countAt(d)]),[today(),l.length]].map(([d,n])=>[age0(d),n]).filter(([x])=>x>=lo);
   const P=pts.map(([x,n])=>`${X(x).toFixed(1)},${Y(n).toFixed(1)}`),ex=X(age),ey=Y(l.length),ms=[];for(let m=13;m<=hi;m++)ms.push(m);const ev=hi-lo>8?2:1;
-  return `<svg id="gr" viewBox="0 0 330 200" role="img" aria-label="${name} uses ${l.length} words at ${age.toFixed(1)} months. A typical girl that age says about ${mid(age)}." data-lo="${lo}" data-hi="${hi}">
+  return `<svg class="gr" id="gr" viewBox="0 0 330 200" role="img" aria-label="${name} uses ${l.length} words at ${age.toFixed(1)} months. A typical girl that age says about ${mid(age)}." data-lo="${lo}" data-hi="${hi}">
     ${[...Array(max/step+1).keys()].map(i=>`<line x1="34" x2="316" y1="${Y(i*step)}" y2="${Y(i*step)}" class="g"/><text x="28" y="${Y(i*step)+4}" text-anchor="end">${i*step}</text>`).join('')}
     ${ms.filter(m=>(m-13)%ev===0).map(m=>`<text x="${X(m)}" y="194" text-anchor="middle">${m}${m===13?' mo':''}</text>`).join('')}
     <polygon class="bd" points="${path(5)} ${path(1,1)}"/><polyline class="md" points="${path(3)}"/>
     <text x="314" y="${Math.max(12,Y(col(hi)[5])+14)}" text-anchor="end">90th</text><text x="314" y="${Y(mid(hi))-6}" text-anchor="end">typical</text>
-    ${P.length>1?`<polyline class="me" points="${P.join(' ')}"/>`:''}<circle class="dt" cx="${ex}" cy="${ey}" r="5.5"/><text x="${ex-9}" y="${ey-8}" text-anchor="end" class="nm">${name}, ${l.length}</text><line id="gx" y1="16" y2="176" class="cr" visibility="hidden"/></svg>`}
-function peek(e){const g=$('gr');if(!g)return;const b=g.getBoundingClientRect(),lo=+g.dataset.lo,hi=+g.dataset.hi,v=(e.clientX-b.left)/b.width*330,m=Math.min(hi,Math.max(lo,lo+(v-34)/(282)*(hi-lo))),c=col(m),x=34+(m-lo)/(hi-lo)*282;
-  $('gx').setAttribute('x1',x);$('gx').setAttribute('x2',x);$('gx').setAttribute('visibility','visible');$('gt').textContent=`At ${m.toFixed(1)} months: typical is ${Math.round(c[3])}, most say ${Math.round(c[1])} to ${Math.round(c[5])}.`}
-$('v-stats').addEventListener('pointermove',e=>{if(e.target.closest('#gr'))peek(e)});$('v-stats').addEventListener('pointerdown',e=>{if(e.target.closest('#gr'))peek(e)});
-
+    ${P.length>1?`<polyline class="me" points="${P.join(' ')}"/>`:''}<circle class="dt" cx="${ex}" cy="${ey}" r="5.5"/><text x="${ex-9}" y="${ey-8}" text-anchor="end" class="nm">${name}, ${l.length}</text><line y1="16" y2="176" class="cr" visibility="hidden"/></svg>`}
+const cross=(g,x)=>{const c=g.querySelector('.cr');c.setAttribute('x1',x);c.setAttribute('x2',x);c.setAttribute('visibility','visible')};
+function peek(e){const g=e.target.closest('.gr');if(!g)return;const b=g.getBoundingClientRect(),u=(e.clientX-b.left)/b.width*330;
+  if(g.id==='pg'){const lo=+g.dataset.a,hi=+g.dataset.b,d=Math.round(Math.min(hi,Math.max(lo,lo+(u-36)/268*(hi-lo)))),iso=new Date(d*864e5).toISOString().slice(0,10),n=countAt(iso);cross(g,36+(d-lo)/(hi-lo)*268);$('pt').textContent=`${nice(iso)}: ${n} word${n===1?'':'s'}.`;return}
+  const lo=+g.dataset.lo,hi=+g.dataset.hi,m=Math.min(hi,Math.max(lo,lo+(u-34)/282*(hi-lo))),c=col(m);cross(g,34+(m-lo)/(hi-lo)*282);
+  $('gt').textContent=`At ${m.toFixed(1)} months: typical is ${Math.round(c[3])}, and 8 in 10 say ${Math.round(c[1])} to ${Math.round(c[5])}.`}
+for(const t of ['pointermove','pointerdown'])$('v-stats').addEventListener(t,peek);
+/* Her own count, day by day since the list began */
+function progress(name,l){
+  const a=day(start()),b=day(today()),X=d=>36+(d-a)/(b-a)*268,n=l.length,step=[5,10,20,50,100,200].find(v=>n/v<=4.2)||250,max=Math.ceil(n*1.08/step)*step,Y=v=>134-v/max*114;
+  const ds=[...new Set(l.map(x=>x.said).filter(d=>okDate(d)&&d>start()))].sort(),pts=[[a,countAt(start())],...ds.map(d=>[day(d),countAt(d)])];if(pts.at(-1)[0]<b)pts.push([b,n]);
+  let p=`M${X(pts[0][0])} ${Y(pts[0][1])}`;for(let i=1;i<pts.length;i++)p+=`H${X(pts[i][0]).toFixed(1)}V${Y(pts[i][1]).toFixed(1)}`;
+  const lab=d=>new Date(d*864e5).toLocaleDateString('en-SG',{day:'numeric',month:'short',timeZone:'UTC'});
+  return [`<svg class="gr" id="pg" viewBox="0 0 330 160" role="img" aria-label="${name} used ${pts[0][1]} words on ${lab(a)} and ${n} on ${lab(b)}." data-a="${a}" data-b="${b}">
+    ${[...Array(max/step+1).keys()].map(i=>`<line x1="36" x2="304" y1="${Y(i*step)}" y2="${Y(i*step)}" class="g"/><text x="30" y="${Y(i*step)+4}" text-anchor="end">${i*step}</text>`).join('')}
+    <text x="36" y="154">${lab(a)}</text><text x="304" y="154" text-anchor="end">${lab(b)}</text>
+    <path class="me" d="${p}"/><circle class="dt" cx="${X(b)}" cy="${Y(n)}" r="5"/><text x="${X(b)+9}" y="${Y(n)+5}" class="nm">${n}</text><line class="cr" y1="20" y2="134" visibility="hidden"/></svg>`,pts.map(([d,v])=>[lab(d),v])]}
 function stats(){
   const l=says(),n=l.length,el=$('v-stats');if(!n||!kid){el.innerHTML='<p class="big">The stats turn up here once there are words in "Uses on her own".</p>';return}
   const name=esc(kid.name),T=today(),out=[],age=okDate(kid.born)?(day(T)-day(kid.born))/30.4375:0,ref=typ&&age>=12&&age<=30;
-  /* Where she is for her age, and how the list is growing */
-  const span=Math.min(14,day(T)-day(start())),more=span>0?n-countAt(back(T,span)):0,added=more>0?`+${more} in the last ${span===1?'day':span+' days'}`:'';
-  if(ref){const p=percentile(age,n),q=Math.round(p/5)*5,o=q%10===1&&q!==11?'st':'th';
-    out.push(`<div class="k wide" ${paint(2)}><h2>${p>=95?'Above the 95th percentile':p<10?'Below the 10th percentile':`Around the ${q}${o} percentile`} for girls her age</h2><p>${name} uses ${n} words. A typical girl at ${age.toFixed(1)} months says about ${mid(age)}.</p>${added?`<p><b>${added}</b></p>`:''}${growth(name,age,l)}<p id="gt" class="src">Shaded: where 8 in 10 girls are. Touch the chart to see other ages.</p>
-      <details><summary>See the numbers</summary><table><tr><th>Months</th><th>10th</th><th>Typical</th><th>90th</th></tr>${[0,1,2,3,4].map(i=>Math.floor(age)+i).filter(m=>m<=30).map(m=>`<tr><td>${m}</td><td>${typ.girls[m][1]}</td><td>${typ.girls[m][3]}</td><td>${typ.girls[m][5]}</td></tr>`).join('')}</table></details>
-      <p class="src">${p<10?'Every child has their own pace, but mention it at her next check-up. ':''}A guide, not a test. It comes from checklists filled in by American parents (Wordbank, Stanford), and ${name}'s list also counts words that aren't on them.</p><button class="ln" data-share>Share a picture</button></div>`)}
-  else out.push(`<div class="k" ${paint(2)}><p class="num">${n}</p><h2>words ${name} uses</h2>${added?`<p>${added}</p>`:''}<button class="ln" data-share>Share a picture</button></div>`);
-  /* What to work on: one word from the family's list, then what children this age often say next */
-  const C=x=>ref?(norm(x)?share(norm(x).v,age):0):0,J=at('working','understands').sort((a,b)=>C(b)-C(a)||(a.id<b.id?-1:1)),j=J[(day(T)+tryAt)%(J.length||1)];
-  const nxt=ref?Object.entries(typ.words).filter(([w,v])=>v[2]&&!find(w)).sort((a,b)=>share(b[1],age)-share(a[1],age)).slice(0,8).map(([w])=>w[0].toUpperCase()+w.slice(1)):[];
-  if(j||nxt.length)out.push(`<div class="k" ${paint(1)}>${j?`<h2>Word to try today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${J.length>1?'<button class="ln" data-try>Another one</button>':''}`:''}${nxt.length?`<h2 class="h3">Often next at her age</h2><p>Heard one? Tap it to add it.</p><div class="ch">${nxt.map(w=>`<button data-pick="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}</div>`);
-  /* Say it back, a little longer */
+  /* 1. What's new */
+  const span=Math.min(14,day(T)-day(start())),since=back(T,span),nw=span>0?l.filter(x=>okDate(x.said)&&x.said>since).sort((a,b)=>b.said.localeCompare(a.said)):[],few=(nw.length?nw:l).slice(0,9);
+  out.push(`<div class="k" ${paint(2)}><h2>${nw.length?`${nw.length} new word${nw.length===1?'':'s'} in the last ${span===1?'day':span+' days'}`:'Newest words'}</h2><div class="row">${few.map(x=>sticker(x,'says')).join('')}</div>${nw.length>few.length?`<p>And ${nw.length-few.length} more.</p>`:''}<button class="ln" data-share>Share a picture</button></div>`);
+  /* 2. One thing to try today, from the family's own list, with a button to record it on the spot */
+  const C=x=>ref?(norm(x)?share01(norm(x).v,age):0):0,J=at('working','understands').sort((a,b)=>C(b)-C(a)||(a.id<b.id?-1:1)),j=J[(day(T)+tryAt)%(J.length||1)];
   if(!said().some(x=>x.id===mix?.id))newMix();
-  if(mix)out.push(`<div class="k" ${paint(7)}><h2>Say a bit more back</h2><p>When ${name} says “${esc(show(all.find(x=>x.id===mix.id)).toLowerCase())}”, you say:</p><div class="flip">${esc(mix.say)}</div><button class="ln" data-mix>Another one</button></div>`);
-  /* Words few children her age say */
-  const rare=ref?l.map(x=>[x,norm(x)]).filter(r=>r[1]).map(([x,m])=>[show(x),share(m.v,age)*100]).filter(r=>r[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,5):[];
-  if(rare.length>2)out.push(`<div class="k" ${paint(6)}><h2>Unusual words for her age</h2><p>How many children her age say them:</p><dl>${rare.map(([w,v])=>`<dt>${esc(w)}</dt><dd>${v<1?'fewer than 1':'about '+Math.round(v)} in 100</dd>`).join('')}</dl></div>`);
-  /* Guess the word */
+  const back2=mix?`<p>When ${name} says “${esc(show(all.find(x=>x.id===mix.id)).toLowerCase())}”, you say:</p><div class="flip">${esc(mix.say)}</div><button class="ln" data-mix>Another one</button>`:'';
+  if(j)out.push(`<div class="k" ${paint(3)}><h2>Try this today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${ro?'':`<p><b>Did she say it?</b></p><div class="ft two"><button class="go" data-did="says" data-id="${esc(j.id)}">Yes, on her own</button><button class="go" data-did="copies" data-id="${esc(j.id)}">Yes, after me</button></div>`}${J.length>1?'<button class="ln" data-try>Another word</button>':''}${back2?`<details data-k="mix"><summary>Or say a bit more back</summary>${back2}</details>`:''}</div>`);
+  else if(back2)out.push(`<div class="k" ${paint(3)}><h2>Try this today: say a bit more back</h2>${back2}</div>`);
+  /* 3. Guess the word */
   if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
-  if(z)out.push(`<div class="k" ${paint(5)}><h2>What does ${name} mean?</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
-  /* Groups */
+  if(z)out.push(`<div class="k" ${paint(5)}><h2>Guess what ${name} means</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
+  /* 4. Her own growth */
+  if(span>0){const [svg,rows]=progress(name,l);out.push(`<div class="k pl"><h2>Vocabulary growth</h2><p>${name} uses ${n} words, up from ${rows[0][1]} when the list began.</p>${svg}<p id="pt" class="src">Spoken words she uses on her own. Touch the chart to see a day.</p>
+    <details data-k="days"><summary>See the numbers</summary><table><tr><th>Day</th><th>Words</th></tr>${rows.map(([d,v])=>`<tr><td>${d}</td><td>${v}</td></tr>`).join('')}</table></details></div>`)}
+  /* 5. Comparisons, for those who want them. The chart, its table and the sentence all read the same curve. */
+  if(ref){const p=percentile(age,n),q=Math.round(p/5)*5,o=q%10===1&&q!==11?'st':'th',R=m=>{const c=col(m).map(Math.round);return`<td>${c[1]}</td><td>${c[3]}</td><td>${c[5]}</td>`};
+    const nxt=Object.entries(typ.words).filter(([w,v])=>v[2]&&!find(w)).sort((a,b)=>share01(b[1],age)-share01(a[1],age)).slice(0,8).map(([w])=>w[0].toUpperCase()+w.slice(1));
+    const rare=l.map(x=>[x,norm(x)]).filter(r=>r[1]).map(([x,m])=>[show(x),share01(m.v,age)*100]).filter(r=>r[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,5);
+    out.push(`<details class="k pl" data-k="cmp"><summary><h2>Explore comparisons</h2></summary><p>How ${name}'s list sits next to other girls her age. A guide, not a test.</p>
+      <h3>${p>=95?'Above the 95th percentile':p<10?'Below the 10th percentile':`Around the ${q}${o} percentile`}</h3><p>${name} uses ${n} words. A typical girl at ${age.toFixed(1)} months says about ${mid(age)}.</p>${growth(name,age,l)}<p id="gt" class="src">Shaded: where 8 in 10 girls are. Touch the chart to see other ages.</p>
+      <details data-k="ages"><summary>See the numbers</summary><table><tr><th>Months</th><th>10th</th><th>Typical</th><th>90th</th></tr><tr><th>${age.toFixed(1)} (now)</th>${R(age)}</tr>${[1,2,3,4].map(i=>Math.floor(age)+i).filter(m=>m<=30).map(m=>`<tr><td>${m}</td>${R(m)}</tr>`).join('')}</table></details>
+      <p class="src">${p<10?'Every child has their own pace, but mention it at her next check-up. ':''}It comes from checklists filled in by American parents (Wordbank, Stanford). Those have a fixed set of words, and ${name}'s list counts any word, so the two aren't a perfect match. Gestures and repeats aren't counted.</p>
+      ${rare.length>2?`<h3>Unusual words for her age</h3><p>How many children her age say them:</p><dl>${rare.map(([w,v])=>`<dt>${esc(w)}</dt><dd>${v<1?'fewer than 1':'about '+Math.round(v)} in 100</dd>`).join('')}</dl>`:''}
+      ${nxt.length?`<h3>Often next at her age</h3><p>${ro?'':'Heard one? Tap it to add it.'}</p><div class="ch">${nxt.map(w=>`<button data-pick="${esc(w)}"${ro?' disabled':''}>${esc(w)}</button>`).join('')}</div>`:''}</details>`)}
+  /* 6. Fun facts */
   const G={};for(const x of l){const t=LABEL[x.t]?x.t:groupOf.get(stem(key(show(x))))||'Thing';G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
-  out.push(`<div class="k" ${paint(4)}><h2>${name}'s biggest group: ${esc(list(lead))}</h2><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
-  /* Letters */
   const L={};for(const x of l){const c=[...show(x)][0].toUpperCase();L[c]=(L[c]||0)+1}const lt=Object.entries(L).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),most=lt[0][1],fav=lt.filter(r=>r[1]===most).map(r=>r[0]);
-  if(most>1)out.push(`<div class="k" ${paint(3)}><h2>${fav.length>4?'No favourite letter yet':`${name}'s favourite letter${fav.length>1?'s are':' is'} ${esc(list(fav))}`}</h2><div class="bars">${lt.slice(0,6).map(([c,v])=>`<span class="l">${esc(c)}</span><i style="width:${v/most*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
-  const open=el.querySelector('details')?.open;el.innerHTML=out.join('');if(open)el.querySelector('details').open=true;
+  out.push(`<div class="k pl"><h2>Fun facts</h2><h3>Biggest group: ${esc(list(lead))}</h3><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div>${most>1?`<h3>${fav.length>4?'No favourite letter yet':`Favourite letter${fav.length>1?'s':''}: ${esc(list(fav))}`}</h3><div class="bars">${lt.slice(0,6).map(([c,v])=>`<span class="l">${esc(c)}</span><i style="width:${v/most*100}%"></i><span>${v}</span>`).join('')}</div>`:''}</div>`);
+  const was=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.k);el.innerHTML=out.join('');for(const d of el.querySelectorAll('details'))d.open=was.includes(d.dataset.k);
 }
 /* ---------- A picture to send to the family ---------- */
-async function shareCard(){
-  const c=document.createElement('canvas'),W=c.width=1080,H=c.height=1350,g=c.getContext('2d'),n=says().length,F=s=>`800 ${s}px Grandstander,"Trebuchet MS",sans-serif`;
-  try{await document.fonts.load(F(90))}catch{}
+const share=m=>shareCard(m).catch(()=>tell('Could not make the picture. Try again.'));
+async function shareCard(m){
+  const c=document.createElement('canvas'),W=c.width=1080,H=c.height=1350,g=c.getContext('2d'),n=says().length,F=s=>`800 ${s}px Grandstander,"Trebuchet MS",sans-serif`,S=s=>`600 ${s}px "Nunito Sans",sans-serif`,star=[...STEPS].reverse().find(s=>s<=n);
+  try{await Promise.all([document.fonts.load(F(90)),document.fonts.load(S(40))])}catch{}
   g.fillStyle='#ffcf33';g.fillRect(0,0,W,H);
-  const svg=$('kidpic').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','450');svg.setAttribute('height','504');svg.removeAttribute('class');
-  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML);await im.decode();g.drawImage(im,(W-450)/2,70,450,504);
-  g.fillStyle='#241a10';g.textAlign='center';let z=108;do{g.font=F(z);z-=4}while(g.measureText($('h').textContent).width>W-120);g.fillText($('h').textContent,W/2,700);
-  g.font='600 44px "Nunito Sans",sans-serif';g.fillText(okDate(kid.born)?`at ${months(kid.born,today())} months old`:'',W/2,768);
-  /* newest words as stickers, three rows at most */
-  g.font=F(54);const rows=[[]];let w=0;for(const x of says().slice(0,14)){const t=show(x),tw=g.measureText(t).width+72;if(w+tw>W-120){if(rows.length===3)break;rows.push([]);w=0}rows.at(-1).push([t,tw,INK[hash(x.id)%8]]);w+=tw+22}
-  rows.forEach((r,i)=>{let x=(W-r.reduce((a,b)=>a+b[1]+22,-22))/2;const y=850+i*140;for(const [t,tw,k] of r){g.fillStyle='#fff';g.beginPath();g.roundRect(x-8,y-8,tw+16,112,34);g.fill();g.fillStyle=k;g.beginPath();g.roundRect(x,y,tw,96,26);g.fill();g.fillStyle='#241a10';g.fillText(t,x+tw/2,y+68);x+=tw+22}});
-  g.font='600 36px "Nunito Sans",sans-serif';g.fillText('Newest words first',W/2,1300);
+  const svg=$('kidpic').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','400');svg.setAttribute('height','448');svg.removeAttribute('class');
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML);await im.decode();g.drawImage(im,(W-400)/2,56,400,448);
+  /* the last star she reached */
+  if(star){const x=850,y=190,R=112;g.beginPath();for(let i=0;i<32;i++){const a=i/32*Math.PI*2-Math.PI/2,q=i%2?R*.84:R;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fillStyle='#c93328';g.fill();g.fillStyle='#fff';g.textAlign='center';g.font=F(star>99?66:78);g.fillText(star,x,y+20);g.font=S(30);g.fillText('words',x,y+58)}
+  const title=m?`${m} words!`:$('h').textContent;g.fillStyle='#241a10';g.textAlign='center';let z=m?150:108;do{g.font=F(z);z-=4}while(g.measureText(title).width>W-120);g.fillText(title,W/2,644);
+  const mo=okDate(kid.born)?months(kid.born,today()):-1;g.font=S(42);g.fillText([m?kid.name:'',mo>=0?`${mo} month${mo===1?'':'s'} old`:'',nice(today())].filter(Boolean).join(' · '),W/2,714);
+  /* newest words as stickers with the way she says them, three rows at most */
+  const rows=[[]];let w=0;for(const x of says().slice(0,14)){const t=show(x),h=sounds(x)?`“${sounds(x)}”`:'';g.font=F(52);let tw=g.measureText(t).width;g.font=S(32);tw=Math.max(tw,h?g.measureText(h).width:0)+68;if(w+tw>W-110){if(rows.length===3)break;rows.push([]);w=0}rows.at(-1).push([t,h,tw,INK[hash(x.id)%8]]);w+=tw+22}
+  rows.forEach((r,i)=>{let x=(W-r.reduce((a,b)=>a+b[2]+22,-22))/2;const y=778+i*162;for(const [t,h,tw,k] of r){g.fillStyle='#fff';g.beginPath();g.roundRect(x-8,y-8,tw+16,138,34);g.fill();g.fillStyle=k;g.beginPath();g.roundRect(x,y,tw,122,26);g.fill();g.fillStyle='#241a10';g.font=F(52);g.fillText(t,x+tw/2,y+(h?60:80));if(h){g.font=S(32);g.fillText(h,x+tw/2,y+102)}x+=tw+22}});
+  g.font=S(34);g.fillText('Newest words first',W/2,1306);
   const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],`${key(kid.name)||'first'}-${n}-words.png`,{type:'image/png'});
   if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')tell('Could not share the picture. Try again.')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);tell('Picture saved to your downloads.')}
+/* Each tab remembers how far down it was */
+const spot={};let tab='words';if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(){const to=location.hash==='#stats'?'stats':'words';if(to!==tab){spot[tab]=scrollY;tab=to;route();scrollTo(0,spot[to]??Math.min(spot.words??0,document.querySelector('header').offsetHeight))}else route()}
 function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-stats').hidden=!s;
   for(const [k,on] of [['words',!s],['stats',s]])on?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}
 
@@ -477,17 +553,23 @@ $('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e
   const own=names({w}),clash=all.find(y=>y.id!==editing&&names(y).some(k=>own.includes(k)));
   if(!key(w)||clash){$('e-w').setCustomValidity(clash?`${show(clash)} is already in the album.`:'Type a word.');$('e-w').reportValidity();return}
   const s=$('ef').elements.s.value||x.s,up=s!==x.s&&s==='says';
-  const y={...x,w,s,said:up?today():x.said,...(up?{added:new Date().toISOString()}:{}),h:$('e-h').value.trim(),t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t};
-  gate(()=>{$('ed').close();put('words',y).then(()=>tell(`Saved ${show(y)}.`,()=>put('words',x).then(undone,failed)),failed)})});
+  const h=$('e-h').value.trim(),spoken=s==='says'&&GEST.test(h)&&(x.s==='gesture'||!!x.spoken);
+  const y={...x,w,s,spoken,said:up?today():x.said,...(up?{added:new Date().toISOString()}:{}),h,t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t};
+  gate(()=>{$('ed').close();save(y,()=>{const n=says().length,big=up&&tidy(y).s==='says'&&STEPS.includes(n);tell(big?`${show(y)} makes ${n} words!`:tidy(y).s==='gesture'&&x.s!=='gesture'?`Saved. ${show(y)} is now under gestures.`:`Saved ${show(y)}.`,undoTo(x),'',big?[['Share',()=>share(n)]]:null);if(big)party(big)})})});
 $('e-w').addEventListener('input',()=>$('e-w').setCustomValidity(''));
 $('e-x').addEventListener('click',()=>$('ed').close());
-$('e-r').addEventListener('click',()=>{const x=all.find(y=>y.id===editing);if(x)gate(()=>{$('ed').close();drop(x.id).then(()=>tell(`Removed ${show(x)}.`,()=>put('words',x).then(undone,failed)),failed)})});
+$('e-r').addEventListener('click',()=>{const x=all.find(y=>y.id===editing);if(x)gate(()=>{$('ed').close();erase(x,()=>tell(`Removed ${show(x)}.`,undoTo(x)))})});
 $('kf').addEventListener('submit',e=>{const n=$('k-n').value.trim(),b=$('k-b').value;if(!n||!okDate(b)||b>today()){e.preventDefault();return}
   put('settings',{...(kid||{}),id:'child',name:n,born:b,start:okDate(kid?.start)?kid.start:today()}).catch(failed)});
 $('f').addEventListener('submit',e=>{e.preventDefault();add()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,again=s=>{stats();document.querySelector(s)?.focus({preventScroll:true})};
   if('undo' in d){const f=undo;quiet();if(f)gate(f)}
+  else if(d.act){const f=acts[+d.act]?.[1];f?.()}
   else if(d.add)add(d.add);
+  else if('asnew' in d){asNew=key($('q').value);typing();document.querySelector('[data-add]:not([hidden])')?.focus()}
+  else if('only' in d){only=d.only;wall();document.querySelector(`[data-only="${only}"]`)?.focus({preventScroll:true})}
+  else if(d.more){open.add(d.more);wall()}
+  else if(d.did){const x=all.find(y=>y.id===d.id);if(x)gate(()=>commit(x.w,d.did))}
   else if(d.w)peel(d.w);
   else if('tosort' in d)gate(()=>{sorting=new Map(at('says','copies').map(x=>[x.id,x.s]));wall();$('v-words').scrollIntoView({block:'start'})})
   else if(d.sort){sorting.set(d.sort,sorting.get(d.sort)==='copies'?'says':'copies');const y=scrollY;wall();scrollTo(0,y);document.querySelector(`[data-sort="${CSS.escape(d.sort)}"]`)?.focus({preventScroll:true})}
@@ -497,13 +579,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('next' in d){newQuiz();again('[data-next]')}
   else if('mix' in d){newMix();again('[data-mix]')}
   else if('try' in d){tryAt++;again('[data-try]')}
-  else if(d.pick){$('q').value=d.pick;history.replaceState(null,'','#words');route();typing();scrollTo(0,0)}
-  else if('share' in d)shareCard().catch(()=>tell('Could not make the picture. Try again.'))});
-addEventListener('hashchange',()=>{route();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
+  else if(d.pick){$('q').value=d.pick;typing();$('q').focus({preventScroll:true})}
+  else if('share' in d)share()});
+addEventListener('hashchange',go);
 
 /* ---------- Start ---------- */
 async function boot(was){
-  route();const slow=setTimeout(()=>{if(!ready.words)$('sub').textContent='Still connecting. Check your internet connection.'},10000);
+  go();const slow=setTimeout(()=>{if(!ready.words)$('sub').textContent='Still connecting. Check your internet connection.'},10000);
   if(window.claude?.use){const db=await window.claude.use('db').catch(()=>null);
     if(!db){clearTimeout(slow);$('sub').textContent='The album is not available here. Sign in to Claude and open it again.';return}
     store=fromDb(db);window.claude.use('user').then(async u=>{if(u&&await u.can?.('data.write').catch(()=>null)===false){ro=true;draw()}}).catch(()=>{});
@@ -516,7 +598,7 @@ async function boot(was){
   const bad=()=>{clearTimeout(slow);$('wall').textContent='';$('f').hidden=true;$('sub').textContent='Lost the connection. Close this page and open it again.'};
   fetch('typical.json').then(r=>r.ok?r.json():null).then(j=>{if(j){typ=j;if(ready.words&&ready.settings)stats()}}).catch(()=>{});
   store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;lock=l.find(x=>x.id==='lock'&&x.h&&x.salt)||null;if(!c)sure=true;got('settings',c)},bad);
-  store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w);got('words',c)},bad);
+  store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w).map(tidy);got('words',c)},bad);
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({q:$('q').value,e:$('ed').open?{id:editing,w:$('e-w').value,h:$('e-h').value,s:$('ef').elements.s.value}:null}));

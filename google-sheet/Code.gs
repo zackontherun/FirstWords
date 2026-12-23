@@ -2,7 +2,7 @@
  * First words: makes this Google Sheet the family's shared album.
  *
  * "Words" tab:    Word | How it sounds | How well | Since   (only Word is needed)
- *                 How well is Uses, Repeats, Understands or Working on. Blank counts as Uses.
+ *                 How well is Uses, Repeats, Understands, Gesture or Working on. Blank counts as Uses.
  * "Settings" tab: Name, Age counted from, PIN           (label in A, value in B)
  *
  * The website reads the words. Adding, changing or removing one needs the PIN,

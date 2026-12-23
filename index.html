@@ -5,6 +5,12 @@
 <title>First words</title>
 <meta name="claude:search" content="A sticker album of a toddler's first words. The family types one word, taps whether the child uses, repeats or understands it, and it lands on the page as a new sticker. A second page has playful stats: progress to the next milestone, favourite letters, a guess-the-word game and two-word mixes. Bright board-book look. Also called a baby word tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffcf33">
+<meta property="og:title" content="First words"><meta property="og:description" content="A sticker album of her words so far.">
+<meta property="og:image" content="https://zackontherun.github.io/FirstWords/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
 <style>
@@ -32,22 +38,28 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 <body>
 
 <style>
-header{background:var(--sun);padding-block:18px 22px}
-.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}
-.who svg{width:clamp(96px,19vw,156px);display:block;transform-origin:50% 100%}
+header{background:var(--sun);padding-block:12px 14px}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.who svg{width:clamp(74px,13vw,124px);display:block;transform-origin:50% 100%}
 .yay{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-14px) rotate(-5deg)}}
-h1{color:var(--head);font-size:clamp(34px,7.4vw,58px)}
-#sub{margin-top:6px;font-weight:600}
-.bub{position:relative;background:var(--card);border-radius:22px;padding:12px;margin-top:18px;max-width:640px;display:grid;gap:8px}
-.bub div{display:flex;flex-wrap:wrap;gap:8px}.bub div button{flex:1 1 auto;padding:8px 5px;font-weight:700;font-size:16px}.bub .ln{border-color:var(--go)}
-.bub::before{content:"";position:absolute;left:48px;top:-15px;border:solid transparent;border-width:0 6px 16px 22px;border-bottom-color:var(--card)}
+h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
+#sub{margin-top:2px;font-weight:600}
+.bub{position:relative;background:var(--card);border-radius:20px;padding:10px;margin-top:10px;max-width:640px;display:grid;gap:8px}
+.bub::before{content:"";position:absolute;left:34px;top:-12px;border:solid transparent;border-width:0 5px 13px 18px;border-bottom-color:var(--card)}
+#ad{display:flex;flex-wrap:wrap;gap:8px}#ad p{flex:1 0 100%;font-weight:600;padding-inline:4px}#ad button{flex:1 1 auto;padding:8px 5px}
 #q{font:600 21px var(--disp);border-color:transparent;background:light-dark(#f6f1e8,#322a3e)}
-#say{margin-top:8px;font-weight:700;min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
-#say button{text-decoration:underline;padding:0 10px}
-#ms{max-width:640px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:800 20px var(--disp)}
-#ms div{height:18px;border-radius:9px;background:light-dark(#fff9,#0006);overflow:hidden}#ms i{display:block;height:100%;border-radius:9px;background:#e8483b;transition:width .6s}
-#ms span{display:grid;place-items:center;width:54px;height:54px;padding-top:3px;background:#d63a2e;color:#fff;clip-path:polygon(50% 0,61% 13%,78% 7%,81% 24%,98% 27%,90% 43%,100% 57%,85% 66%,85% 84%,67% 82%,58% 98%,45% 87%,29% 95%,24% 78%,6% 76%,12% 59%,0 47%,14% 36%,11% 19%,29% 19%,36% 3%)}
+#ms{max-width:640px;margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+#ms p{font-weight:600;font-size:15px;line-height:1.3}
+#ms div div{height:13px;margin-top:4px;border-radius:7px;background:light-dark(#fff9,#0006);overflow:hidden}#ms i{display:block;height:100%;border-radius:7px;background:#e8483b;transition:width .6s}
+#ms span{display:grid;place-items:center;width:46px;height:46px;padding-top:3px;font:800 17px var(--disp);background:#d63a2e;color:#fff;clip-path:polygon(50% 0,61% 13%,78% 7%,81% 24%,98% 27%,90% 43%,100% 57%,85% 66%,85% 84%,67% 82%,58% 98%,45% 87%,29% 95%,24% 78%,6% 76%,12% 59%,0 47%,14% 36%,11% 19%,29% 19%,36% 3%)}
 #ms span:last-child{background:var(--card);color:var(--ink)}
+/* Messages float above the bottom edge, and above the phone's keyboard, so they show wherever you are on the page */
+#toast{position:fixed;z-index:8;left:50%;bottom:calc(var(--kb,0px) + 14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100vw - 24px));padding:10px 10px 10px 18px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 6px 24px #0006;animation:up .25s}
+@keyframes up{from{transform:translate(-50%,20px);opacity:0}}
+.srt #toast{bottom:calc(var(--kb,0px) + 92px)}
+#toast div{display:flex;align-items:center;gap:8px;min-height:44px}#toast span{flex:1}
+#toast button{color:inherit;font-weight:700}#toast [data-undo]{text-decoration:underline}
+#toast form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:4px 0 2px -8px}#toast input{color:var(--ink)}#toast form button{border:2px solid currentColor}
 </style>
 <header><div class="in">
   <div class="who">
@@ -63,10 +75,11 @@ h1{color:var(--head);font-size:clamp(34px,7.4vw,58px)}
     </svg>
     <div><h1 id="h">First words</h1><p id="sub">Opening the album…</p></div>
   </div>
-  <form class="bub" id="f" autocomplete="off" hidden><input id="q" aria-label="New word" placeholder="New word" maxlength="40" enterkeyhint="done"><div role="group" aria-label="How well is it known?"><button type="button" class="go" data-add="says">Uses it</button><button type="button" class="ln" data-add="copies">Repeats it</button><button type="button" class="ln" data-add="understands">Understands it</button></div></form>
-  <p id="say" role="status"></p>
-  <div id="ms" role="img" hidden><span></span><div><i></i></div><span></span></div>
+  <form class="bub" id="f" autocomplete="off" hidden><input id="q" aria-label="New word" placeholder="New word" maxlength="40" enterkeyhint="done">
+    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><button type="button" class="go" data-add="says">Uses</button><button type="button" class="go" data-add="copies">Repeats</button><button type="button" class="go" data-add="understands">Understands</button></div></form>
+  <div id="ms" role="img" hidden><span></span><div><p id="say"></p><div><i></i></div></div><span></span></div>
 </div></header>
+<div id="toast" role="status" hidden></div>
 
 <style>
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line)}
@@ -75,12 +88,14 @@ nav a{padding:12px 14px 9px;min-height:50px;color:var(--soft);text-decoration:no
 #lk{margin-left:auto;align-self:center;width:48px;padding:0;display:grid;place-items:center}
 #lk svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#lk rect{fill:light-dark(#ffcf33,#6a5410)}
 nav a[aria-current]{color:var(--ink);border-color:var(--go)}
-main{padding-block:26px 90px}
-.sec{margin-bottom:34px}.sec h2{font-size:27px}.sec p{color:var(--soft);margin:2px 0 14px}
-.sh{display:flex;justify-content:space-between;align-items:start;gap:12px}.sh button{flex:none}
+main{padding-block:20px 110px}
+#v-words{scroll-margin-top:72px}
+.sec{margin-bottom:34px}.sec h2{font-size:clamp(21px,5.8vw,28px)}.sec p{color:var(--soft);margin:2px 0 12px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}.sh button{flex:none;padding:6px 12px;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
 .st.copies{background:light-dark(color-mix(in srgb,var(--c) 28%,#fff),color-mix(in srgb,var(--c) 14%,#191420));border:3px dashed var(--c);border-color:light-dark(color-mix(in srgb,var(--c) 70%,#241a10),var(--c));color:var(--ink);box-shadow:none}
 .st.understands,.st.working{background:none;border:3px solid var(--line);color:var(--ink);box-shadow:none}.st.working{color:var(--soft)}
+.wait i{height:50px;border-radius:16px;background:var(--line);animation:wait 1.2s infinite alternate}@keyframes wait{to{opacity:.45}}
 .dn{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 0;background:var(--bg);border-top:2px solid var(--line);font-weight:600}
 .st{--r:0deg;padding:9px 15px 8px;border:4px solid light-dark(#fff,#f3ecff);border-radius:16px;background:var(--c);color:#241a10;font:800 clamp(21px,3.4vw,28px)/1.1 var(--disp);transform:rotate(var(--r));box-shadow:0 1px 5px light-dark(#0003,#000a);transition:transform .15s}
 .st:hover{transform:rotate(0) scale(1.06)}
@@ -91,7 +106,7 @@ main{padding-block:26px 90px}
 </style>
 <nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
 <main class="in">
-<section id="v-words"><div id="wall"></div></section>
+<section id="v-words"><div id="wall"><div class="row wait" aria-hidden="true"><i style="width:92px"></i><i style="width:134px"></i><i style="width:84px"></i><i style="width:76px"></i><i style="width:88px"></i><i style="width:112px"></i><i style="width:80px"></i><i style="width:104px"></i><i style="width:70px"></i><i style="width:120px"></i><i style="width:96px"></i><i style="width:84px"></i><i style="width:110px"></i><i style="width:74px"></i><i style="width:126px"></i><i style="width:90px"></i></div></div></section>
 
 <style>
 #v-stats{columns:320px;column-gap:16px}
@@ -126,7 +141,7 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;min-height:0;mar
 .cf{position:fixed;z-index:9;width:12px;height:12px;border-radius:3px;pointer-events:none}
 </style>
 <dialog id="ed" aria-labelledby="edh"><form id="ef" method="dialog">
-  <div><h2 id="edh"></h2><p id="when"></p></div>
+  <div><h2 id="edh" tabindex="-1" autofocus style="outline:0"></h2><p id="when"></p></div>
   <label>Word<input id="e-w" maxlength="40" required></label>
   <label><span id="e-hl">How it sounds</span><input id="e-h" maxlength="40" placeholder="Optional"></label>
   <fieldset><legend id="e-kl"></legend>
@@ -176,6 +191,16 @@ const STAGE={working:['Working on','Working on','Not there yet. Keep trying thes
   copies:['Repeats','Repeats after us','Says it only right after hearing it.'],
   says:['Uses','Uses on her own','Says it for a reason, without hearing it first.']};
 const RANK=Object.keys(STAGE),stageOf=t=>/^\s*(repeat|cop)/i.test(t)?'copies':/^\s*under/i.test(t)?'understands':/^\s*work/i.test(t)?'working':'says';
+/* What to do for a word that isn't said yet, from the family's own list. */
+const TIPS={grandpa:'Use one name for him, and have everyone use it.',thankyou:'Say it each time she hands you something. "Ta" counts.',peekabooboo:'Pause before "boo" and let her fill it in.',nightnight:'Say it at every bedtime, as part of the routine.',
+  woofwoof:'Say it whenever Mochi barks or a dog turns up in a book.',vroombeepbeep:'Say it with toy cars, and when you start the car.',mooquack:'Make the sound at an animal book, then pause for her.',book:'Name it whenever she brings you one.',
+  allgone:'Show the empty bowl, palms up: "All gone!"',open:'Hand her a closed box and wait for her to ask.'};
+const TIP="Say it when it's right in front of her, then wait a few seconds for her turn.";
+/* A slightly longer way to say a word back to her. */
+const FOOD=/^(milk|banana|water|bread|rice|egg|apple|juice|biscuit|cheese|noodles?|yoghurt|yogurt|grapes?|orange|berry|berries|cake|bun)$/,DO=/^(eat|go|walk|run|play|dance|jump|sing|read|sleep|sit|draw|climb|swim|clap)$/;
+const MORE={up:['Pick you up!','Up we go!'],more:['More, please!','Want some more?'],done:['All done!'],kiss:['Big kiss!'],cough:['Big cough!'],come:['Come here!'],open:['Open it!'],hug:['Big hug!'],bath:['Bath time!'],hi:['Hi, Mama!'],byebye:['Bye-bye, car!'],no:['No, thank you.'],please:['Milk, please!'],out:["Let's go out!"],there:['Over there!'],where:['Where is it?'],scared:['Feeling scared?'],nomore:['No more milk.'],wow:['Wow, so big!'],yumyum:['Yum yum, banana!']};
+const longer=x=>{const w=show(x),l=w.toLowerCase(),k=key(w),n=Kid();if(MORE[k])return MORE[k];if(x.t==='People'||x.t==='Pet')return[`Hi, ${w}!`,`Where's ${w}?`,`Bye-bye, ${w}!`];
+  if(x.t==='Body')return[`${n}'s ${l}!`];if(FOOD.test(l))return[`More ${l}?`,`${w}, please!`];if(DO.test(l))return[`Let's ${l}!`];if(x.t==='Thing')return[`Hello, ${l}!`,`Bye-bye, ${l}!`,`Big ${l}!`];return[]};
 const LABEL={People:'People',Pet:'Pets',Social:'Social words',Sound:'Sounds',Thing:'Things',Action:'Actions',Body:'Body parts',Feeling:'Feelings','Question & place':'Where and there'};
 
 const key=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
@@ -196,12 +221,13 @@ const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const list=a=>a.length<2?a.join(''):`${a.slice(0,-1).join(', ')} and ${a.at(-1)}`;
 
-let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,fresh='',quiz=null,quizOpen=false,mix='';
+let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,fresh='',quiz=null,quizOpen=false,mix=null,tryAt=0;
 let sorting=null;
 let lock=null,sure=false,key4='',pend=null,making=false,misses=0,waitTill=0;
 const at=(...s)=>all.filter(x=>s.includes(x.s)).sort((a,b)=>(b.added||'').localeCompare(a.added||'')||a.w.localeCompare(b.w));
 const says=()=>at('says');
 const find=w=>{const k=stem(key(w));return k?all.find(x=>names(x).includes(k)):null};
+const said=()=>at('says','copies');
 const start=()=>okDate(kid?.start)?kid.start:today();
 const countAt=d=>says().filter(x=>(okDate(x.said)?x.said:start())<=d).length;
 
@@ -221,9 +247,9 @@ const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
 /* A Google Sheet as the shared album (google-sheet/Code.gs). It checks the PIN itself on every change.
    Column C of the sheet holds how well a word is known; the script passes it through as t. Changes show at once,
    wait in line, and are sent one at a time. */
-const fromSheet=url=>{const K='first-words-sheet';let subs=[],now=null,todo=[],line=Promise.resolve(),pin='',alias={},ok=false;
+const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,todo=[],line=Promise.resolve(),pin='',alias={},ok=false;
   const rows=(a,c)=>c==='words'?todo.reduce((w,f)=>f(w),a.words).map(({t,...x})=>({...x,s:stageOf(t),t:names(x).map(k=>groupOf.get(k)).find(Boolean)||'Thing',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
-    [{id:'child',name:a.name||'Your child',born:a.born,start:a.words.reduce((m,x)=>x.said&&x.said<m?x.said:m,today())},...(a.pinSet?[{id:'lock',h:'sheet',salt:'sheet'}]:[])];
+    [{id:'child',name:a.name||'Your child',born:a.born,start:okDate(since)?since:a.words.reduce((m,x)=>x.said&&x.said<m?x.said:m,today())},...(a.pinSet?[{id:'lock',h:'sheet',salt:'sheet'}]:[])];
   const push=cached=>subs.forEach(([c,cb])=>cb(rows(now,c),cached));
   const take=a=>{now=a;ok=true;try{localStorage.setItem(K,JSON.stringify(a))}catch{}};
   const ask=async body=>{let a;try{a=await(await fetch(body?url:url+'?t='+Date.now(),body?{method:'POST',body:JSON.stringify({...body,pin:body.pin??pin})}:{})).json()}catch{throw{code:'offline'}}if(a.error)throw{code:a.error};return a};
@@ -250,10 +276,16 @@ const failed=e=>{if(e?.code==='invalid_argument'){ro=true;draw();tell('Not saved
   else if(e?.code==='dup')tell('That word is already in the album.')
   else if(e?.code==='wait')tell('Too many wrong PINs. Changes are paused for a while.')
   else tell(e?.code==='quota_exceeded'?'Not saved. The album is full.':'Not saved. Check your connection and try again.')};
-function tell(msg,undoing){clearTimeout(sayT);undo=undoing||null;
-  $('say').innerHTML=`<span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}`;
-  sayT=setTimeout(quiet,9000)}
-function quiet(){clearTimeout(sayT);sayT=0;undo=null;const n=says().length,s=STEPS.find(v=>v>n);$('say').textContent=n&&s&&!ro?`${s-n} more word${s-n===1?'':'s'} to the next star`:''}
+function tell(msg,undoing,ask){clearTimeout(sayT);undo=undoing||null;const t=$('toast');
+  t.innerHTML=`<div><span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}</div>${ask?`<form data-ask="${esc(ask)}" autocomplete="off"><input aria-label="How does ${esc(Kid())} say it?" placeholder="How does ${esc(Kid())} say it?" maxlength="40" enterkeyhint="done"><button>Save</button></form>`:''}`;
+  t.hidden=true;void t.offsetWidth;t.hidden=false;sayT=setTimeout(quiet,ask?14000:9000)}
+function quiet(){clearTimeout(sayT);sayT=0;undo=null;$('toast').hidden=true;$('toast').textContent=''}
+/* The optional "How does she say it?" box waits while someone is typing in it */
+$('toast').addEventListener('focusin',e=>{if(e.target.matches('input'))clearTimeout(sayT)});
+$('toast').addEventListener('focusout',e=>{if(e.target.matches('input')&&!e.target.value.trim()){clearTimeout(sayT);sayT=setTimeout(quiet,5000)}});
+$('toast').addEventListener('submit',e=>{e.preventDefault();const x=all.find(y=>y.id===e.target.dataset.ask),h=e.target.querySelector('input').value.trim().replace(/\s+/g,' ');if(!x||!h){quiet();return}
+  gate(()=>{tell('Saving…');put('words',{...x,h}).then(()=>tell(`${show(x)} is “${h}”. Got it.`,()=>put('words',x).then(undone,failed)),failed)})});
+if(window.visualViewport){const v=visualViewport,lift=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px');v.addEventListener('resize',lift);v.addEventListener('scroll',lift)}
 const undone=()=>tell('Undone.');
 
 /* ---------- PIN: asked once per visit before anything is changed ----------
@@ -302,29 +334,33 @@ $('l-new').addEventListener('click',()=>{$('ld').close();pend=null;askPin(true)}
 const Kid=()=>kid?.name||'Your child';
 function add(to){
   const w=$('q').value.trim().replace(/\s+/g,' '),hit=find(w);if(!key(w)||!store||ro){$('q').focus();return}
-  if(!to){tell(`Does ${Kid()} use it, repeat it or understand it? Tap one.`);document.querySelector('[data-add]').focus();return}
+  if(!to){const b=document.querySelector('[data-add]:not([hidden])');if(b){tell('Tap how well she knows it.');b.focus();return}to='says'}
   if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to)){tell(`${Kid()} already ${STAGE[hit.s][0].toLowerCase()} ${show(hit)}!`);
     if(location.hash==='#stats'){location.hash='words';route()}
     const el=document.querySelector(`[data-w="${CSS.escape(hit.id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig')}
     $('q').select();return}
   gate(()=>commit(w,to))}
+function typing(){const w=$('q').value,hit=key(w)?find(w):null,rank=hit?RANK.indexOf(hit.s):-1;$('ad').hidden=!key(w);
+  $('adl').textContent=!hit?`Add as a word ${Kid()}…`:hit.s==='says'?`${Kid()} already uses ${show(hit)}.`:hit.s==='working'?`You're working on ${show(hit)}. Now ${Kid()}…`:`${Kid()} already ${STAGE[hit.s][0].toLowerCase()} ${show(hit)}. Now she…`;
+  for(const b of document.querySelectorAll('[data-add]'))b.hidden=rank>=RANK.indexOf(b.dataset.add)}
+$('q').addEventListener('input',typing);
 async function commit(w,to){
   const hit=find(w);if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to))return;
-  const n=at(to).length+1,big=to==='says'&&STEPS.includes(n);let id=hit?.id;
+  const n=at(to).length+1,m=said().length+1,big=to!=='understands'&&hit?.s!=='copies'&&STEPS.includes(m);let id=hit?.id;
   if(!id){const base=idOf(w);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
   const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:to,said:today(),approx:false,added:new Date().toISOString()};
-  $('q').value='';fresh=id;if(store.remote)tell('Saving…');
+  $('q').value='';typing();$('q').blur();fresh=id;if(store.remote)tell('Saving…');
   try{await put('words',x);
-    tell(to!=='says'?`${show(x)}! ${Kid()} ${STAGE[to][0].toLowerCase()} it.`:big?`${show(x)} makes ${n} words!`:`${show(x)}! That's word ${n}.`,()=>(hit?put('words',hit):drop(id)).then(undone,failed));party(big)}
-  catch(e){fresh='';if(!$('q').value)$('q').value=w;failed(e)}
+    tell(big?`${show(x)} makes ${m} words!`:to!=='says'?`Added. ${Kid()} ${STAGE[to][0].toLowerCase()} ${show(x)}.`:`${show(x)}! ${Kid()} uses ${n} words.`,()=>(hit?put('words',hit):drop(id)).then(undone,failed),to!=='understands'&&!x.h?id:'');party(big)}
+  catch(e){fresh='';if(!$('q').value){$('q').value=w;typing()}failed(e)}
 }
 /* ---------- Sorting many at once: tap the ones that are only repeated ---------- */
-async function sorted(){const l=[...sorting].filter(([id,s])=>{const x=all.find(y=>y.id===id);return x&&x.s!==s});sorting=null;wall();
+async function sorted(){const l=[...sorting].filter(([id,s])=>{const x=all.find(y=>y.id===id);return x&&x.s!==s});sorting=null;wall();$('v-words').scrollIntoView({block:'start'});
   if(!l.length){quiet();return}
   let done=0,err=null;const count=()=>tell(`Saving ${done} of ${l.length}…`);count();clearTimeout(sayT);
   await Promise.all(l.map(([id,s])=>put('words',{...all.find(y=>y.id===id),s}).then(()=>{done++;if(!err&&done<l.length){count();clearTimeout(sayT)}},e=>{err=e})));
-  if(!err)tell(`Sorted. ${Kid()} uses ${says().length} and repeats ${at('copies').length}.`);
-  else if(done)tell(`Saved ${done} of ${l.length}. Sort again to finish the rest.`);else failed(err)}
+  if(!err)tell(`Saved. ${Kid()} uses ${says().length} and repeats ${at('copies').length}.`);
+  else if(done)tell(`Saved ${done} of ${l.length}. Tap Mark repeats to finish the rest.`);else failed(err)}
 function party(big){const k=$('kidpic');k.classList.remove('yay');void k.getBoundingClientRect();k.classList.add('yay');
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!k.animate)return;
   const r=$('f').getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(40,r.top);
@@ -336,30 +372,27 @@ function party(big){const k=$('kidpic');k.classList.remove('yay');void k.getBoun
 function draw(){
   if(!(ready.words&&ready.settings))return;
   const n=says().length,name=kid?.name||'Your child',bits=[];
-  $('f').hidden=ro||!kid;$('q').placeholder=kid?`${name}'s new word`:'New word';
+  $('f').hidden=ro||!kid;typing();$('q').placeholder=kid?`${name}'s new word`:'New word';
   $('h').textContent=!kid?'First words':n?`${name} uses ${n} word${n===1?'':'s'}`:`${name}'s first words`;
   if(okDate(kid?.born)){const m=months(kid.born,today());bits.push(`${m} month${m===1?'':'s'} old`)}
   if(ro)bits.push('You can look but not add. Ask for an Editor invite.');else if(!store.shared)bits.push('Changes stay on this device.');
   $('sub').textContent=bits.join('. ');
-  const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;
-  if(next){const [a,b,c]=$('ms').children;a.textContent=prev;c.textContent=next;b.firstChild.style.width=(n-prev)/(next-prev)*100+'%';$('ms').setAttribute('aria-label',`${n} words. Next milestone: ${next}.`)}
-  padlock();if(!sayT)quiet();wall();stats();
+  const m=said().length,next=STEPS.find(s=>s>m),prev=[0,...STEPS].filter(s=>s<=m).at(-1);$('ms').hidden=!m||!next;
+  if(next){const [a,,c]=$('ms').children;a.textContent=prev;c.textContent=next;$('ms').querySelector('i').style.width=(m-prev)/(next-prev)*100+'%';
+    $('say').textContent=`${m===n?'':`Says ${m} with the repeats. `}${next-m} more to the next star`;$('ms').setAttribute('aria-label',`${m} words said. Next star at ${next}.`)}
+  padlock();wall();stats();
 }
 const sticker=(x,s,extra)=>{const q=hash(x.id),h=sounds(x);
   return `<button class="st ${s}${x.id===fresh?' pop':''}" ${extra||`data-w="${esc(x.id)}"`} style="--c:${INK[q%8]};--r:${s==='says'?(q>>>3)%7-3:0}deg">${esc(show(x))}${h?`<small>${esc(h)}</small>`:''}</button>`};
-function wall(){
+function wall(){document.documentElement.classList.toggle('srt',!!sorting);
   if(sorting){const l=at('says','copies');for(const x of l)if(!sorting.has(x.id))sorting.set(x.id,x.s);const n=l.filter(x=>sorting.get(x.id)==='copies').length;
     $('wall').innerHTML=`<div class="sec"><h2>Tap the words ${esc(Kid())} only repeats</h2><p>Leave the ones she says without hearing them first.</p><div class="row">${l.map(x=>{const s=sorting.get(x.id);return sticker(x,s,`data-sort="${esc(x.id)}" aria-pressed="${s==='copies'}"`)}).join('')}</div>
       <div class="dn"><button class="go" data-sorted>Save</button><button class="ln" data-unsort>Cancel</button><span>Uses ${l.length-n}, repeats ${n}</span></div></div>`;return}
   const top=says().length?'says':'copies';
   $('wall').innerHTML=all.length?RANK.slice().reverse().map(s=>{const l=at(s);if(!l.length)return'';
-    return `<div class="sec"><div class="sh"><div><h2>${STAGE[s][1]}: ${l.length}</h2><p>${STAGE[s][2]}</p></div>${s===top&&!ro?'<button class="ln" data-tosort>Sort words</button>':''}</div><div class="row">${l.map(x=>sticker(x,s)).join('')}</div></div>`}).join(''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
+    return `<div class="sec"><div class="sh"><h2>${STAGE[s][1]}: ${l.length}</h2>${s===top&&!ro?'<button class="ln" data-tosort>Mark repeats</button>':''}</div><p>${STAGE[s][2]}</p><div class="row">${l.map(x=>sticker(x,s)).join('')}</div></div>`}).join(''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
   if(fresh&&all.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
-function newMix(){const l=says(),of=(...t)=>l.filter(x=>t.includes(x.t)).map(show),who=of('People','Pet'),act=of('Action').filter(w=>!/^(more|done|up|all gone)$/i.test(w)),thing=of('Thing'),has=w=>l.some(x=>names(x).includes(w)),o=[];
-  for(const w of who)for(const a of act)o.push(`${w} ${a.toLowerCase()}`);
-  if(has('more'))for(const t of thing)o.push(`More ${t.toLowerCase()}`);
-  if(has('where')){for(const w of who)o.push(`Where ${w}?`);for(const t of thing)o.push(`Where ${t.toLowerCase()}?`)}
-  const p=o.filter(s=>s!==mix);mix=p.length?pick(p):''}
+function newMix(){const l=said().filter(x=>longer(x).length),p=l.filter(x=>x.id!==mix?.id),x=pick(p.length?p:l);mix=x?{id:x.id,say:pick(longer(x))}:null}
 function newQuiz(){const l=says().filter(sounds),p=l.filter(x=>x.id!==quiz);quiz=(p.length?pick(p):l[0])?.id||null;quizOpen=false}
 function stats(){
   const l=says(),n=l.length,el=$('v-stats');if(!n||!kid){el.innerHTML='<p class="big">The stats turn up here once there are words in "Uses on her own".</p>';return}
@@ -367,10 +400,13 @@ function stats(){
   /* New words lately, and when the next milestone would land */
   const span=Math.min(14,day(T)-day(start())),more=span>0?n-countAt(back(T,span)):0,next=STEPS.find(s=>s>n);
   if(more>0){const left=(next-n)/(more/span),eta=new Date((day(T)+left)*864e5),d=eta.getUTCDate();
-    out.push(`<div class="k" ${paint(0)}><p class="num">+${more}</p><h2>new word${more===1?'':'s'} in the last ${span===1?'day':span+' days'}</h2>${next&&left<300?`<p>Keep that up and word ${next} arrives in ${d<11?'early':d<21?'mid':'late'} ${eta.toLocaleDateString('en-SG',{month:'long',timeZone:'UTC'})}.</p>`:''}</div>`)}
+    out.push(`<div class="k" ${paint(0)}><p class="num">+${more}</p><h2>word${more===1?'':'s'} added in the last ${span===1?'day':span+' days'}</h2>${next&&left<300&&day(T)-day(start())>=30?`<p>Keep that up and word ${next} arrives in ${d<11?'early':d<21?'mid':'late'} ${eta.toLocaleDateString('en-SG',{month:'long',timeZone:'UTC'})}.</p>`:''}</div>`)}
   /* How well each word is known */
   const S=RANK.slice().reverse().map(s=>[STAGE[s][0],at(s).length]).filter(r=>r[1]),st=Math.max(...S.map(r=>r[1]));
   if(S.length>1)out.push(`<div class="k" ${paint(6)}><h2>How well ${name} knows each word</h2><div class="bars">${S.map(([t,v])=>`<span>${t}</span><i style="width:${v/st*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
+  /* One word to work on today */
+  const J=at('working','understands').sort((a,b)=>a.id<b.id?-1:1),j=J[(day(T)+tryAt)%(J.length||1)];
+  if(j)out.push(`<div class="k" ${paint(1)}><h2>Word to try today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${J.length>1?'<button class="ln" data-try>Another one</button>':''}</div>`);
   /* Guess the word */
   if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
   if(z)out.push(`<div class="k" ${paint(5)}><h2>What does ${name} mean?</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
@@ -385,12 +421,12 @@ function stats(){
   /* Letters */
   const L={};for(const x of l){const c=[...show(x)][0].toUpperCase();L[c]=(L[c]||0)+1}const lt=Object.entries(L).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),top=lt[0][1],fav=lt.filter(r=>r[1]===top).map(r=>r[0]);
   if(top>1)out.push(`<div class="k" ${paint(3)}><h2>${fav.length>4?'No favourite letter yet':`${name}'s favourite letter${fav.length>1?'s are':' is'} ${esc(list(fav))}`}</h2><div class="bars">${lt.slice(0,6).map(([c,v])=>`<span class="l">${esc(c)}</span><i style="width:${v/top*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
-  /* Two-word mixes, made only from words in the album */
-  if(!mix||mix.replace('?','').split(' ').some(w=>find(w)?.s!=='says'))newMix();
-  if(mix)out.push(`<div class="k" ${paint(1)}><h2>Two-word mixes to try next</h2><div class="flip">${esc(mix)}</div><button class="ln" data-mix>Mix again</button></div>`);
+  /* Say it back, a little longer */
+  if(!said().some(x=>x.id===mix?.id))newMix();
+  if(mix)out.push(`<div class="k" ${paint(7)}><h2>Say a bit more back</h2><p>When ${name} says “${esc(show(all.find(x=>x.id===mix.id)).toLowerCase())}”, you say:</p><div class="flip">${esc(mix.say)}</div><button class="ln" data-mix>Another one</button></div>`);
   /* Groups */
   const G={};for(const x of l){const t=LABEL[x.t]?x.t:groupOf.get(stem(key(show(x))))||'Thing';G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
-  out.push(`<div class="k" ${paint(7)}><h2>${name}'s biggest group: ${esc(list(lead))}</h2><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
+  out.push(`<div class="k" ${paint(4)}><h2>${name}'s biggest group: ${esc(list(lead))}</h2><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
   el.innerHTML=out.join('');
 }
 function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-stats').hidden=!s;
@@ -398,7 +434,7 @@ function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-sta
 
 /* ---------- Editing one sticker ---------- */
 function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
-  $('edh').textContent=show(x);$('when').textContent=okDate(x.said)?`${store.remote?'Since':x.approx?'Collected by':'Collected on'} ${nice(x.said)}`:'';$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;
+  $('edh').textContent=show(x);$('when').textContent=!okDate(x.said)?'':x.said<start()?`Since about ${new Date(day(x.said)*864e5).toLocaleDateString('en-SG',{month:'long',year:'numeric',timeZone:'UTC'})}`:x.said===start()?`Here since the list began, ${nice(x.said)}`:`Added ${nice(x.said)}`;$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;
   $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
 $('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;
   const own=names({w}),clash=all.find(y=>y.id!==editing&&names(y).some(k=>own.includes(k)));
@@ -422,7 +458,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('unsort' in d){sorting=null;wall()}
   else if('flip' in d){quizOpen=!quizOpen;again('[data-flip]')}
   else if('next' in d){newQuiz();again('[data-next]')}
-  else if('mix' in d){newMix();again('[data-mix]')}});
+  else if('mix' in d){newMix();again('[data-mix]')}
+  else if('try' in d){tryAt++;again('[data-try]')}});
 addEventListener('hashchange',()=>{route();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
 
 /* ---------- Start ---------- */
@@ -431,13 +468,13 @@ async function boot(was){
   if(window.claude?.use){const db=await window.claude.use('db').catch(()=>null);
     if(!db){clearTimeout(slow);$('sub').textContent='The album is not available here. Sign in to Claude and open it again.';return}
     store=fromDb(db);window.claude.use('user').then(async u=>{if(u&&await u.can?.('data.write').catch(()=>null)===false){ro=true;draw()}}).catch(()=>{});
-  }else{let sheet='';try{const r=await fetch('config.json',{cache:'no-cache'});if(r.ok)sheet=(await r.json()).sheet||''}catch{}
-    store=/^https:\/\/script\.google\.com\/|^http:\/\/127\.0\.0\.1:/.test(sheet)?fromSheet(sheet):await fromBrowser()}
+  }else{let sheet='',since='';try{const r=await fetch('config.json',{cache:'no-cache'});if(r.ok)({sheet='',since=''}=await r.json())}catch{}
+    store=/^https:\/\/script\.google\.com\/|^http:\/\/127\.0\.0\.1:/.test(sheet)?fromSheet(sheet,since):await fromBrowser()}
   let once=false;
   const got=(c,cached)=>{if(!cached||(c==='words'?all.length:kid))ready[c]=true;
     if(ready.words&&ready.settings){clearTimeout(slow);draw();
-      if(!once&&!cached){once=true;if(was?.q&&!ro)$('q').value=was.q;if(was?.e&&!ro)peel(was.e.id,was.e);else if(!kid&&!ro){$('k-b').max=today();$('kd').showModal()}}}};
-  const bad=()=>{clearTimeout(slow);$('f').hidden=true;$('sub').textContent='Lost the connection. Close this page and open it again.'};
+      if(!once&&!cached){once=true;if(was?.q&&!ro){$('q').value=was.q;typing()}if(was?.e&&!ro)peel(was.e.id,was.e);else if(!kid&&!ro){$('k-b').max=today();$('kd').showModal()}}}};
+  const bad=()=>{clearTimeout(slow);$('wall').textContent='';$('f').hidden=true;$('sub').textContent='Lost the connection. Close this page and open it again.'};
   store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;lock=l.find(x=>x.id==='lock'&&x.h&&x.salt)||null;if(!c)sure=true;got('settings',c)},bad);
   store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w);got('words',c)},bad);
 }

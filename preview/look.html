@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><body style="margin:0;display:flex;gap:10px;background:#888">
+<iframe id="a" src="./" width="390" height="844" style="border:0"></iframe><iframe id="b" src="./#stats" width="390" height="844" style="border:0"></iframe><img id="i" width="430" alt="Share picture"><img id="j" width="430" alt="Milestone picture">
+<script>
+const go=()=>{const a=document.getElementById('a'),b=document.getElementById('b'),d=a.contentDocument,e=b.contentDocument;
+ e.documentElement.dataset.theme='dark';d.documentElement.dataset.theme='dark';
+ b.contentWindow.HTMLAnchorElement.prototype.click=function(){fetch(this.href).then(r=>r.blob()).then(x=>i.src=URL.createObjectURL(x))};
+ e.querySelector('[data-share]')?.click();const q=d.getElementById('q');q.value='ba';q.dispatchEvent(new Event('input',{bubbles:true}))};
+onload=()=>setTimeout(go,2500);
+</script>

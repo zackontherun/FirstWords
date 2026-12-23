@@ -24,9 +24,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h1,h2{font-family:var(--disp);font-weight:800;line-height:1.08;text-wrap:balance}
 .in{max-width:1100px;margin:auto;padding-inline:max(16px,4vw)}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}textarea{display:block;resize:vertical;line-height:1.4}
 button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:8px 18px;background:none}
-input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:17px}
+input,textarea{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:17px}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
 ::placeholder{color:var(--soft);opacity:1}
 :focus-visible{outline:3px solid var(--go);outline-offset:2px}
 .go{background:var(--go);color:var(--goink);font-weight:700}.ln{border:2px solid var(--line);font-weight:600}
@@ -121,6 +122,8 @@ main{padding-block:20px 110px}
 .st{--r:0deg;padding:9px 15px 8px;border:4px solid light-dark(#fff,#f3ecff);border-radius:16px;background:var(--c);color:#241a10;font:800 clamp(21px,3.4vw,28px)/1.1 var(--disp);transform:rotate(var(--r));box-shadow:0 1px 5px light-dark(#0003,#000a);transition:transform .15s}
 .st:hover{transform:rotate(0) scale(1.06)}
 .st small{display:block;font:600 14px/1.25 "Nunito Sans",sans-serif}
+.st.mm{position:relative}.st.mm::after{content:"♥";content:"♥" / "has a memory";position:absolute;top:-9px;right:-7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#c93328;color:#fff;font:700 12px/1 system-ui,sans-serif;box-shadow:0 0 0 2px var(--bg)}
+.fl button>span{color:#c93328;font-size:17px;line-height:1}.fl [aria-pressed=true]>span{color:inherit}
 .pop{animation:pop .7s}@keyframes pop{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3) rotate(8deg)}}
 .jig{animation:jig .5s 2}@keyframes jig{25%{transform:rotate(-9deg) scale(1.15)}75%{transform:rotate(9deg) scale(1.15)}}
 .big{font:600 20px/1.4 var(--disp);max-width:26em}
@@ -165,9 +168,16 @@ fieldset label{position:relative;display:grid;place-items:center;min-height:48px
 fieldset input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}fieldset label:has(:checked){background:var(--go);border-color:var(--go);color:var(--goink)}fieldset label:has(:focus-visible){outline:3px solid var(--go);outline-offset:2px}
 .pin{font:800 34px/1 var(--disp);letter-spacing:.4em;text-align:center;-webkit-text-security:disc;padding-left:calc(14px + .4em)}
 #p-m{font-weight:600;min-height:26px}
+dialog small{font-weight:400;font-size:14px;color:var(--soft)}
+/* One word's own page, like opening a sticker years from now */
+#wd{padding:0;overflow:auto}.wt{padding:26px 22px 20px;background:var(--c);color:#241a10;text-align:center}.wt h2{font-size:clamp(34px,11vw,48px);overflow-wrap:anywhere;outline:0}.wt p{margin-top:6px;font:600 19px/1.3 var(--disp)}
+.wb{padding:18px 22px 22px;display:grid;gap:14px}.wb dl{margin:0;grid-template-columns:1fr;gap:12px}.wb dt{font:600 14px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}.wb dd{font-size:18px;line-height:1.35}
+#w-m{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.5;padding-left:14px;border-left:4px solid #c93328}
 #when{color:var(--soft)}
 .cf{position:fixed;z-index:9;width:12px;height:12px;border-radius:3px;pointer-events:none}
 </style>
+<dialog id="wd" aria-labelledby="wdh"><div class="wt" id="w-t"><h2 id="wdh" tabindex="-1" autofocus></h2><p id="w-h"></p></div>
+  <div class="wb"><dl id="w-d"></dl><p id="w-m"></p><div class="ft"><button type="button" class="go" id="w-a">Add a memory</button><button type="button" class="ln" id="w-e">Edit</button><button type="button" class="ln" id="w-x">Close</button></div></div></dialog>
 <dialog id="ed" aria-labelledby="edh"><form id="ef" method="dialog">
   <div><h2 id="edh" tabindex="-1" autofocus style="outline:0"></h2><p id="when"></p></div>
   <label>Word<input id="e-w" maxlength="40" required></label>
@@ -175,6 +185,8 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;min-height:0;mar
   <fieldset><legend id="e-kl"></legend>
     <label><input type="radio" name="s" value="says">Uses it</label><label><input type="radio" name="s" value="copies">Repeats it</label>
     <label><input type="radio" name="s" value="understands">Understands it</label><label><input type="radio" name="s" value="working">Working on it</label><label style="grid-column:1/-1"><input type="radio" name="s" value="gesture">Shows it with a gesture</label></fieldset>
+  <label id="e-dl"><span id="e-dt">First heard</span><input id="e-d" type="date"></label>
+  <label id="e-ml"><span>A memory</span><textarea id="e-m" rows="4" maxlength="500" placeholder="Where you were and what happened"></textarea><small id="e-mn"></small></label>
   <div class="ft"><button class="go">Save</button><button type="button" class="ln" id="e-x">Cancel</button><button type="button" class="rm" id="e-r">Remove</button></div>
 </form></dialog>
 <dialog id="pd" aria-labelledby="pdh"><form id="pf" method="dialog" autocomplete="off">
@@ -263,7 +275,7 @@ const countAt=d=>says().filter(x=>(okDate(x.said)?x.said:start())<=d).length;
 
 /* ---------- Storage: one shared album inside Claude. Anywhere else, words.json is the starting album
    and each browser keeps its own changes on top of it. ---------- */
-const fromDb=db=>({shared:true,
+const fromDb=db=>({shared:true,memo:()=>true,
   sub(c,cb,bad){db.collection(c).onSnapshot(s=>cb(s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id})),s.metadata?.fromCache),bad)},
   set:(p,v)=>db.doc(p).set(v),del:p=>db.doc(p).delete()});
 const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
@@ -272,10 +284,10 @@ const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
   const rows=c=>Object.entries({...base[c],...d[c]}).filter(([,v])=>v).map(([id,v])=>({...v,id}));
   const push=()=>subs.forEach(([c,cb])=>cb(rows(c),false)),save=()=>{localStorage.setItem(K,JSON.stringify(d));push()};
   read();addEventListener('storage',e=>{if(e.key===K){read();push()}});
-  return{shared:false,sub(c,cb){subs.push([c,cb]);cb(rows(c),false)},
+  return{shared:false,memo:()=>true,sub(c,cb){subs.push([c,cb]);cb(rows(c),false)},
     async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');if(base[c]?.[i])(d[c]??={})[i]=null;else delete d[c]?.[i];save()}}};
 /* A Google Sheet as the shared album (google-sheet/Code.gs). It checks the PIN itself on every change.
-   Column C of the sheet holds how well a word is known; the script passes it through as t. Changes show at once,
+   Column C of the sheet holds how well a word is known; the script passes it through as t. Column E is the memory, m. Changes show at once,
    wait in line, and are sent one at a time. */
 const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,todo=[],line=Promise.resolve(),pin='',alias={},ok=false;
   const rows=(a,c)=>c==='words'?todo.reduce((w,f)=>f(w),a.words).map(({t,...x})=>({...x,s:stageOf(t),spoken:/spoken/i.test(t),t:names(x).map(k=>groupOf.get(k)).find(Boolean)||'Thing',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
@@ -289,12 +301,14 @@ const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,t
     return line=line.catch(()=>{}).then(()=>ask(body())).then(a=>{todo=todo.filter(f=>f!==local);take(a);push(false)},e=>{todo=todo.filter(f=>f!==local);push(false);throw e})};
   addEventListener('beforeunload',e=>{if(todo.length)e.preventDefault()});
   const real=id=>{while(alias[id]&&alias[id]!==id)id=alias[id];return id};
-  return{shared:true,remote:true,refresh:()=>pull().catch(()=>{}),
+  return{shared:true,remote:true,
+    memo:()=>!!now?.memo,                        // only once the sheet's script knows about memories
+    refresh:()=>pull().catch(()=>{}),
     sub(c,cb,bad){subs.push([c,cb]);if(now)cb(rows(now,c),true);if(subs.length===2){pull().catch(()=>subs.length&&bad());setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})})}},
     async check(p){await ask({op:'check',pin:p});pin=p},
     async set(path,v){const id=real(path.split('/')[1]),nid=idOf(v.w),t=STAGE[v.s][0]+(v.s==='says'&&v.spoken?', spoken':''),said=okDate(v.said)?v.said:today();
-      if(!rows(now,'words').some(x=>x.id===id))return void await change(w=>w.some(x=>x.id===nid)?w:[...w,{id:nid,w:v.w,h:v.h,t,said,n:1e5+w.length}],()=>({op:'add',w:v.w,h:v.h,t,said}));
-      await change(w=>w.map(x=>x.id===id?{...x,id:nid,w:v.w,h:v.h,t,said}:x),()=>({op:'edit',id,w:v.w,h:v.h,t,said}));delete alias[nid];if(nid!==id)alias[id]=nid},
+      if(!rows(now,'words').some(x=>x.id===id))return void await change(w=>w.some(x=>x.id===nid)?w:[...w,{id:nid,w:v.w,h:v.h,m:v.m||'',t,said,n:1e5+w.length}],()=>({op:'add',w:v.w,h:v.h,m:v.m||'',t,said}));
+      await change(w=>w.map(x=>x.id===id?{...x,id:nid,w:v.w,h:v.h,m:v.m||'',t,said}:x),()=>({op:'edit',id,w:v.w,h:v.h,m:v.m||'',t,said}));delete alias[nid];if(nid!==id)alias[id]=nid},
     async del(path){const id=real(path.split('/')[1]);await change(w=>w.filter(x=>x.id!==id),()=>({op:'remove',id}))}}};
 const queue={};
 const run=(path,job)=>queue[path]=(queue[path]||Promise.resolve()).catch(()=>{}).then(async()=>{
@@ -381,14 +395,14 @@ $('l-new').addEventListener('click',()=>{$('ld').close();pend=null;askPin(true)}
 /* ---------- Collecting ---------- */
 const Kid=()=>kid?.name||'Your child';
 const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+(a.length>=b.length))===b.slice(i+(b.length>=a.length))};
-/* Looks through spellings, other names ("Mama / Mummy") and how she says it. 0 is the word itself, 1 is exactly how she says it, then looser. */
+/* Looks through spellings, other names ("Mama / Mummy") and how she says it, then the memories. 0 is the word itself, 1 is exactly how she says it, then looser. */
 function search(w){const k=key(w),st=stem(k);if(!k)return[];
   return at(...RANK).map((x,i)=>{const n=names(x),h=[x.h||'',...(x.h||'').split(/[\/,]/)].map(key).filter(Boolean),r=n.includes(st)?0:h.includes(k)?1:n.some(v=>v.startsWith(k))?2:h.some(v=>v.startsWith(k))?3:
-    k.length>1&&[...n,...h].some(v=>v.includes(k))?4:k.length>3&&[...n,...h].some(v=>near(v,k))?5:9;return{x,r,i}}).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||a.i-b.i)}
+    k.length>1&&[...n,...h].some(v=>v.includes(k))?4:k.length>3&&[...n,...h].some(v=>near(v,k))?5:k.length>2&&key(x.m).includes(k)?6:9;return{x,r,i}}).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||a.i-b.i)}
 let asNew='';
 function add(to){
   const w=$('q').value.trim().replace(/\s+/g,' '),hit=find(w);if(!key(w)||!store){$('q').focus();return}
-  if(!to){const R=search(w);if(R[0]?.r<2){peel(R[0].x.id);return}if(ro){tell('That word is not in the album.');return}tell('Tap how well she knows it.');document.querySelector('[data-add]:not([hidden])')?.focus();return}
+  if(!to){const R=search(w);if(R[0]?.r<2){view(R[0].x.id);return}if(ro){tell('That word is not in the album.');return}tell('Tap how well she knows it.');document.querySelector('[data-add]:not([hidden])')?.focus();return}
   if(ro)return;
   if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to)){tell(`${Kid()} already ${STAGE[hit.s][3]} ${show(hit)}!`);reveal(hit.id);$('q').select();return}
   gate(()=>commit(w,to))}
@@ -411,7 +425,7 @@ async function commit(w,to){
   const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:to,spoken:to==='says'&&GEST.test(hit?.h||''),said:today(),approx:false,added:new Date().toISOString()};
   if(key($('q').value)===key(w)){$('q').value='';typing();$('q').blur()}fresh=id;if(only&&only!==to)only='';if(store.remote)tell('Saving…');
   return save(x,()=>{const n=new Set([...says().map(y=>y.id),...(to==='says'?[id]:[])]).size,big=to==='says'&&STEPS.includes(n);
-    tell(big?`${show(x)} makes ${n} words!`:to==='says'?`${show(x)}! ${Kid()} uses ${n} word${n===1?'':'s'}.`:`Added. ${Kid()} ${STAGE[to][3]} ${show(x)}.`,()=>hit?undoTo(hit)():erase(x,undone),(to==='says'||to==='copies')&&!x.h?id:'',big?[['Share',()=>share(n)]]:null);party(big)})
+    tell(big?`${show(x)} makes ${n} words!`:to==='says'?`${show(x)}! ${Kid()} uses ${n} word${n===1?'':'s'}.`:`Added. ${Kid()} ${STAGE[to][3]} ${show(x)}.`,()=>hit?undoTo(hit)():erase(x,undone),(to==='says'||to==='copies')&&!x.h?id:'',big?[['Share',()=>share(n)]]:to!=='working'&&store.memo()?[['Add a memory',()=>{quiet();peel(id);$('e-m').focus()}]]:null);party(big)})
 }
 /* ---------- Sorting many at once: tap the ones that are only repeated ---------- */
 async function sorted(){const l=[...sorting].flatMap(([id,s])=>{const x=all.find(y=>y.id===id);return x&&x.s!==s?[{from:x,to:{...x,s}}]:[]});sorting=null;wall();$('v-words').scrollIntoView({block:'start'});
@@ -439,14 +453,15 @@ function draw(){
   padlock();wall();stats();
 }
 const sticker=(x,s,extra)=>{const q=hash(x.id),h=sounds(x);
-  return `<button class="st ${s}${x.id===fresh?' pop':''}" ${extra||`data-w="${esc(x.id)}"`} style="--c:${INK[q%8]};--r:${s==='says'?(q>>>3)%7-3:0}deg">${esc(show(x))}${h?`<small>${esc(h)}</small>`:''}</button>`};
+  return `<button class="st ${s}${x.m?' mm':''}${x.id===fresh?' pop':''}" ${extra||`data-w="${esc(x.id)}"`} style="--c:${INK[q%8]};--r:${s==='says'?(q>>>3)%7-3:0}deg">${esc(show(x))}${h?`<small>${esc(h)}</small>`:''}</button>`};
 const CHIP={says:'Uses',gesture:'Gestures',copies:'Repeats',understands:'Understands',working:'Working on'},CAP=40;let only='';const open=new Set();
 function wall(){document.documentElement.classList.toggle('srt',!!sorting);
   if(sorting){const l=at('says','copies');for(const x of l)if(!sorting.has(x.id))sorting.set(x.id,x.s);const n=l.filter(x=>sorting.get(x.id)==='copies').length;
     $('wall').innerHTML=`<div class="sec"><h2>Tap the words ${esc(Kid())} only repeats</h2><p>Leave the ones she says without hearing them first.</p><div class="row">${l.map(x=>{const s=sorting.get(x.id);return sticker(x,s,`data-sort="${esc(x.id)}" aria-pressed="${s==='copies'}"`)}).join('')}</div>
       <div class="dn"><button class="go" data-sorted>Save</button><button class="ln" data-unsort>Cancel</button><span>Uses ${l.length-n}, repeats ${n}</span></div></div>`;return}
-  const order=['says','copies','gesture','understands','working'].filter(s=>at(s).length),top=says().length?'says':'copies';if(only&&!order.includes(only))only='';
-  $('wall').innerHTML=all.length?`<div class="fl" role="group" aria-label="Show">${['',...order].map(s=>`<button data-only="${s}" aria-pressed="${s===only}">${s?`<i class="${s}"></i>${CHIP[s]}`:'All'} <b>${s?at(s).length:all.length}</b></button>`).join('')}</div>`+
+  const order=['says','copies','gesture','understands','working'].filter(s=>at(s).length),top=says().length?'says':'copies',kept=at(...RANK).filter(x=>x.m);if(only&&!order.includes(only)&&!(only==='memo'&&kept.length))only='';
+  $('wall').innerHTML=all.length?`<div class="fl" role="group" aria-label="Show">${['',...order].map(s=>`<button data-only="${s}" aria-pressed="${s===only}">${s?`<i class="${s}"></i>${CHIP[s]}`:'All'} <b>${s?at(s).length:all.length}</b></button>`).join('')}${kept.length?`<button data-only="memo" aria-pressed="${only==='memo'}"><span aria-hidden="true">♥</span>Memories <b>${kept.length}</b></button>`:''}</div>`+
+    (only==='memo'?`<div class="sec"><h2>Words with a memory: ${kept.length}</h2><p>Tap one to read it.</p><div class="row">${kept.map(x=>sticker(x,x.s)).join('')}</div></div>`:'')+
     order.filter(s=>!only||s===only).map(s=>{const l=at(s),part=!only&&!open.has(s)&&l.length>CAP+8;
     return `<div class="sec"><div class="sh"><h2>${STAGE[s][1]}: ${l.length}</h2>${s===top&&!ro?'<button class="ln" data-tosort>Mark repeats</button>':''}</div><p>${STAGE[s][2]}</p><div class="row">${(part?l.slice(0,CAP):l).map(x=>sticker(x,s)).join('')}${part?`<button class="ln" data-more="${s}">Show all ${l.length}</button>`:''}</div></div>`}).join('')+(store.remote?'<p class="pv">Anyone with this link can see the album. The PIN only protects changes.</p>':''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
   if(fresh&&all.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
@@ -545,16 +560,34 @@ function go(){const to=location.hash==='#stats'?'stats':'words';if(to!==tab){spo
 function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-stats').hidden=!s;
   for(const [k,on] of [['words',!s],['stats',s]])on?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}
 
-/* ---------- Editing one sticker ---------- */
+/* ---------- One word's page, then editing it ---------- */
+const DID={says:'First said on her own',copies:'First repeated',gesture:'First shown',understands:'First understood',working:'On the list since'};
+/* Dates from before the list began were given as a month, and are kept as its last day. */
+function heard(x){if(!okDate(x.said))return'';const mo=okDate(kid?.born)?months(kid.born,x.said):-1,old=mo>=0&&x.s!=='working'?`At ${mo} month${mo===1?'':'s'}`:'',ends=back(x.said,-1).endsWith('-01');
+  if(x.said===start()&&x.s!=='working')return`Before the list began on ${nice(x.said)}`;
+  const on=x.said<start()&&ends?`about ${new Date(day(x.said)*864e5).toLocaleDateString('en-SG',{month:'long',year:'numeric',timeZone:'UTC'})}`:nice(x.said);return old?`${old}, ${on}`:on[0].toUpperCase()+on.slice(1)}
+let seen=null;
+function view(id){const x=all.find(y=>y.id===id);if(!x)return;seen=id;const h=sounds(x),g=GEST.test(x.h||'');
+  $('w-t').style.setProperty('--c',INK[hash(x.id)%8]);$('wdh').textContent=show(x);$('w-h').textContent=h?g?`${Kid()} ${h}`:`${Kid()} says “${h}”`:'';$('w-h').hidden=!h;
+  $('w-d').innerHTML=[['How well',STAGE[x.s][1]],[DID[x.s],heard(x)],...(x.w!==show(x)?[['Also',x.w]]:[])].filter(r=>r[1]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+  $('w-m').textContent=x.m||'';$('w-m').hidden=!x.m;$('w-a').hidden=ro||!!x.m||!store.memo();$('w-e').hidden=ro;$('w-e').className=$('w-a').hidden?'go':'ln';if(!$('wd').open)$('wd').showModal()}
+$('w-x').addEventListener('click',()=>$('wd').close());
+$('w-e').addEventListener('click',()=>{$('wd').close();peel(seen)});
+$('w-a').addEventListener('click',()=>{$('wd').close();peel(seen);$('e-m').focus()});
+$('wd').addEventListener('click',e=>{if(e.target===$('wd'))$('wd').close()});
+
 function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
-  $('edh').textContent=show(x);$('when').textContent=!okDate(x.said)?'':x.said<start()?`Since about ${new Date(day(x.said)*864e5).toLocaleDateString('en-SG',{month:'long',year:'numeric',timeZone:'UTC'})}`:x.said===start()?`Here since the list began, ${nice(x.said)}`:`Added ${nice(x.said)}`;$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;
-  $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
+  $('edh').textContent=show(x);$('when').hidden=store.memo();$('when').textContent=heard(x)?`${DID[x.s]}: ${heard(x)}`:'';
+  $('e-dl').hidden=$('e-ml').hidden=!store.memo();$('e-dt').textContent=DID[x.s];$('e-d').max=today();$('e-d').value=v?.d??(okDate(x.said)?x.said:'');$('e-m').value=v?.m??x.m??'';$('e-mn').textContent=store.remote?'Anyone with the link can read this.':'';
+  $('e-hl').textContent=`How ${kid?.name||'your child'} says it`;$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;
+  $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,textarea,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
 $('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;
   const own=names({w}),clash=all.find(y=>y.id!==editing&&names(y).some(k=>own.includes(k)));
   if(!key(w)||clash){$('e-w').setCustomValidity(clash?`${show(clash)} is already in the album.`:'Type a word.');$('e-w').reportValidity();return}
   const s=$('ef').elements.s.value||x.s,up=s!==x.s&&s==='says';
   const h=$('e-h').value.trim(),spoken=s==='says'&&GEST.test(h)&&(x.s==='gesture'||!!x.spoken);
-  const y={...x,w,s,spoken,said:up?today():x.said,...(up?{added:new Date().toISOString()}:{}),h,t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t};
+  const nd=$('e-d').value,dated=store.memo()&&okDate(nd)&&nd!==x.said&&nd<=today(),m=store.memo()?$('e-m').value.replace(/\r\n?/g,'\n').trim().slice(0,500):x.m||'';
+  const y={...x,w,s,spoken,m,said:dated?nd:up?today():x.said,...(dated?{added:nd+'T12:00:00.000Z'}:up?{added:new Date().toISOString()}:{}),h,t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t};
   gate(()=>{$('ed').close();save(y,()=>{const n=says().length,big=up&&tidy(y).s==='says'&&STEPS.includes(n);tell(big?`${show(y)} makes ${n} words!`:tidy(y).s==='gesture'&&x.s!=='gesture'?`Saved. ${show(y)} is now under gestures.`:`Saved ${show(y)}.`,undoTo(x),'',big?[['Share',()=>share(n)]]:null);if(big)party(big)})})});
 $('e-w').addEventListener('input',()=>$('e-w').setCustomValidity(''));
 $('e-x').addEventListener('click',()=>$('ed').close());
@@ -570,7 +603,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('only' in d){only=d.only;wall();document.querySelector(`[data-only="${only}"]`)?.focus({preventScroll:true})}
   else if(d.more){open.add(d.more);wall()}
   else if(d.did){const x=all.find(y=>y.id===d.id);if(x)gate(()=>commit(x.w,d.did))}
-  else if(d.w)peel(d.w);
+  else if(d.w)view(d.w);
   else if('tosort' in d)gate(()=>{sorting=new Map(at('says','copies').map(x=>[x.id,x.s]));wall();$('v-words').scrollIntoView({block:'start'})})
   else if(d.sort){sorting.set(d.sort,sorting.get(d.sort)==='copies'?'says':'copies');const y=scrollY;wall();scrollTo(0,y);document.querySelector(`[data-sort="${CSS.escape(d.sort)}"]`)?.focus({preventScroll:true})}
   else if('sorted' in d)sorted();
@@ -601,7 +634,7 @@ async function boot(was){
   store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w).map(tidy);got('words',c)},bad);
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,e:$('ed').open?{id:editing,w:$('e-w').value,h:$('e-h').value,s:$('ef').elements.s.value}:null}));
+hot?.snapshot?.(()=>({q:$('q').value,e:$('ed').open?{id:editing,w:$('e-w').value,h:$('e-h').value,s:$('ef').elements.s.value,d:$('e-d').value,m:$('e-m').value}:null}));
 hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>

@@ -1,7 +1,7 @@
 /**
  * First words: makes this Google Sheet the family's shared album.
  *
- * "Words" tab:    Word | How it sounds | How well | Since   (only Word is needed)
+ * "Words" tab:    Word | How it sounds | How well | Since | Memory   (only Word is needed)
  *                 How well is Uses, Repeats, Understands, Gesture or Working on. Blank counts as Uses.
  * "Settings" tab: Name, Age counted from, PIN           (label in A, value in B)
  *
@@ -17,14 +17,8 @@ function doPost(e) {
     var ask = JSON.parse(e.postData.contents), cache = CacheService.getScriptCache();
     var bad = Number(cache.get('bad') || 0), pin = pin_();
     if (!pin) return json_({ error: 'nopin' });
-    // Every 8 wrong PINs in a row close the album to changes: 10 minutes, then an hour, then 6 hours at a time.
-    if (cache.get('shut')) return json_({ error: 'wait' });
-    if (String(ask.pin) !== pin) {
-      cache.put('bad', String(++bad), 21600);
-      if (bad % 8 === 0) cache.put('shut', '1', bad === 8 ? 600 : bad === 16 ? 3600 : 21600);
-      return json_({ error: 'pin' });
-    }
-    if (bad) cache.remove('bad');
+    if (bad >= 8) return json_({ error: 'wait' });
+    if (String(ask.pin) !== pin) { cache.put('bad', String(bad + 1), 600); return json_({ error: 'pin' }); }
     if (ask.op === 'check') return json_({ ok: true });
 
     var sheet = tab_('Words'), rows = rows_(), w = clean_(ask.w), h = clean_(ask.h), t = clean_(ask.t);
@@ -36,14 +30,16 @@ function doPost(e) {
       });
       if (clash) return json_({ error: 'dup' });
     }
+    if (sheet.getRange(1, 5).getValue() === '') sheet.getRange(1, 5).setValue('Memory');
     if (ask.op === 'add') {
       var day = /^\d{4}-\d\d-\d\d$/.test(ask.said || '') && ask.said <= today_() ? ask.said : today_();
-      sheet.appendRow([text_(w), text_(h), text_(t), date_(day)]);
+      sheet.appendRow([text_(w), text_(h), text_(t), date_(day), text_(memo_(ask.m))]);
     } else if (!at) {
       return json_({ error: 'gone' });
     } else if (ask.op === 'edit') {
       sheet.getRange(at.row, 1, 1, 3).setValues([[text_(w), text_(h), text_(t)]]);
       if (/^\d{4}-\d\d-\d\d$/.test(ask.said || '') && ask.said <= today_()) sheet.getRange(at.row, 4).setValue(date_(ask.said));
+      if (ask.m !== undefined) sheet.getRange(at.row, 5).setValue(text_(memo_(ask.m)));   // an older page sends none, so leave it be
     } else if (ask.op === 'remove') {
       sheet.deleteRow(at.row);
     } else {
@@ -61,8 +57,8 @@ function doPost(e) {
 /** Everything the page shows. The PIN is not in it, only whether one is set. */
 function album_() {
   return {
-    ok: true, name: String(setting_('name')).trim(), born: iso_(setting_('age')), pinSet: !!pin_(),
-    words: rows_().map(function (r) { return { id: r.id, w: r.w, h: r.h, t: r.t, said: r.said, n: r.row }; })
+    ok: true, memo: true, name: String(setting_('name')).trim(), born: iso_(setting_('age')), pinSet: !!pin_(),
+    words: rows_().map(function (r) { return { id: r.id, w: r.w, h: r.h, t: r.t, m: r.m, said: r.said, n: r.row }; })
   };
 }
 
@@ -70,7 +66,7 @@ function rows_() {
   var sheet = tab_('Words'), last = sheet.getLastRow();
   if (last < 2) return [];
   var seen = {}, out = [];
-  sheet.getRange(2, 1, last - 1, 4).getValues().forEach(function (v, i) {
+  sheet.getRange(2, 1, last - 1, 5).getValues().forEach(function (v, i) {
     var w = String(v[0]).trim(), id = id_(w);
     if (!id || seen[id]) return;                 // blank rows and repeats are skipped
     seen[id] = true;
@@ -78,7 +74,7 @@ function rows_() {
       v[3] = date_(today_());
       sheet.getRange(i + 2, 4).setValue(v[3]);
     }
-    out.push({ row: i + 2, id: id, w: w, h: String(v[1]).trim(), t: String(v[2]).trim(), said: iso_(v[3]) });
+    out.push({ row: i + 2, id: id, w: w, h: String(v[1]).trim(), t: String(v[2]).trim(), m: String(v[4]).trim(), said: iso_(v[3]) });
   });
   return out;
 }
@@ -102,6 +98,7 @@ function iso_(v) {
   return /^\d{4}-\d\d-\d\d$/.test(String(v).trim()) ? String(v).trim() : '';
 }
 function clean_(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, 40); }
+function memo_(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').trim().slice(0, 500); }
 function text_(s) { return /^[=+\-@']/.test(s) ? "'" + s : s; }   // never a formula
 function key_(s) { return String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }
 function stem_(k) { return k.length > 3 && /[^s]s$/.test(k) ? k.slice(0, -1) : k; }

@@ -44,13 +44,14 @@ header{background:var(--sun);padding-block:12px 4px}
 .who svg{width:clamp(74px,13vw,124px);display:block;transform-origin:50% 100%}
 .yay{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-14px) rotate(-5deg)}}
 h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
-#sub{margin-top:2px;font-weight:600}
+.un{margin-top:3px;font-weight:600;font-size:16px;line-height:1.35}#sub:not(:empty):has(+#say:not(:empty))::after{content:"\00a0· "}#say{white-space:nowrap}@media(max-width:700px){.un{font-size:15px}}
 .bub{position:relative;background:var(--card);border-radius:20px;padding:8px;max-width:640px;display:grid;gap:8px}
 .bub::before{content:"";position:absolute;left:34px;top:-12px;border:solid transparent;border-width:0 5px 13px 18px;border-bottom-color:var(--card)}
 /* The field and the tabs stay in reach however long the album gets */
 #bar{position:sticky;top:0;z-index:3;background:var(--sun)}#bar>.in:first-child{padding-block:12px 10px}
 @media(max-height:480px){#bar{position:static}}
 .srt #f{visibility:hidden;position:absolute}.srt #bar>.in:first-child{padding:0}
+.fun #bar>.in:first-child{display:none}#fs{display:none;margin-left:auto}.fun #fs{display:grid}.fun #lk{margin-left:0}
 .qw{position:relative}#qx{position:absolute;right:2px;top:2px;width:44px;padding:0;font:600 26px/1 var(--disp);color:var(--soft)}#q{padding-right:48px}
 .pan{display:grid;gap:8px;max-height:calc(var(--vv,100dvh) - 96px);overflow:auto;overscroll-behavior:contain}.pan:not(:has(>:not([hidden]))){display:none}
 #hits{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}#hits p{align-self:center;font-weight:600;padding-inline:4px;white-space:nowrap}#hits button{flex:none}
@@ -59,9 +60,8 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 .sg{display:flex;align-items:center;gap:6px;padding:6px 9px;border:2px solid var(--edge);font-weight:700;font-size:16px}
 #wh{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600;font-size:16px}#wh button{padding:6px 12px;border:2px solid transparent;font-weight:600}#wh [aria-pressed=true]{border-color:var(--ink);background:light-dark(#f6f1e8,#322a3e)}#wh input{width:auto;flex:1 1 9em;min-height:44px;padding-block:4px}
 #q{font:600 21px var(--disp);background:light-dark(#f6f1e8,#322a3e)}
-#ms{max-width:420px;margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
-#ms p{font-weight:600;font-size:15px;line-height:1.3}
-#ms div div{height:13px;margin-top:4px;border-radius:7px;background:light-dark(#fff9,#0006);overflow:hidden}#ms i{display:block;height:100%;border-radius:7px;background:#e8483b;transition:width .6s}
+#ms{max-width:420px;margin-top:2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+#ms div{height:11px;border-radius:7px;background:light-dark(#fff9,#0006);overflow:hidden}#ms i{display:block;height:100%;border-radius:7px;background:#e8483b;transition:width .6s}
 #ms span{display:grid;place-items:center;width:46px;height:46px;padding-top:3px;font:800 17px var(--disp);background:var(--card);color:var(--ink);clip-path:polygon(50% 0,61% 13%,78% 7%,81% 24%,98% 27%,90% 43%,100% 57%,85% 66%,85% 84%,67% 82%,58% 98%,45% 87%,29% 95%,24% 78%,6% 76%,12% 59%,0 47%,14% 36%,11% 19%,29% 19%,36% 3%)}
 /* Messages float above the bottom edge, and above the phone's keyboard, so they show wherever you are on the page */
 #toast{position:fixed;z-index:8;left:50%;bottom:calc(var(--kb,0px) + 14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100vw - 24px));padding:10px 10px 10px 18px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 6px 24px #0006;animation:up .25s}
@@ -83,8 +83,8 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
       <circle cx="37" cy="87" r="9" fill="#f29a86" opacity=".75"/><circle cx="112" cy="87" r="9" fill="#e88a76" opacity=".75"/>
       <path d="M58 86h33c1 17-7 25-17 25S57 103 58 86z" fill="#7c2018"/><path d="M66 106c5-6 13-6 18 0-5 6-13 6-18 0z" fill="#f0766b"/><path d="M69 86h12v5H69z" fill="#fff"/>
     </svg>
-    <div><h1 id="h">First words</h1><p id="sub">Opening the album…</p>
-      <div id="ms" role="img" hidden><div><p id="say"></p><div><i></i></div></div><span></span></div></div>
+    <div><h1 id="h">First words</h1><p class="un"><span id="sub">Opening the album…</span><span id="say"></span></p>
+      <div id="ms" role="img" hidden><div><i></i></div><span></span></div></div>
   </div>
 </div></header>
 <div id="bar"><div class="in">
@@ -92,7 +92,7 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
     <div class="pan"><div id="hits" role="group" aria-label="Words already in the album" hidden></div>
     <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><div id="wh" role="group" aria-label="First heard"><span>First heard</span><button type="button" data-when="" aria-pressed="true">Today</button><button type="button" data-when="1" aria-pressed="false">Earlier</button><input id="wh-d" type="date" aria-label="Day first heard" hidden></div><button type="button" class="sg" data-add="says"><i class="ic says"></i>Uses it</button><button type="button" class="sg" data-add="copies"><i class="ic copies"></i>Repeats it</button><button type="button" class="sg" data-add="gesture"><i class="ic gesture"></i>Gesture</button><button type="button" class="sg" data-add="understands"><i class="ic understands"></i>Understands it</button><button type="button" class="sg" data-add="working"><i class="ic working"></i>Working on it</button><button type="button" class="ln" data-asnew hidden></button></div></div></form>
 </div>
-<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Changes are locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
+<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="fs" aria-label="Find or add a word"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button id="lk" aria-label="Changes are locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
 </div>
 <div id="toast" role="status" hidden></div>
 
@@ -100,16 +100,16 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 nav{background:var(--bg);border-bottom:2px solid var(--line)}
 nav .in{display:flex;gap:6px}
 nav a{padding:12px 14px 9px;min-height:50px;color:var(--soft);text-decoration:none;font:600 20px/1.4 var(--disp);border-bottom:4px solid transparent}
-#lk{margin-left:auto;align-self:center;width:48px;padding:0;display:grid;place-items:center}
-#lk svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#lk rect{fill:light-dark(#ffcf33,#6a5410)}
+#lk,#fs{align-self:center;width:44px;padding:0;place-items:center}#lk{margin-left:auto;display:grid}
+#lk svg,#fs svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#lk rect{fill:light-dark(#ffcf33,#6a5410)}
 nav a[aria-current]{color:var(--ink);border-color:var(--go)}
 main{padding-block:16px 110px}
 #v-words{scroll-margin-top:66px}
 .sec{margin-bottom:34px}.sec h2{font-size:clamp(21px,5.8vw,28px)}.sec p{color:var(--soft);margin:2px 0 12px}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}.sh button{flex:none;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
-.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.fl button{display:flex;align-items:center;gap:7px;padding:6px 13px;border:2px solid var(--edge);font-weight:600;font-size:16px}
-.fl b{font:800 18px/1 var(--disp)}.fl [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.fl button{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px;background:light-dark(#f6f1e8,#2a2236);font-weight:600;font-size:16px;white-space:nowrap}
+.fl b{font:800 18px/1 var(--disp)}.fl b{padding-top:2px;color:var(--soft)}.fl [aria-pressed=true]{background:var(--ink);color:var(--bg)}.fl [aria-pressed=true] b{color:inherit}
 .ic{flex:none;width:16px;height:16px;border-radius:5px;background:var(--ink)}.ic.gesture{border-radius:9px 9px 9px 0}
 .ic.copies,.ic.understands,.ic.working{background:none;border:2.5px dashed currentColor}.ic.understands{border-style:solid}.ic.working{border-style:dotted}[aria-pressed=true]>.ic.says,[aria-pressed=true]>.ic.gesture{background:var(--bg)}
 .gesture{--tint:light-dark(color-mix(in srgb,var(--c) 45%,#fff),color-mix(in srgb,var(--c) 22%,#191420))}
@@ -122,14 +122,15 @@ main{padding-block:16px 110px}
 .pv{color:var(--soft);font-size:15px;max-width:34em}
 .wait i{height:50px;border-radius:16px;background:var(--line);animation:wait 1.2s infinite alternate}@keyframes wait{to{opacity:.45}}
 .dn{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:14px 0;background:var(--bg);border-top:2px solid var(--line);font-weight:600}
-@media(max-width:700px){.fl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(16px,4vw)) 16px;padding:3px max(16px,4vw)}.fl::-webkit-scrollbar{display:none}.fl button{flex:none}}
+@media(max-width:700px){.fl{display:grid;grid-template-columns:repeat(3,auto);gap:6px;margin-bottom:20px}.fl button{gap:5px;padding:4px 6px;font-size:clamp(13px,3.9vw,16px)}.fl b{font-size:1.1em}.fl .ic{display:none}}
 .sh button{min-height:44px;color:var(--soft);font-weight:600;text-decoration:underline;padding-inline:4px}.foot{display:grid;gap:14px;justify-items:start;border-top:2px solid var(--line);padding-top:18px}
-#cd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#cd li{display:flex;align-items:center;gap:10px;font-weight:600}#cd li i{width:34px;height:24px;border-radius:8px;border:2px solid light-dark(#0002,#0000)}#cd li b{margin-left:auto}
+#cd ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#cd li{display:flex;align-items:center;gap:10px;font-weight:600}#cd li i{width:34px;height:24px;border-radius:8px;border:2px solid light-dark(#0002,#0000)}#cd li b{margin-left:auto}#cd{overflow:auto}#cd h3{margin:8px 0 0;font:800 20px/1.15 var(--disp)}#cd dl{margin:0;display:block}#cd dt{font:700 16px/1.3 "Nunito Sans",sans-serif}#cd dd{margin-bottom:10px;font-weight:400;color:var(--soft)}
 .st{--r:0deg;padding:9px 15px 8px;border:4px solid light-dark(#fff,#f3ecff);border-radius:16px;background:var(--c);color:#241a10;font:800 clamp(21px,3.4vw,28px)/1.1 var(--disp);transform:rotate(var(--r));box-shadow:0 1px 5px light-dark(#0003,#000a);transition:transform .15s}
 .st:hover{transform:rotate(0) scale(1.06)}
 .st small{display:block;font:600 14px/1.25 "Nunito Sans",sans-serif}
 .st.mm{position:relative}.st.mm::after{content:"♥";content:"♥" / "has a memory";position:absolute;top:-9px;right:-7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#c93328;color:#fff;font:700 12px/1 system-ui,sans-serif;box-shadow:0 0 0 2px var(--bg)}
-.fl button>span{color:#c93328;font-size:17px;line-height:1}.fl [aria-pressed=true]>span{color:inherit}
+.sh{margin-bottom:10px}.sh h2{flex:1}.sh+p{margin-top:-6px}.sh button{display:flex;align-items:center;justify-content:center;min-width:44px;gap:5px;text-decoration:none}.sh [data-only] span{color:light-dark(#c93328,#ff9d94);font-size:18px;line-height:1}.sh [aria-pressed=true]{text-decoration:underline}
+.nf{width:24px;height:24px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Georgia,serif;font-style:italic}
 .pop{animation:pop .7s}@keyframes pop{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3) rotate(8deg)}}
 .jig{animation:jig .5s 2}@keyframes jig{25%{transform:rotate(-9deg) scale(1.15)}75%{transform:rotate(9deg) scale(1.15)}}
 .big{font:600 20px/1.4 var(--disp);max-width:26em}
@@ -138,11 +139,12 @@ main{padding-block:16px 110px}
 <section id="v-words"><div id="wall"><div class="row wait" aria-hidden="true"><i style="width:92px"></i><i style="width:134px"></i><i style="width:84px"></i><i style="width:76px"></i><i style="width:88px"></i><i style="width:112px"></i><i style="width:80px"></i><i style="width:104px"></i><i style="width:70px"></i><i style="width:120px"></i><i style="width:96px"></i><i style="width:84px"></i><i style="width:110px"></i><i style="width:74px"></i><i style="width:126px"></i><i style="width:90px"></i></div></div></section>
 
 <style>
-#v-stats{columns:300px;column-gap:16px}
-.k{break-inside:avoid;margin-bottom:16px;border-radius:24px;padding:20px;background:var(--c)}
-.k h2{font-size:25px}.k p{margin-top:8px}
+#v-stats{columns:360px 2;column-gap:24px;padding-top:4px;max-width:900px}
+.k{break-inside:avoid;margin-bottom:24px;border-radius:24px;padding:24px;background:var(--c)}
+.k h2{font-size:26px}.k p{margin-top:10px}
+.k.pl h2{font-size:21px}.k.pl .flip{background:var(--tile,light-dark(#f6f1e8,#322a3e))}
+.k.ex{--c:transparent;border:0;border-top:2px solid var(--line);border-radius:0;padding:10px 4px;margin-bottom:0}.k.ex:last-child{border-bottom:2px solid var(--line)}.k.ex[open]{padding-bottom:26px}.k.ex>summary h2{font-size:19px}
 .k .num{font:800 76px/1 var(--disp);margin:0 0 4px}
-.k .h3{font-size:21px;margin-top:22px}.k .ln{min-height:46px}
 .gr{display:block;width:100%;margin-top:12px;touch-action:pan-y;overflow:visible}.gr text{font:600 11.5px "Nunito Sans",sans-serif;fill:var(--ink)}.gr .nm{font:800 14px var(--disp)}
 .gr .g{stroke:var(--ink);opacity:.14}.gr .bd{fill:var(--ink);opacity:.13}.gr .md{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;opacity:.7}.gr .cr{stroke:var(--ink);opacity:.5}
 .gr .me{fill:none;stroke:var(--me);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.gr .dt{fill:var(--me);stroke:var(--c);stroke-width:2}
@@ -156,12 +158,14 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}dt{f
 .lt{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}.lt b{font:800 22px/1 var(--disp)}
 #hf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
 .flip{display:grid;place-content:center;text-align:center;width:100%;min-height:104px;margin-top:14px;padding:12px;border-radius:18px;background:var(--card);font:800 clamp(28px,8vw,38px)/1.1 var(--disp);overflow-wrap:anywhere}
-.flip small{margin-top:6px;font:600 15px "Nunito Sans",sans-serif;color:var(--soft)}
-.k .ln{margin-top:12px;border-color:currentColor}.k .ch button:disabled{color:inherit;cursor:default}
+.pl .flip small{color:inherit}.flip small{margin-top:6px;font:600 15px "Nunito Sans",sans-serif;color:var(--soft)}
+/* Second choices are drawn small, with the full 44px still tappable */
+.k .ln{position:relative;min-height:36px;margin-top:16px;padding:4px 14px;border:1.5px solid light-dark(#241a1080,#f7f0e480);border-radius:12px;font-size:15px}.k .ln::after{content:"";position:absolute;inset:-6px -2px}
+.go.alt{background:var(--card);color:var(--go)}.k .ch button:disabled{color:inherit;cursor:default}
 .k .src{font-size:14px}
-.k .row{margin-top:14px}.k .st{font-size:21px}.k h3{margin:24px 0 0;font:800 20px/1.15 var(--disp)}
-.k .two{gap:8px;margin-top:8px}.k .two button{flex:1 1 8em;padding-inline:8px}
-.pl{--c:var(--card);border:2px solid var(--line)}.pl>summary h2{font-size:25px}.pl[open]>summary{margin-bottom:4px}
+.k .row{margin-top:16px}.k .st{font-size:21px}.k h3{margin:24px 0 0;font:800 20px/1.15 var(--disp)}
+.k .two{gap:8px;margin-top:10px}.k .two .go{flex:1 1 8em;padding-inline:8px}.k .two .ln{margin-top:6px}
+.pl{--c:var(--card);border:2px solid var(--line)}.pl[open]>summary{margin-bottom:4px}
 </style>
 <section id="v-stats" hidden></section>
 </main>
@@ -184,7 +188,7 @@ dialog small{font-weight:400;font-size:14px;color:var(--soft)}
 #when{color:var(--soft)}
 .cf{position:fixed;z-index:9;width:12px;height:12px;border-radius:3px;pointer-events:none}
 </style>
-<dialog id="cd" aria-labelledby="cdh"><form method="dialog"><h2 id="cdh" tabindex="-1" autofocus style="outline:0">What the colours mean</h2><ul id="c-l"></ul><div class="ft"><button class="go">Close</button></div></form></dialog>
+<dialog id="cd" aria-labelledby="cdh"><form method="dialog"><h2 id="cdh" tabindex="-1" autofocus style="outline:0">What the colours mean</h2><ul id="c-l"></ul><h3>What the groups mean</h3><dl id="c-g"></dl><div class="ft"><button class="go">Close</button></div></form></dialog>
 <dialog id="wd" aria-labelledby="wdh"><div class="wt" id="w-t"><h2 id="wdh" tabindex="-1" autofocus></h2><p id="w-h"></p></div>
   <div class="wb"><dl id="w-d"></dl><p id="w-m"></p><div class="ft"><button type="button" class="go" id="w-a">Add a memory</button><button type="button" class="ln" id="w-e">Edit</button><button type="button" class="ln" id="w-x">Close</button></div></div></dialog>
 <dialog id="ed" aria-labelledby="edh"><form id="ef" method="dialog">
@@ -437,7 +441,13 @@ function whenSet(on){$('wh-d').hidden=!on;$('wh-d').max=today();if(!on)$('wh-d')
 function reveal(id){const x=all.find(y=>y.id===id);if(!x)return;only='';open.add(x.s);wall();if(location.hash==='#stats')location.hash='words';go();
   const el=document.querySelector(`#wall [data-w="${CSS.escape(id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig')}}
 const MAX=8;
-function typing(){const w=$('q').value,k=key(w),R=search(w),hit=k?find(w):null,rank=hit?RANK.indexOf(hit.s):-1,same=hit?[]:R.filter(o=>o.r===1).map(o=>o.x),ask=!hit&&same.length>0&&asNew!==k,brief=/^[a-z0-9]$/.test(k)&&R.length>0&&sure1!==k;   // one letter is still a search
+/* On Fun stats the field folds into a small search button, and opens again when it is wanted */
+let finding=false;
+const fold=()=>document.documentElement.classList.toggle('fun',location.hash==='#stats'&&!finding&&!$('q').value&&!sorting);
+$('fs').addEventListener('click',()=>{finding=true;fold();$('q').focus()});
+/* It waits a moment before folding, so the tap that left the field still lands where it was aimed */
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(!$('q').value&&document.activeElement!==$('q')){finding=false;fold()}},400));
+function typing(){fold();const w=$('q').value,k=key(w),R=search(w),hit=k?find(w):null,rank=hit?RANK.indexOf(hit.s):-1,same=hit?[]:R.filter(o=>o.r===1).map(o=>o.x),ask=!hit&&same.length>0&&asNew!==k,brief=/^[a-z0-9]$/.test(k)&&R.length>0&&sure1!==k;   // one letter is still a search
   $('qx').hidden=!w;$('hits').hidden=!R.length;
   $('hits').innerHTML=R.slice(0,MAX).map(({x})=>`<button type="button" class="${x.s}" data-w="${esc(x.id)}" style="--c:${ink(x)}" aria-label="${esc(`${show(x)}${sounds(x)?`, “${sounds(x)}”`:''}. ${STAGE[x.s][1]}. Open`)}">${esc(show(x))}${sounds(x)?`<small>${esc(sounds(x))}</small>`:''}</button>`).join('')+(R.length>MAX?`<p>and ${R.length-MAX} more</p>`:'');
   $('ad').hidden=!k||brief||(ro&&R.length>0);$('wh').hidden=ro||ask||rank===RANK.length-1||!store?.memo();
@@ -447,12 +457,12 @@ function typing(){const w=$('q').value,k=key(w),R=search(w),hit=k?find(w):null,r
   const n=document.querySelector('[data-asnew]');n.hidden=!ask;n.textContent=`Add “${w.trim()}” as a new word`}
 $('q').addEventListener('input',typing);
 $('q').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('q').value){e.preventDefault();$('q').value='';typing()}});
-$('qx').addEventListener('click',()=>{$('q').value='';typing();$('q').focus()});
+$('qx').addEventListener('click',()=>{finding=true;$('q').value='';typing();$('q').focus()});
 async function commit(w,to,d){
   const hit=find(w);if(hit&&RANK.indexOf(hit.s)>=RANK.indexOf(to))return;let id=hit?.id;
   if(!id){const base=idOf(w);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
   const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,...(hit?moved(hit,to,d):{s:to,said:d||today(),past:{},spoken:false}),approx:false,added:d&&d!==today()?d+'T12:00:00.000Z':new Date().toISOString()};
-  if(key($('q').value)===key(w)){whenSet(false);$('q').value='';typing();$('q').blur()}fresh=id;if(only&&only!==to)only='';if(store.remote)tell('Saving…');
+  if(key($('q').value)===key(w)){finding=false;whenSet(false);$('q').value='';typing();$('q').blur()}fresh=id;if(only&&only!==to)only='';if(store.remote)tell('Saving…');
   return save(x,()=>{const n=new Set([...says().map(y=>y.id),...(to==='says'?[id]:[])]).size,big=to==='says'&&STEPS.includes(n);
     tell(big?`${show(x)} makes ${n} words!`:to==='says'?`${show(x)}! ${Kid()} uses ${n} word${n===1?'':'s'}.`:`Added. ${Kid()} ${STAGE[to][3]} ${show(x)}.`,()=>hit?undoTo(hit)():erase(x,undone),(to==='says'||to==='copies'||to==='gesture')&&!x.h?id:'',big?[['Share',()=>share(n)]]:to!=='working'&&store.memo()?[['Add a memory',()=>{quiet();peel(id);$('e-m').focus()}]]:null);party(big)})
 }
@@ -476,7 +486,7 @@ function draw(){
   if(okDate(kid?.born)){const m=months(kid.born,today());bits.push(`${m} month${m===1?'':'s'} old`)}
   if(ro)bits.push('You can look but not add. Ask for an Editor invite.');else if(!store.shared)bits.push('Changes stay on this device.');
   $('sub').textContent=bits.join('. ');
-  const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;
+  const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;$('say').textContent='';
   if(n&&next){$('ms').lastElementChild.textContent=next;$('ms').querySelector('i').style.width=(n-prev)/(next-prev)*100+'%';
     $('say').textContent=`${next-n} more to ${next} words`;$('ms').setAttribute('aria-label',`${n} words. ${next-n} more to ${next}.`)}
   padlock();wall();stats();
@@ -484,17 +494,18 @@ function draw(){
 const sticker=(x,s,extra)=>{const q=hash(x.id),h=sounds(x);
   return `<button class="st ${s}${x.m?' mm':''}${x.id===fresh?' pop':''}" ${extra||`data-w="${esc(x.id)}"`} style="--c:${ink(x)};--r:${s==='says'?(q>>>3)%7-3:0}deg">${esc(show(x))}${h?`<small>${esc(h)}</small>`:''}</button>`};
 const CHIP={says:'Uses',gesture:'Gestures',copies:'Repeats',understands:'Understands',working:'Working on'},CAP=48,FIRST=12;let only='';const open=new Set();
+/* What each group means is spelled out on the first few visits. After that it is one tap away, behind the i. */
+const hints=(()=>{try{const K='first-words-visits',v=+(localStorage.getItem(K)??(localStorage.getItem('first-words-sheet')?3:0));localStorage.setItem(K,Math.min(v+1,9));return v<3}catch{return true}})();
 function wall(){document.documentElement.classList.toggle('srt',!!sorting);
   if(sorting){const l=at('says','copies');for(const x of l)if(!sorting.has(x.id))sorting.set(x.id,x.s);const n=l.filter(x=>sorting.get(x.id)==='copies').length;
     $('wall').innerHTML=`<div class="sec"><h2>Tap the words ${esc(Kid())} only repeats</h2><p>Leave the ones she says without hearing them first.</p><div class="row">${l.map(x=>{const s=sorting.get(x.id);return sticker(x,s,`data-sort="${esc(x.id)}" aria-pressed="${s==='copies'}"`)}).join('')}</div>
       <div class="dn"><button class="go" data-sorted>Save</button><button class="ln" data-unsort>Cancel</button><span>Uses ${l.length-n}, repeats ${n}</span></div></div>`;return}
   const order=['says','copies','gesture','understands','working'].filter(s=>at(s).length),top=says().length?'says':'copies',kept=at(...RANK).filter(x=>x.m);if(only&&!order.includes(only)&&!(only==='memo'&&kept.length))only='';
-  const slid=document.querySelector('.fl')?.scrollLeft||0;
-  $('wall').innerHTML=all.length?`<div class="fl" role="group" aria-label="Show">${['',...order].map(s=>`<button data-only="${s}" aria-pressed="${s===only}">${s?`<i class="ic ${s}"></i>${CHIP[s]}`:'All'} <b>${s?at(s).length:all.length}</b></button>`).join('')}${kept.length?`<button data-only="memo" aria-pressed="${only==='memo'}"><span aria-hidden="true">♥</span>Memories <b>${kept.length}</b></button>`:''}</div>`+
-    (only==='memo'?`<div class="sec"><h2>Words with a memory: ${kept.length}</h2><p>Tap one to read it.</p><div class="row">${kept.map(x=>sticker(x,x.s)).join('')}</div></div>`:'')+
-    order.filter(s=>!only||s===only).map(s=>{const l=at(s),part=!only&&!open.has(s)&&l.length>CAP+FIRST+8;
-    return `<div class="sec"><div class="sh"><h2>${STAGE[s][1]}: ${l.length}</h2>${s===order[0]?'<button data-key>Colour key</button>':''}</div><p>${STAGE[s][2]}</p><div class="row">${(part?l.slice(0,CAP):l).map(x=>sticker(x,s)).join('')}${part?`<button class="ln" data-more="${s}">Show ${l.length-CAP-FIRST} in between</button>${l.slice(-FIRST).map(x=>sticker(x,s)).join('')}`:''}</div></div>`}).join('')+`<div class="foot">${top&&at('says','copies').length&&!ro?'<button class="ln" data-tosort>Mark several as repeats</button>':''}${store.remote?'<p class="pv">Anyone with this link can see the album. The PIN only protects changes.</p>':''}</div>`:`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
-  const fl=document.querySelector('.fl');if(fl)fl.scrollLeft=slid;
+  const extras=`${kept.length?`<button data-only="memo" aria-pressed="${only==='memo'}" aria-label="Words with a memory: ${kept.length}"><span aria-hidden="true">♥</span><b>${kept.length}</b></button>`:''}<button data-key aria-label="What the colours and groups mean"><i class="nf" aria-hidden="true">i</i></button>`;
+  $('wall').innerHTML=all.length?`<div class="fl" role="group" aria-label="Show">${['',...order].map(s=>`<button data-only="${s}" aria-pressed="${s===only}">${s?`<i class="ic ${s}"></i>${CHIP[s]}`:'All'} <b>${s?at(s).length:all.length}</b></button>`).join('')}</div>`+
+    (only==='memo'?`<div class="sec"><div class="sh"><h2>Words with a memory</h2>${extras}</div><p>Tap one to read it.</p><div class="row">${kept.map(x=>sticker(x,x.s)).join('')}</div></div>`:'')+
+    order.filter(s=>!only||s===only).map((s,i)=>{const l=at(s),part=!only&&!open.has(s)&&l.length>CAP+FIRST+8;
+    return `<div class="sec"><div class="sh"><h2>${STAGE[s][1]}</h2>${i?'':extras}</div>${hints||only===s?`<p>${STAGE[s][2]}</p>`:''}<div class="row">${(part?l.slice(0,CAP):l).map(x=>sticker(x,s)).join('')}${part?`<button class="ln" data-more="${s}">Show ${l.length-CAP-FIRST} in between</button>${l.slice(-FIRST).map(x=>sticker(x,s)).join('')}`:''}</div></div>`}).join('')+`<div class="foot">${top&&at('says','copies').length&&!ro?'<button class="ln" data-tosort>Mark several as repeats</button>':''}${store.remote?'<p class="pv">Anyone with this link can see the album. The PIN only protects changes.</p>':''}</div>`:`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
   if(fresh&&all.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
 function newMix(){const l=said().filter(x=>longer(x).length),p=l.filter(x=>x.id!==mix?.id),x=pick(p.length?p:l);mix=x?{id:x.id,say:pick(longer(x))}:null}
 function newQuiz(){const l=says().filter(x=>sounds(x)&&!GEST.test(x.h)),p=l.filter(x=>x.id!==quiz);quiz=(p.length?pick(p):l[0])?.id||null;quizOpen=false}
@@ -540,20 +551,20 @@ function stats(){
   const l=says(),n=l.length,el=$('v-stats');if(!n||!kid){el.innerHTML='<p class="big">The stats turn up here once there are words in "Uses on her own".</p>';return}
   const name=esc(kid.name),T=today(),out=[],age=okDate(kid.born)?(day(T)-day(kid.born))/30.4375:0,ref=typ&&age>=12&&age<=30;
   /* 1. What's new */
-  const span=Math.min(14,day(T)-day(start())),since=back(T,span),nw=span>0?l.filter(x=>okDate(x.said)&&x.said>since).sort((a,b)=>b.said.localeCompare(a.said)):[],few=(nw.length?nw:l).slice(0,9);
+  const span=Math.min(14,day(T)-day(start())),since=back(T,span),nw=span>0?l.filter(x=>okDate(x.said)&&x.said>since).sort((a,b)=>b.said.localeCompare(a.said)):[],few=(nw.length?nw:l).slice(0,6);
   out.push(`<div class="k" ${paint(2)}><h2>${nw.length?`${nw.length} new word${nw.length===1?'':'s'} in the last ${span===1?'day':span+' days'}`:'Newest words'}</h2><div class="row">${few.map(x=>sticker(x,'says')).join('')}</div>${nw.length>few.length?`<p>And ${nw.length-few.length} more.</p>`:''}<button class="ln" data-share>Share a picture</button></div>`);
   /* 2. One thing to try today, from the family's own list, with a button to record it on the spot */
   const C=x=>ref?(norm(x)?share01(norm(x).v,age):0):0,J=at('working','understands').sort((a,b)=>C(b)-C(a)||(a.id<b.id?-1:1)),j=J[(day(T)+tryAt)%(J.length||1)];
   if(!said().some(x=>x.id===mix?.id))newMix();
   const back2=mix?`<p>When ${name} says “${esc(show(all.find(x=>x.id===mix.id)).toLowerCase())}”, you say:</p><div class="flip">${esc(mix.say)}</div><button class="ln" data-mix>Another one</button>`:'';
-  if(j)out.push(`<div class="k" ${paint(3)}><h2>Try this today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${ro?'':`<p><b>Did she say it?</b></p><div class="ft two"><button class="go" data-did="says" data-id="${esc(j.id)}">Yes, on her own</button><button class="go" data-did="copies" data-id="${esc(j.id)}">Yes, after me</button></div>`}${J.length>1?'<button class="ln" data-try>Another word</button>':''}${back2?`<details data-k="mix"><summary>Or say a bit more back</summary>${back2}</details>`:''}</div>`);
+  if(j)out.push(`<div class="k" ${paint(3)}><h2>Try this today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${ro?'':`<p><b>Did she say it?</b></p><div class="ft two"><button class="go" data-did="says" data-id="${esc(j.id)}">Yes, on her own</button><button class="go alt" data-did="copies" data-id="${esc(j.id)}">Yes, after me</button></div>`}${J.length>1?'<button class="ln" data-try>Another word</button>':''}${back2?`<details data-k="mix"><summary>Or say a bit more back</summary>${back2}</details>`:''}</div>`);
   else if(back2)out.push(`<div class="k" ${paint(3)}><h2>Try this today: say a bit more back</h2>${back2}</div>`);
   /* 3. How she says it: the part of the album worth the most later on */
   if(!unheard().some(x=>x.id===how))newHow();const u=!ro&&unheard().find(x=>x.id===how);
-  if(u)out.push(`<div class="k" ${paint(7)}><h2>How does ${name} say “${esc(show(u))}”?</h2><form id="hf" autocomplete="off"><input id="hi" maxlength="40" aria-label="How ${name} says ${esc(show(u))}" placeholder="The way it sounds" autocapitalize="none" enterkeyhint="done"><button class="go">Save</button></form><div class="ft two"><button class="ln" data-plain>Says it clearly</button><button class="ln" data-skip>Another word</button></div><p class="src">Filled in for ${n-unheard().length} of ${n} words.</p></div>`);
+  if(u)out.push(`<div class="k pl"><h2>How does ${name} say “${esc(show(u))}”?</h2><form id="hf" autocomplete="off"><input id="hi" maxlength="40" aria-label="How ${name} says ${esc(show(u))}" placeholder="The way it sounds" autocapitalize="none" enterkeyhint="done"><button class="go">Save</button></form><div class="ft two"><button class="ln" data-plain>Says it clearly</button><button class="ln" data-skip>Another word</button></div><p class="src">Filled in for ${n-unheard().length} of ${n} words.</p></div>`);
   /* 4. Guess the word */
   if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
-  if(z)out.push(`<div class="k" ${paint(5)}><h2>Guess what ${name} means</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
+  if(z)out.push(`<div class="k pl" style="--tile:light-dark(${INK[5]},${DARK[5]})"><h2>Guess what ${name} means</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
   /* 5. Her own growth */
   if(span>0){const [svg,rows]=progress(name,l);out.push(`<div class="k pl"><h2>Vocabulary growth</h2><p>${name} uses ${n} words, up from ${rows[0][1]} when the list began.</p>${svg}<p id="pt" class="src">Spoken words she uses on her own. Touch the chart to see a day.</p>
     <details data-k="days"><summary>See the numbers</summary><table><tr><th>Day</th><th>Words</th></tr>${rows.map(([d,v])=>`<tr><td>${d}</td><td>${v}</td></tr>`).join('')}</table></details></div>`)}
@@ -561,7 +572,7 @@ function stats(){
   if(ref){const p=percentile(age,n),q=Math.round(p/5)*5,o=q%10===1&&q!==11?'st':'th',R=m=>{const c=col(m).map(Math.round);return`<td>${c[1]}</td><td>${c[3]}</td><td>${c[5]}</td>`};
     const nxt=Object.entries(typ.words).filter(([w,v])=>v[2]&&!find(w)).sort((a,b)=>share01(b[1],age)-share01(a[1],age)).slice(0,8).map(([w])=>w[0].toUpperCase()+w.slice(1));
     const rare=l.map(x=>[x,norm(x)]).filter(r=>r[1]).map(([x,m])=>[show(x),share01(m.v,age)*100]).filter(r=>r[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,5);
-    out.push(`<details class="k pl" data-k="cmp"><summary><h2>Explore comparisons</h2></summary><p>How ${name}'s list sits next to other girls her age. A guide, not a test.</p>
+    out.push(`<details class="k ex" data-k="cmp"><summary><h2>Explore comparisons</h2></summary><p>How ${name}'s list sits next to other girls her age. A guide, not a test.</p>
       <h3>${p>=95?'Above the 95th percentile':p<10?'Below the 10th percentile':`Around the ${q}${o} percentile`}</h3><p>${name} uses ${n} words. A typical girl at ${age.toFixed(1)} months says about ${mid(age)}.</p>${growth(name,age,l)}<p id="gt" class="src">Shaded: where 8 in 10 girls are. Touch the chart to see other ages.</p>
       <details data-k="ages"><summary>See the numbers</summary><table><tr><th>Months</th><th>10th</th><th>Typical</th><th>90th</th></tr><tr><th>${age.toFixed(1)} (now)</th>${R(age)}</tr>${[1,2,3,4].map(i=>Math.floor(age)+i).filter(m=>m<=30).map(m=>`<tr><td>${m}</td>${R(m)}</tr>`).join('')}</table></details>
       <p class="src">${p<10?'Every child has their own pace, but mention it at her next check-up. ':''}It comes from checklists filled in by American parents (Wordbank, Stanford). Those have a fixed set of words, and ${name}'s list counts any word, so the two aren't a perfect match. Gestures and repeats aren't counted.</p>
@@ -570,7 +581,7 @@ function stats(){
   /* 7. Fun facts */
   const G={};for(const x of l){const t=kind(x);G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
   const L={};for(const x of l){const c=[...show(x)][0].toUpperCase();L[c]=(L[c]||0)+1}const lt=Object.entries(L).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),most=lt[0][1],fav=lt.filter(r=>r[1]===most).map(r=>r[0]);
-  out.push(`<div class="k pl"><h2>Fun facts</h2><h3>Biggest group: ${esc(list(lead))}</h3><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%;--b:${INK[HUE[t]]}"></i><span>${v}</span>`).join('')}</div>${most>1?`<h3>${fav.length>4?'No favourite letter yet':`Favourite letter${fav.length>1?'s':''}: ${esc(list(fav))}`}</h3><p class="lt">${lt.slice(0,6).map(([c,v])=>`<span><b>${esc(c)}</b> ${v}</span>`).join('')}</p>`:''}</div>`);
+  out.push(`<details class="k ex" data-k="facts"><summary><h2>Fun facts</h2></summary><h3>Biggest group: ${esc(list(lead))}</h3><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%;--b:${INK[HUE[t]]}"></i><span>${v}</span>`).join('')}</div>${most>1?`<h3>${fav.length>4?'No favourite letter yet':`Favourite letter${fav.length>1?'s':''}: ${esc(list(fav))}`}</h3><p class="lt">${lt.slice(0,6).map(([c,v])=>`<span><b>${esc(c)}</b> ${v}</span>`).join('')}</p>`:''}</details>`);
   const was=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.k);const hi=$('hi'),kept=hi&&hi.dataset.for===how?{v:hi.value,on:document.activeElement===hi,a:hi.selectionStart}:null;el.innerHTML=out.join('');for(const d of el.querySelectorAll('details'))d.open=was.includes(d.dataset.k);
   if($('hi')){$('hi').dataset.for=how;if(kept){$('hi').value=kept.v;if(kept.on){$('hi').focus({preventScroll:true});$('hi').setSelectionRange(kept.a,kept.a)}}}
 }
@@ -596,7 +607,7 @@ async function shareCard(m){
 /* Each tab remembers how far down it was */
 const spot={};let tab='words';if('scrollRestoration' in history)history.scrollRestoration='manual';
 function go(){const to=location.hash==='#stats'?'stats':'words';if(to!==tab){spot[tab]=scrollY;tab=to;route();scrollTo(0,spot[to]??Math.min(spot.words??0,document.querySelector('header').offsetHeight))}else route()}
-function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-stats').hidden=!s;
+function route(){const s=location.hash==='#stats';finding=false;fold();$('v-words').hidden=s;$('v-stats').hidden=!s;
   for(const [k,on] of [['words',!s],['stats',s]])on?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}
 
 /* ---------- One word's page, then editing it ---------- */
@@ -644,7 +655,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.more){open.add(d.more);wall()}
   else if(d.did){const x=all.find(y=>y.id===d.id);if(x)gate(()=>commit(x.w,d.did))}
   else if(d.w)view(d.w);
-  else if('key' in d){const n={};for(const x of all){const k=kind(x);n[k]=(n[k]||0)+1}$('c-l').innerHTML=Object.keys(LABEL).map(k=>`<li><i style="background:${INK[HUE[k]]}"></i>${LABEL[k]}<b>${n[k]||0}</b></li>`).join('');$('cd').showModal()}
+  else if('key' in d){const n={};for(const x of all){const k=kind(x);n[k]=(n[k]||0)+1}$('c-l').innerHTML=Object.keys(LABEL).map(k=>`<li><i style="background:${INK[HUE[k]]}"></i>${LABEL[k]}<b>${n[k]||0}</b></li>`).join('');$('c-g').innerHTML=['says','copies','gesture','understands','working'].map(k=>`<dt>${STAGE[k][1]}</dt><dd>${STAGE[k][2]}</dd>`).join('');$('cd').showModal()}
   else if('tosort' in d)gate(()=>{sorting=new Map(at('says','copies').map(x=>[x.id,x.s]));wall();$('v-words').scrollIntoView({block:'start'})})
   else if(d.sort){sorting.set(d.sort,sorting.get(d.sort)==='copies'?'says':'copies');const y=scrollY;wall();scrollTo(0,y);document.querySelector(`[data-sort="${CSS.escape(d.sort)}"]`)?.focus({preventScroll:true})}
   else if('sorted' in d)sorted();

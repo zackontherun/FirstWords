@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First words</title>
+<meta name="claude:search" content="A sticker album of a toddler's first words. The family types one word, taps Add, and it lands on the page as a new sticker. A second page has playful stats: progress to the next milestone, favourite letters, a guess-the-word game and two-word mixes. Bright board-book look. Also called a baby word tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* A sticker album: sunflower cover, a child talking, die-cut word stickers on a plain page. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#191420);--ink:light-dark(#241a10,#f7f0e4);--soft:light-dark(#6a5c4c,#b9aebf);--line:light-dark(#e4dccf,#3a3145);
+--sun:light-dark(#ffcf33,#33265c);--head:light-dark(#241a10,#ffd75a);--card:light-dark(#fff,#241d2e);--go:light-dark(#2447d8,#a9b9ff);--goink:light-dark(#fff,#141026);
+--disp:Grandstander,"Trebuchet MS",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-family:var(--disp);font-weight:800;line-height:1.08;text-wrap:balance}
+.in{max-width:1100px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:14px;padding:8px 18px;background:none}
+input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:17px}
+::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.go{background:var(--go);color:var(--goink);font-weight:700}.ln{border:2px solid var(--line);font-weight:600}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);padding-block:18px 22px}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}
+.who svg{width:clamp(96px,19vw,156px);display:block;transform-origin:50% 100%}
+.yay{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-14px) rotate(-5deg)}}
+h1{color:var(--head);font-size:clamp(34px,7.4vw,58px)}
+#sub{margin-top:6px;font-weight:600}
+.bub{position:relative;background:var(--card);border-radius:22px;padding:12px;margin-top:18px;max-width:640px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.bub::before{content:"";position:absolute;left:48px;top:-15px;border:solid transparent;border-width:0 6px 16px 22px;border-bottom-color:var(--card)}
+#q{font:600 21px var(--disp);border-color:transparent;background:light-dark(#f6f1e8,#322a3e)}
+#say{margin-top:8px;font-weight:700;min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
+#say button{text-decoration:underline;padding:0 10px}
+#ms{max-width:640px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:800 20px var(--disp)}
+#ms div{height:18px;border-radius:9px;background:light-dark(#fff9,#0006);overflow:hidden}#ms i{display:block;height:100%;border-radius:9px;background:#e8483b;transition:width .6s}
+#ms span{display:grid;place-items:center;width:54px;height:54px;padding-top:3px;background:#d63a2e;color:#fff;clip-path:polygon(50% 0,61% 13%,78% 7%,81% 24%,98% 27%,90% 43%,100% 57%,85% 66%,85% 84%,67% 82%,58% 98%,45% 87%,29% 95%,24% 78%,6% 76%,12% 59%,0 47%,14% 36%,11% 19%,29% 19%,36% 3%)}
+#ms span:last-child{background:var(--card);color:var(--ink)}
+</style>
+<header><div class="in">
+  <div class="who">
+    <svg id="kidpic" viewBox="0 -28 150 168" aria-hidden="true">
+      <path d="M20 140c4-24 24-34 55-34s51 10 55 34z" fill="#e8483b"/><path d="M75 106c31 0 51 10 55 34H88c4-14 0-26-13-34z" fill="#c93a2f"/>
+      <circle cx="17" cy="72" r="13" fill="#e9b088"/><circle cx="133" cy="72" r="13" fill="#dda077"/>
+      <circle cx="75" cy="66" r="58" fill="#f7c9a3"/><path d="M75 8a58 58 0 0 1 0 116c26-14 40-34 40-60S101 20 75 8z" fill="#efb98f"/>
+      <path d="M18 58C20 24 44 4 76 5c32 1 55 22 56 53-10-4-17-12-21-23-10 12-30 17-47 12 2-4 3-7 3-11-12 4-19 18-49 22z" fill="#2d1c14"/>
+      <path d="M74 2C60-4 54-16 62-24c4 5 8 6 11 5 1-5 5-8 10-9 0 5 1 8 4 10 4 1 8-1 11-5 5 10-3 21-17 25z" fill="#2d1c14"/><rect x="66" y="-4" width="19" height="11" rx="5" fill="#e8483b"/>
+      <circle cx="52" cy="70" r="6" fill="#2d1c14"/><circle cx="97" cy="70" r="6" fill="#2d1c14"/><circle cx="54" cy="68" r="2" fill="#fff"/><circle cx="99" cy="68" r="2" fill="#fff"/>
+      <circle cx="37" cy="87" r="9" fill="#f29a86" opacity=".75"/><circle cx="112" cy="87" r="9" fill="#e88a76" opacity=".75"/>
+      <path d="M58 86h33c1 17-7 25-17 25S57 103 58 86z" fill="#7c2018"/><path d="M66 106c5-6 13-6 18 0-5 6-13 6-18 0z" fill="#f0766b"/><path d="M69 86h12v5H69z" fill="#fff"/>
+    </svg>
+    <div><h1 id="h">First words</h1><p id="sub">Opening the album…</p></div>
+  </div>
+  <form class="bub" id="f" autocomplete="off" hidden><input id="q" aria-label="New word" placeholder="New word" maxlength="40" enterkeyhint="done"><button class="go" id="add">Add</button></form>
+  <p id="say" role="status"></p>
+  <div id="ms" role="img" hidden><span></span><div><i></i></div><span></span></div>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .in{display:flex;gap:6px}
+nav a{padding:12px 14px 9px;min-height:50px;color:var(--soft);text-decoration:none;font:600 20px/1.4 var(--disp);border-bottom:4px solid transparent}
+#lk{margin-left:auto;align-self:center;width:48px;padding:0;display:grid;place-items:center}
+#lk svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#lk rect{fill:light-dark(#ffcf33,#6a5410)}
+nav a[aria-current]{color:var(--ink);border-color:var(--go)}
+main{padding-block:26px 90px}
+#wall{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
+.st{--r:0deg;padding:9px 15px 8px;border:4px solid light-dark(#fff,#f3ecff);border-radius:16px;background:var(--c);color:#241a10;font:800 clamp(21px,3.4vw,28px)/1.1 var(--disp);transform:rotate(var(--r));box-shadow:0 1px 5px light-dark(#0003,#000a);transition:transform .15s}
+.st:hover{transform:rotate(0) scale(1.06)}
+.st small{display:block;font:600 14px/1.25 "Nunito Sans",sans-serif}
+.pop{animation:pop .7s}@keyframes pop{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3) rotate(8deg)}}
+.jig{animation:jig .5s 2}@keyframes jig{25%{transform:rotate(-9deg) scale(1.15)}75%{transform:rotate(9deg) scale(1.15)}}
+.big{font:600 20px/1.4 var(--disp);max-width:26em}
+</style>
+<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
+<main class="in">
+<section id="v-words"><div id="wall"></div></section>
+
+<style>
+#v-stats{columns:320px;column-gap:16px}
+.k{break-inside:avoid;margin-bottom:16px;border-radius:24px;padding:20px;background:var(--c)}
+.k h2{font-size:25px}.k p{margin-top:8px}
+.k .num{font:800 76px/1 var(--disp);margin:0 0 4px}
+.tr{position:relative;height:78px;margin:20px 28px 4px}
+.tr::before{content:"";position:absolute;left:-28px;right:-28px;top:26px;height:8px;border-radius:4px;background:light-dark(#0002,#fff3)}
+.tr b{position:absolute;top:8px;transform:translateX(-50%);height:44px;border-radius:22px;padding:3px 10px 0;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:800 18px var(--disp)}
+.tr b.me{background:#d63a2e;color:#fff}.tr span{position:absolute;top:55px;transform:translateX(-50%);font-weight:700;font-size:15px;white-space:nowrap}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:center;margin-top:14px;font-weight:700;line-height:1.2}
+.bars i{height:22px;border-radius:0 8px 8px 0;background:var(--ink);opacity:.82}.bars .l{font:800 22px/1 var(--disp)}
+.flip{display:grid;place-content:center;text-align:center;width:100%;min-height:104px;margin-top:14px;padding:12px;border-radius:18px;background:var(--card);font:800 clamp(28px,8vw,38px)/1.1 var(--disp);overflow-wrap:anywhere}
+.flip small{margin-top:6px;font:600 15px "Nunito Sans",sans-serif;color:var(--soft)}
+.k .ln{margin-top:12px;border-color:currentColor}
+.k .src{font-size:14px}
+</style>
+<section id="v-stats" hidden></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:24px;padding:22px;width:min(420px,calc(100vw - 24px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#120c18a6}
+dialog h2{font-size:30px}dialog form{display:grid;gap:14px}
+.ft{display:flex;gap:10px;flex-wrap:wrap}.ft .rm{margin-left:auto;color:light-dark(#b3261e,#ff9d94);font-weight:600}
+.pin{font:800 34px/1 var(--disp);letter-spacing:.4em;text-align:center;-webkit-text-security:disc;padding-left:calc(14px + .4em)}
+#p-m{font-weight:600;min-height:26px}
+#when{color:var(--soft)}
+.cf{position:fixed;z-index:9;width:12px;height:12px;border-radius:3px;pointer-events:none}
+</style>
+<dialog id="ed" aria-labelledby="edh"><form id="ef" method="dialog">
+  <div><h2 id="edh"></h2><p id="when"></p></div>
+  <label>Word<input id="e-w" maxlength="40" required></label>
+  <label><span id="e-hl">How it sounds</span><input id="e-h" maxlength="40" placeholder="Optional"></label>
+  <div class="ft"><button class="go">Save</button><button type="button" class="ln" id="e-x">Cancel</button><button type="button" class="rm" id="e-r">Remove</button></div>
+</form></dialog>
+<dialog id="pd" aria-labelledby="pdh"><form id="pf" method="dialog" autocomplete="off">
+  <h2 id="pdh"></h2>
+  <label><span id="p-1l">4 digits</span><input class="pin" id="p-1" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-1p-ignore></label>
+  <label id="p-2l">Same again<input class="pin" id="p-2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-1p-ignore></label>
+  <p id="p-m" role="status"></p>
+  <div class="ft"><button class="go" id="p-go"></button><button type="button" class="ln" id="p-x">Cancel</button></div>
+</form></dialog>
+<dialog id="ld" aria-labelledby="ldh"><form method="dialog">
+  <h2 id="ldh">Words can be changed</h2><p>Lock it so the PIN is needed again.</p>
+  <div class="ft"><button type="button" class="go" id="l-lock">Lock</button><button type="button" class="ln" id="l-new">New PIN</button><button class="ln">Cancel</button></div>
+</form></dialog>
+<dialog id="kd" aria-labelledby="kdh"><form id="kf" method="dialog">
+  <h2 id="kdh">Whose words are these?</h2>
+  <label>Name<input id="k-n" maxlength="30" required></label>
+  <label>Birth date<input id="k-b" type="date" required></label>
+  <div class="ft"><button class="go">Start collecting</button></div>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INK=['#ffb3cb','#ffd35c','#a9dcff','#b9e79c','#ffb199','#d3c0ff','#9fe5d8','#ffc68a'];
+const DARK=['#6b2b43','#5e4c0d','#1f4a70','#2f5524','#74312a','#48347d','#1d5850','#6b4116'];
+const paint=i=>`style="--c:light-dark(${INK[i]},${DARK[i]})"`;
+const STEPS=[10,25,50,75,100,150,200,300,400,500,750,1000];
+/* Median words said at each age in months: Wordbank, US English parent checklists. */
+const MEDIAN=[[16,35],[17,53],[18,76],[19,105],[20,139],[21,178],[22,223],[23,270],[24,316]];
+/* New words are sorted into groups for the stats. Anything not listed here is a Thing. */
+const GROUP={People:'mama mummy mommy mum papa daddy dada dad grandma nana ahma popo porpor nainai grandpa yeye ahgong gonggong kongkong aunty auntie yaya uncle baby jiejie gege korkor meimei didi friend teacher girl boy',
+Action:'eat drink go come run walk jump play sit stand sleep open close up carry more done finish finished give wash bath dance sing read kick throw catch push pull stop work cough look see help cry hug kiss want clap climb draw count hide allgone alldone',
+Social:'hi hello bye byebye no yes please thankyou thanks ta sorry uhoh wow nightnight goodnight goodmorning morning nomore gentle peekaboo boo sayang muack muah ok okay cheers',
+Sound:'woof woofwoof meow moo quack baa vroom beep beepbeep yum yumyum choochoo roar oink neigh ticktock shh nomnom',
+Body:'eye ear nose mouth teeth tooth hair head hand finger feet foot leg toe tummy belly stomach bellybutton knee face tongue neck bum',
+Feeling:'scared happy sad angry tired hungry hot cold pain ouch wet dirty yucky nice',
+'Question & place':'where there here out outside in inside down what who that this on off home park school'};
+const LABEL={People:'People',Pet:'Pets',Social:'Social words',Sound:'Sounds',Thing:'Things',Action:'Actions',Body:'Body parts',Feeling:'Feelings','Question & place':'Where and there'};
+
+const key=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const stem=k=>k.length>3&&/[^s]s$/.test(k)?k.slice(0,-1):k;
+const names=x=>[...new Set([x.w,...x.w.replace(/\(.*?\)/g,'').split('/')].map(key).filter(Boolean).map(stem))];
+const groupOf=new Map();for(const g in GROUP)for(const w of GROUP[g].split(' '))groupOf.set(stem(w),g);
+const show=x=>x.w.replace(/\(.*?\)/g,'').split('/')[0].trim()||x.w;
+const sounds=x=>x.h&&key(x.h)!==key(show(x))?x.h:'';
+const p2=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
+const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+const day=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const back=(s,n)=>new Date((day(s)-n)*864e5).toISOString().slice(0,10);
+const nice=s=>new Date(day(s)*864e5).toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const months=(born,on)=>{const [a,b,c]=born.split('-').map(Number),[y,m,d]=on.split('-').map(Number);return Math.max(0,(y-a)*12+m-b-(d<c?1:0))};
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const list=a=>a.length<2?a.join(''):`${a.slice(0,-1).join(', ')} and ${a.at(-1)}`;
+
+let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,fresh='',quiz=null,quizOpen=false,mix='';
+let lock=null,sure=false,key4='',pend=null,making=false,misses=0,waitTill=0;
+const says=()=>all.filter(x=>x.s==='says').sort((a,b)=>(b.added||'').localeCompare(a.added||'')||a.w.localeCompare(b.w));
+const find=w=>{const k=stem(key(w));return k?all.find(x=>names(x).includes(k)):null};
+const start=()=>okDate(kid?.start)?kid.start:today();
+const countAt=d=>says().filter(x=>(okDate(x.said)?x.said:start())<=d).length;
+
+/* ---------- Storage: one shared album inside Claude, this browser anywhere else ---------- */
+const fromDb=db=>({shared:true,
+  sub(c,cb,bad){db.collection(c).onSnapshot(s=>cb(s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id})),s.metadata?.fromCache),bad)},
+  set:(p,v)=>db.doc(p).set(v),del:p=>db.doc(p).delete()});
+const fromBrowser=()=>{const K='first-words-v1';let d={},subs=[];
+  const read=()=>{try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}};
+  const rows=c=>Object.entries(d[c]||{}).map(([id,v])=>({...v,id}));
+  const push=()=>subs.forEach(([c,cb])=>cb(rows(c),false)),save=()=>{localStorage.setItem(K,JSON.stringify(d));push()};
+  read();addEventListener('storage',e=>{if(e.key===K){read();push()}});
+  return{shared:false,sub(c,cb){subs.push([c,cb]);cb(rows(c),false)},
+    async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');delete d[c]?.[i];save()}}};
+const queue={};
+const run=(path,job)=>queue[path]=(queue[path]||Promise.resolve()).catch(()=>{}).then(async()=>{
+  try{return await job()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*900));return job()}});
+const put=(c,{id,...v})=>run(`${c}/${id}`,()=>store.set(`${c}/${id}`,v));
+const drop=id=>run(`words/${id}`,()=>store.del(`words/${id}`));
+const failed=e=>{if(e?.code==='invalid_argument'){ro=true;draw();tell('Not saved. You can look at this album but not change it.')}
+  else tell(e?.code==='quota_exceeded'?'Not saved. The album is full.':'Not saved. Check your connection and try again.')};
+function tell(msg,undoing){clearTimeout(sayT);undo=undoing||null;
+  $('say').innerHTML=`<span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}`;
+  sayT=setTimeout(quiet,9000)}
+function quiet(){clearTimeout(sayT);sayT=0;undo=null;const n=says().length,s=STEPS.find(v=>v>n);$('say').textContent=n&&s&&!ro?`${s-n} more word${s-n===1?'':'s'} to the next star`:''}
+const undone=()=>tell('Undone.');
+
+/* ---------- PIN: asked once per visit before anything is changed ----------
+   Only a salted hash is stored. This guards against stray taps and casual edits. It is checked in the
+   page, so it does not stop someone who already has permission to write to the album and knows how. */
+const unlocked=()=>!!lock&&key4===lock.h;
+const digest=async(pin,salt)=>{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(pin),'PBKDF2',false,['deriveBits']);
+  return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode(salt),iterations:200000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+function gate(job){if(ro)return;if(unlocked()){job();return}
+  if(!lock&&!sure){tell('Still connecting. Try again in a moment.');return}
+  pend=job;askPin(!lock)}
+function askPin(make){making=make;$('pdh').textContent=make?(lock?'Choose a new PIN':'Choose a PIN'):'Enter the PIN';$('p-1l').textContent=make?"4 digits. You'll need it to add, change or remove words.":'4 digits';
+  $('p-2l').hidden=!make;$('p-go').textContent=make?'Save PIN':'Unlock';$('p-1').value=$('p-2').value='';$('p-m').textContent='';if(!$('pd').open)$('pd').showModal();$('p-1').focus()}
+function passed(msg){$('pd').close();const j=pend;pend=null;padlock();j?j():tell(msg)}
+function padlock(){const u=unlocked();$('lk').hidden=ro||!kid;$('lkp').setAttribute('d',u?'M7 11V7a5 5 0 0 1 9.6-2':'M7 11V7a5 5 0 0 1 10 0v4');$('lk').setAttribute('aria-label',!lock?'Choose a PIN':u?'Unlocked. Lock or change the PIN':'Locked. Enter the PIN')}
+let checking=false;
+async function tryPin(){if(checking)return;const a=$('p-1').value,b=$('p-2').value,no=m=>{$('p-m').textContent=m};
+  if(!/^\d{4}$/.test(a)){no('Type 4 digits.');$('p-1').focus();return}
+  if(!globalThis.crypto?.subtle){no('This browser cannot check a PIN. Try another one.');return}
+  checking=true;
+  try{
+    if(making){if(!b){no('');$('p-2').focus();return}if(a!==b){no("Those don't match. Try again.");$('p-1').value=$('p-2').value='';$('p-1').focus();return}
+      if(lock&&!unlocked()){askPin(false);return}
+      const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(v=>v.toString(16).padStart(2,'0')).join(''),h=await digest(a,salt),was=key4;key4=h;
+      try{await put('settings',{id:'lock',salt,h})}catch(e){key4=was;pend=null;$('pd').close();failed(e);return}
+      lock={id:'lock',salt,h};passed('PIN saved.');return}
+    const left=Math.ceil((waitTill-Date.now())/1000);if(left>0){no(`Too many tries. Wait ${left} seconds.`);return}
+    const h=await digest(a,lock.salt);
+    if(h===lock.h){misses=0;key4=h;passed('Unlocked.')}
+    else{if(++misses%5===0)waitTill=Date.now()+30000;no("That's not the PIN.");$('p-1').value='';$('p-1').focus()}
+  }finally{checking=false}}
+$('pf').addEventListener('submit',e=>{e.preventDefault();tryPin()});
+for(const i of ['p-1','p-2'])$(i).addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');if(v!==e.target.value)e.target.value=v;if(v)$('p-m').textContent='';
+  if(v.length===4){if(making&&i==='p-1')$('p-2').focus();else tryPin()}});
+$('p-x').addEventListener('click',()=>$('pd').close());$('pd').addEventListener('close',()=>{pend=null;$('p-1').value=$('p-2').value=''});
+$('lk').addEventListener('click',()=>{pend=null;if(unlocked())$('ld').showModal();else if(lock||sure)askPin(!lock)});
+$('l-lock').addEventListener('click',()=>{key4='';$('ld').close();padlock();tell('Locked.')});
+$('l-new').addEventListener('click',()=>{$('ld').close();pend=null;askPin(true)});
+
+/* ---------- Collecting ---------- */
+function add(){
+  const w=$('q').value.trim().replace(/\s+/g,' '),hit=find(w);if(!key(w)||!store||ro){$('q').focus();return}
+  if(hit?.s==='says'){tell(`${kid?.name||'Your child'} already has ${show(hit)}!`);
+    if(location.hash==='#stats'){location.hash='words';route()}
+    const el=document.querySelector(`[data-w="${CSS.escape(hit.id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig')}
+    $('q').select();return}
+  gate(()=>commit(w))}
+async function commit(w){
+  const hit=find(w);if(hit?.s==='says')return;
+  const n=says().length+1,big=STEPS.includes(n);let id=hit?.id;
+  if(!id){const base=[...key(w)].map(c=>/[a-z0-9]/.test(c)?c:'u'+c.codePointAt(0).toString(16)).join('').slice(0,80);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
+  const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:'says',said:today(),approx:false,added:new Date().toISOString()};
+  $('q').value='';fresh=id;
+  try{await put('words',x);
+    tell(big?`${show(x)} makes ${n} words!`:`${show(x)}! That's word ${n}.`,()=>(hit?put('words',hit):drop(id)).then(undone,failed));party(big)}
+  catch(e){fresh='';if(!$('q').value)$('q').value=w;failed(e)}
+}
+function party(big){const k=$('kidpic');k.classList.remove('yay');void k.getBoundingClientRect();k.classList.add('yay');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!k.animate)return;
+  const r=$('f').getBoundingClientRect(),x=r.left+r.width/2,y=Math.max(40,r.top);
+  for(let i=0;i<(big?90:28);i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${x}px;top:${y}px;background:${pick(INK.concat('#e8483b','#2447d8'))}`;document.body.append(c);
+    const a=Math.random()*Math.PI*2,d=80+Math.random()*(big?320:170);
+    c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+160}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>c.remove()}}
+
+/* ---------- Drawing ---------- */
+function draw(){
+  if(!(ready.words&&ready.settings))return;
+  const n=says().length,name=kid?.name||'Your child',bits=[];
+  $('f').hidden=ro||!kid;$('q').placeholder=kid?`${name}'s new word`:'New word';
+  $('h').textContent=!kid?'First words':n?`${name} says ${n} word${n===1?'':'s'}`:`${name}'s first words`;
+  if(okDate(kid?.born)){const m=months(kid.born,today());bits.push(`${m} month${m===1?'':'s'} old`)}
+  if(ro)bits.push('You can look but not add. Ask for an Editor invite.');else if(!store.shared)bits.push('Saved on this device only.');
+  $('sub').textContent=bits.join('. ');
+  const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;
+  if(next){const [a,b,c]=$('ms').children;a.textContent=prev;c.textContent=next;b.firstChild.style.width=(n-prev)/(next-prev)*100+'%';$('ms').setAttribute('aria-label',`${n} words. Next milestone: ${next}.`)}
+  padlock();if(!sayT)quiet();wall();stats();
+}
+function wall(){const l=says();
+  $('wall').innerHTML=l.length?l.map(x=>{const q=hash(x.id),s=sounds(x);
+    return `<button class="st${x.id===fresh?' pop':''}" data-w="${esc(x.id)}" style="--c:${INK[q%8]};--r:${(q>>>3)%7-3}deg">${esc(show(x))}${s?`<small>${esc(s)}</small>`:''}</button>`}).join(''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
+  if(fresh&&l.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
+function newMix(){const l=says(),of=(...t)=>l.filter(x=>t.includes(x.t)).map(show),who=of('People','Pet'),act=of('Action').filter(w=>!/^(more|done|up|all gone)$/i.test(w)),thing=of('Thing'),has=w=>l.some(x=>names(x).includes(w)),o=[];
+  for(const w of who)for(const a of act)o.push(`${w} ${a.toLowerCase()}`);
+  if(has('more'))for(const t of thing)o.push(`More ${t.toLowerCase()}`);
+  if(has('where')){for(const w of who)o.push(`Where ${w}?`);for(const t of thing)o.push(`Where ${t.toLowerCase()}?`)}
+  const p=o.filter(s=>s!==mix);mix=p.length?pick(p):''}
+function newQuiz(){const l=says().filter(sounds),p=l.filter(x=>x.id!==quiz);quiz=(p.length?pick(p):l[0])?.id||null;quizOpen=false}
+function stats(){
+  const l=says(),n=l.length,el=$('v-stats');if(!n||!kid){el.innerHTML='<p class="big">Add a few words and the stats turn up here.</p>';return}
+  const name=esc(kid.name),T=today(),out=[];
+  /* New words lately, and when the next milestone would land */
+  const span=Math.min(14,day(T)-day(start())),more=span>0?n-countAt(back(T,span)):0,next=STEPS.find(s=>s>n);
+  if(more>0){const left=(next-n)/(more/span),eta=new Date((day(T)+left)*864e5),d=eta.getUTCDate();
+    out.push(`<div class="k" ${paint(0)}><p class="num">+${more}</p><h2>new word${more===1?'':'s'} in the last ${span===1?'day':span+' days'}</h2>${next&&left<300?`<p>Keep that up and word ${next} arrives in ${d<11?'early':d<21?'mid':'late'} ${eta.toLocaleDateString('en-SG',{month:'long',timeZone:'UTC'})}.</p>`:''}</div>`)}
+  /* Guess the word */
+  if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
+  if(z)out.push(`<div class="k" ${paint(5)}><h2>What does ${name} mean?</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
+  /* Against a typical child */
+  if(okDate(kid.born)){const a=(day(T)-day(kid.born))/30.4375;let e=null,m=null;
+    for(let i=1;i<MEDIAN.length;i++){const [x0,y0]=MEDIAN[i-1],[x1,y1]=MEDIAN[i];if(n>=y0&&n<=y1)e=x0+(x1-x0)*(n-y0)/(y1-y0);if(a>=x0&&a<=x1)m=Math.round(y0+(y1-y0)*(a-x0)/(x1-x0))}
+    const src='<p class="src">Typical is the median from Wordbank\'s US English parent checklists.</p>';
+    if(e&&e-a>.5){const lo=Math.floor(a),hi=Math.ceil(e),X=v=>(v-lo)/(hi-lo)*100,y=X(e),x=Math.min(X(a),y-34);
+      out.push(`<div class="k" ${paint(2)}><h2>A typical child says ${n} words at about ${e.toFixed(1)} months. ${name} is ${a.toFixed(1)}.</h2><div class="tr"><b class="me" style="left:${Math.max(0,x)}%">${a.toFixed(1)}</b><span style="left:${Math.max(0,x)}%">${name}</span><b style="left:${y}%">${e.toFixed(1)}</b><span style="left:${y}%">Typical</span></div>${src}</div>`)}
+    else if(m)out.push(`<div class="k" ${paint(2)}><h2>A typical child this age says about ${m} words. ${name} says ${n}.</h2>${src}</div>`)}
+  /* Letters */
+  const L={};for(const x of l){const c=[...show(x)][0].toUpperCase();L[c]=(L[c]||0)+1}const lt=Object.entries(L).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),top=lt[0][1],fav=lt.filter(r=>r[1]===top).map(r=>r[0]);
+  if(top>1)out.push(`<div class="k" ${paint(3)}><h2>${fav.length>4?'No favourite letter yet':`${name}'s favourite letter${fav.length>1?'s are':' is'} ${esc(list(fav))}`}</h2><div class="bars">${lt.slice(0,6).map(([c,v])=>`<span class="l">${esc(c)}</span><i style="width:${v/top*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
+  /* Two-word mixes, made only from words in the album */
+  if(!mix||mix.replace('?','').split(' ').some(w=>find(w)?.s!=='says'))newMix();
+  if(mix)out.push(`<div class="k" ${paint(1)}><h2>Two-word mixes to try next</h2><div class="flip">${esc(mix)}</div><button class="ln" data-mix>Mix again</button></div>`);
+  /* Groups */
+  const G={};for(const x of l){const t=LABEL[x.t]?x.t:'Thing';G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
+  out.push(`<div class="k" ${paint(7)}><h2>${name}'s biggest group: ${esc(list(lead))}</h2><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
+  el.innerHTML=out.join('');
+}
+function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-stats').hidden=!s;
+  for(const [k,on] of [['words',!s],['stats',s]])on?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}
+
+/* ---------- Editing one sticker ---------- */
+function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
+  $('edh').textContent=show(x);$('when').textContent=okDate(x.said)?`${x.approx?'Collected by':'Collected on'} ${nice(x.said)}`:'';$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;
+  $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
+$('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;
+  const own=names({w}),clash=all.find(y=>y.id!==editing&&y.s==='says'&&names(y).some(k=>own.includes(k)));
+  if(!key(w)||clash){$('e-w').setCustomValidity(clash?`${show(clash)} is already in the album.`:'Type a word.');$('e-w').reportValidity();return}
+  const y={...x,w,h:$('e-h').value.trim(),t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t};
+  gate(()=>{$('ed').close();put('words',y).then(()=>tell(`Saved ${show(y)}.`,()=>put('words',x).then(undone,failed)),failed)})});
+$('e-w').addEventListener('input',()=>$('e-w').setCustomValidity(''));
+$('e-x').addEventListener('click',()=>$('ed').close());
+$('e-r').addEventListener('click',()=>{const x=all.find(y=>y.id===editing);if(x)gate(()=>{$('ed').close();drop(x.id).then(()=>tell(`Removed ${show(x)}.`,()=>put('words',x).then(undone,failed)),failed)})});
+$('kf').addEventListener('submit',e=>{const n=$('k-n').value.trim(),b=$('k-b').value;if(!n||!okDate(b)||b>today()){e.preventDefault();return}
+  put('settings',{...(kid||{}),id:'child',name:n,born:b,start:okDate(kid?.start)?kid.start:today()}).catch(failed)});
+$('f').addEventListener('submit',e=>{e.preventDefault();add()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,again=s=>{stats();document.querySelector(s)?.focus({preventScroll:true})};
+  if('undo' in d){const f=undo;quiet();if(f)gate(f)}
+  else if(d.w)peel(d.w);
+  else if('flip' in d){quizOpen=!quizOpen;again('[data-flip]')}
+  else if('next' in d){newQuiz();again('[data-next]')}
+  else if('mix' in d){newMix();again('[data-mix]')}});
+addEventListener('hashchange',()=>{route();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
+
+/* ---------- Start ---------- */
+async function boot(was){
+  route();const slow=setTimeout(()=>{if(!ready.words)$('sub').textContent='Still connecting. Check your internet connection.'},10000);
+  if(window.claude?.use){const db=await window.claude.use('db').catch(()=>null);
+    if(!db){clearTimeout(slow);$('sub').textContent='The album is not available here. Sign in to Claude and open it again.';return}
+    store=fromDb(db);window.claude.use('user').then(async u=>{if(u&&await u.can?.('data.write').catch(()=>null)===false){ro=true;draw()}}).catch(()=>{});
+  }else store=fromBrowser();
+  let once=false;
+  const got=(c,cached)=>{if(!cached||(c==='words'?all.length:kid))ready[c]=true;
+    if(ready.words&&ready.settings){clearTimeout(slow);draw();
+      if(!once&&!cached){once=true;if(was?.q&&!ro)$('q').value=was.q;if(was?.e&&!ro)peel(was.e.id,was.e);else if(!kid&&!ro){$('k-b').max=today();$('kd').showModal()}}}};
+  const bad=()=>{clearTimeout(slow);$('f').hidden=true;$('sub').textContent='Lost the connection. Close this page and open it again.'};
+  store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;lock=l.find(x=>x.id==='lock'&&x.h&&x.salt)||null;if(!c)sure=true;got('settings',c)},bad);
+  store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w);got('words',c)},bad);
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({q:$('q').value,e:$('ed').open?{id:editing,w:$('e-w').value,h:$('e-h').value}:null}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

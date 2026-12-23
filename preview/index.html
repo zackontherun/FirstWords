@@ -44,7 +44,7 @@ header{background:var(--sun);padding-block:12px 4px}
 .who svg{width:clamp(74px,13vw,124px);display:block;transform-origin:50% 100%}
 .yay{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-14px) rotate(-5deg)}}
 h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
-.un{margin-top:3px;font-weight:600;font-size:16px;line-height:1.35}#sub:not(:empty)+#say:not(:empty)::before{content:"\00a0· "}
+.un{margin-top:3px;font-weight:600;font-size:16px;line-height:1.35}#sub:not(:empty):has(+#say:not(:empty))::after{content:"\00a0· "}#say{white-space:nowrap}@media(max-width:700px){.un{font-size:15px}}
 .bub{position:relative;background:var(--card);border-radius:20px;padding:8px;max-width:640px;display:grid;gap:8px}
 .bub::before{content:"";position:absolute;left:34px;top:-12px;border:solid transparent;border-width:0 5px 13px 18px;border-bottom-color:var(--card)}
 /* The field and the tabs stay in reach however long the album gets */
@@ -139,7 +139,7 @@ main{padding-block:16px 110px}
 <section id="v-words"><div id="wall"><div class="row wait" aria-hidden="true"><i style="width:92px"></i><i style="width:134px"></i><i style="width:84px"></i><i style="width:76px"></i><i style="width:88px"></i><i style="width:112px"></i><i style="width:80px"></i><i style="width:104px"></i><i style="width:70px"></i><i style="width:120px"></i><i style="width:96px"></i><i style="width:84px"></i><i style="width:110px"></i><i style="width:74px"></i><i style="width:126px"></i><i style="width:90px"></i></div></div></section>
 
 <style>
-#v-stats{columns:300px;column-gap:24px;padding-top:4px}
+#v-stats{columns:360px 2;column-gap:24px;padding-top:4px;max-width:900px}
 .k{break-inside:avoid;margin-bottom:24px;border-radius:24px;padding:24px;background:var(--c)}
 .k h2{font-size:26px}.k p{margin-top:10px}
 .k.pl h2{font-size:21px}.k.pl .flip{background:var(--tile,light-dark(#f6f1e8,#322a3e))}
@@ -445,7 +445,8 @@ const MAX=8;
 let finding=false;
 const fold=()=>document.documentElement.classList.toggle('fun',location.hash==='#stats'&&!finding&&!$('q').value&&!sorting);
 $('fs').addEventListener('click',()=>{finding=true;fold();$('q').focus()});
-$('q').addEventListener('blur',()=>{if(!$('q').value){finding=false;fold()}});
+/* It waits a moment before folding, so the tap that left the field still lands where it was aimed */
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(!$('q').value&&document.activeElement!==$('q')){finding=false;fold()}},400));
 function typing(){fold();const w=$('q').value,k=key(w),R=search(w),hit=k?find(w):null,rank=hit?RANK.indexOf(hit.s):-1,same=hit?[]:R.filter(o=>o.r===1).map(o=>o.x),ask=!hit&&same.length>0&&asNew!==k,brief=/^[a-z0-9]$/.test(k)&&R.length>0&&sure1!==k;   // one letter is still a search
   $('qx').hidden=!w;$('hits').hidden=!R.length;
   $('hits').innerHTML=R.slice(0,MAX).map(({x})=>`<button type="button" class="${x.s}" data-w="${esc(x.id)}" style="--c:${ink(x)}" aria-label="${esc(`${show(x)}${sounds(x)?`, “${sounds(x)}”`:''}. ${STAGE[x.s][1]}. Open`)}">${esc(show(x))}${sounds(x)?`<small>${esc(sounds(x))}</small>`:''}</button>`).join('')+(R.length>MAX?`<p>and ${R.length-MAX} more</p>`:'');

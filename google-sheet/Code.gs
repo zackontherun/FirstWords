@@ -17,8 +17,14 @@ function doPost(e) {
     var ask = JSON.parse(e.postData.contents), cache = CacheService.getScriptCache();
     var bad = Number(cache.get('bad') || 0), pin = pin_();
     if (!pin) return json_({ error: 'nopin' });
-    if (bad >= 8) return json_({ error: 'wait' });
-    if (String(ask.pin) !== pin) { cache.put('bad', String(bad + 1), 600); return json_({ error: 'pin' }); }
+    // Every 8 wrong PINs in a row close the album to changes: 10 minutes, then an hour, then 6 hours at a time.
+    if (cache.get('shut')) return json_({ error: 'wait' });
+    if (String(ask.pin) !== pin) {
+      cache.put('bad', String(++bad), 21600);
+      if (bad % 8 === 0) cache.put('shut', '1', bad === 8 ? 600 : bad === 16 ? 3600 : 21600);
+      return json_({ error: 'pin' });
+    }
+    if (bad) cache.remove('bad');
     if (ask.op === 'check') return json_({ ok: true });
 
     var sheet = tab_('Words'), rows = rows_(), w = clean_(ask.w), h = clean_(ask.h), t = clean_(ask.t);

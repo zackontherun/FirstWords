@@ -248,7 +248,7 @@ const drop=id=>run(`words/${id}`,()=>store.del(`words/${id}`));
 const failed=e=>{if(e?.code==='invalid_argument'){ro=true;draw();tell('Not saved. You can look at this album but not change it.')}
   else if(e?.code==='pin'){key4='';padlock();tell('The PIN has changed. Enter the new one and try again.')}
   else if(e?.code==='dup')tell('That word is already in the album.')
-  else if(e?.code==='wait')tell('Too many wrong PINs. Try again in 10 minutes.')
+  else if(e?.code==='wait')tell('Too many wrong PINs. Changes are paused for a while.')
   else tell(e?.code==='quota_exceeded'?'Not saved. The album is full.':'Not saved. Check your connection and try again.')};
 function tell(msg,undoing){clearTimeout(sayT);undo=undoing||null;
   $('say').innerHTML=`<span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}`;
@@ -275,7 +275,7 @@ async function tryPin(){if(checking)return;const a=$('p-1').value,b=$('p-2').val
   if(!/^\d{4}$/.test(a)){no('Type 4 digits.');$('p-1').focus();return}
   if(store.remote){checking=true;$('p-m').textContent='Checking…';
     try{await store.check(a);key4=lock.h;passed('Unlocked.')}
-    catch(e){no(e?.code==='pin'?"That's not the PIN.":e?.code==='wait'?'Too many wrong tries. Wait 10 minutes.':'Could not reach the sheet. Try again.');$('p-1').value='';$('p-1').focus()}
+    catch(e){no(e?.code==='pin'?"That's not the PIN.":e?.code==='wait'?'Too many wrong tries. Try again later.':'Could not reach the sheet. Try again.');$('p-1').value='';$('p-1').focus()}
     finally{checking=false}return}
   if(!globalThis.crypto?.subtle){no('This browser cannot check a PIN. Try another one.');return}
   checking=true;
@@ -348,11 +348,12 @@ function draw(){
 const sticker=(x,s,extra)=>{const q=hash(x.id),h=sounds(x);
   return `<button class="st ${s}${x.id===fresh?' pop':''}" ${extra||`data-w="${esc(x.id)}"`} style="--c:${INK[q%8]};--r:${s==='says'?(q>>>3)%7-3:0}deg">${esc(show(x))}${h?`<small>${esc(h)}</small>`:''}</button>`};
 function wall(){
-  if(sorting){const l=at('says','copies').filter(x=>sorting.has(x.id)),n=l.filter(x=>sorting.get(x.id)==='copies').length;
+  if(sorting){const l=at('says','copies');for(const x of l)if(!sorting.has(x.id))sorting.set(x.id,x.s);const n=l.filter(x=>sorting.get(x.id)==='copies').length;
     $('wall').innerHTML=`<div class="sec"><h2>Tap the words ${esc(Kid())} only repeats</h2><p>Leave the ones she says without hearing them first.</p><div class="row">${l.map(x=>{const s=sorting.get(x.id);return sticker(x,s,`data-sort="${esc(x.id)}" aria-pressed="${s==='copies'}"`)}).join('')}</div>
       <div class="dn"><button class="go" data-sorted>Save</button><button class="ln" data-unsort>Cancel</button><span>Uses ${l.length-n}, repeats ${n}</span></div></div>`;return}
+  const top=says().length?'says':'copies';
   $('wall').innerHTML=all.length?RANK.slice().reverse().map(s=>{const l=at(s);if(!l.length)return'';
-    return `<div class="sec"><div class="sh"><div><h2>${STAGE[s][1]}: ${l.length}</h2><p>${STAGE[s][2]}</p></div>${s==='says'&&!ro?'<button class="ln" data-tosort>Sort words</button>':''}</div><div class="row">${l.map(x=>sticker(x,s)).join('')}</div></div>`}).join(''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
+    return `<div class="sec"><div class="sh"><div><h2>${STAGE[s][1]}: ${l.length}</h2><p>${STAGE[s][2]}</p></div>${s===top&&!ro?'<button class="ln" data-tosort>Sort words</button>':''}</div><div class="row">${l.map(x=>sticker(x,s)).join('')}</div></div>`}).join(''):`<p class="big">${kid?`Type ${esc(kid.name)}'s first word above and it lands here as a sticker.`:''}</p>`;
   if(fresh&&all.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
 function newMix(){const l=says(),of=(...t)=>l.filter(x=>t.includes(x.t)).map(show),who=of('People','Pet'),act=of('Action').filter(w=>!/^(more|done|up|all gone)$/i.test(w)),thing=of('Thing'),has=w=>l.some(x=>names(x).includes(w)),o=[];
   for(const w of who)for(const a of act)o.push(`${w} ${a.toLowerCase()}`);

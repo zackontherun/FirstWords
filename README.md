@@ -7,11 +7,15 @@ A sticker album of a toddler's first words. Type a word, tap Add, and it becomes
 
 It won't add the same word twice, and every change can be undone.
 
-A 4-digit PIN is needed once per visit to add, change or remove a word. It is checked in the page and stored as a salted hash, so it stops stray taps and casual edits, not someone determined who can already write to the album.
+A 4-digit PIN is needed once per visit to add, change or remove a word. With a Google Sheet, the sheet checks it. Otherwise the page does, which stops stray taps and casual edits only.
 
 ## Where the words live
 
-- **On this site**, `words.json` is the starting album. Changes made on a phone stay on that phone.
-- **As a Claude artifact**, the album is shared: everyone invited as an Editor can add words.
+The page picks the first of these that is set up:
+
+1. **A Google Sheet**, shared by everyone who opens the page. `google-sheet/Code.gs` runs inside the sheet, serves the words, and checks the PIN on every change. Put its web app address in `config.json`: `{"sheet": "https://script.google.com/macros/s/.../exec"}`.
+2. **`words.json`**, a starting album. Changes stay in each person's browser.
+
+As a Claude artifact it uses the artifact's own database instead.
 
 There is no build step. Serve the folder with any web server. "Typical" is the median from Wordbank's US English parent checklists, which start at 16 months.

@@ -173,6 +173,7 @@ const day=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/86
 const back=(s,n)=>new Date((day(s)-n)*864e5).toISOString().slice(0,10);
 const nice=s=>new Date(day(s)*864e5).toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const months=(born,on)=>{const [a,b,c]=born.split('-').map(Number),[y,m,d]=on.split('-').map(Number);return Math.max(0,(y-a)*12+m-b-(d<c?1:0))};
+const idOf=w=>[...key(w)].map(c=>/[a-z0-9]/.test(c)?c:'u'+c.codePointAt(0).toString(16)).join('').slice(0,80);
 const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const list=a=>a.length<2?a.join(''):`${a.slice(0,-1).join(', ')} and ${a.at(-1)}`;
@@ -197,12 +198,33 @@ const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
   read();addEventListener('storage',e=>{if(e.key===K){read();push()}});
   return{shared:false,sub(c,cb){subs.push([c,cb]);cb(rows(c),false)},
     async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');if(base[c]?.[i])(d[c]??={})[i]=null;else delete d[c]?.[i];save()}}};
+/* A Google Sheet as the shared album (google-sheet/Code.gs). It checks the PIN itself on every change. */
+const fromSheet=url=>{const K='first-words-sheet';let subs=[],now=null,busy=0,pin='',alias={},ok=false;
+  const rows=(a,c)=>c==='words'?a.words.map(x=>({...x,s:'says',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
+    [{id:'child',name:a.name||'Your child',born:a.born,start:a.words.reduce((m,x)=>x.said&&x.said<m?x.said:m,today())},...(a.pinSet?[{id:'lock',h:'sheet',salt:'sheet'}]:[])];
+  const push=cached=>subs.forEach(([c,cb])=>cb(rows(now,c),cached));
+  const take=a=>{now=a;ok=true;try{localStorage.setItem(K,JSON.stringify(a))}catch{}push(false)};
+  const ask=async body=>{let a;try{a=await(await fetch(body?url:url+'?t='+Date.now(),body?{method:'POST',body:JSON.stringify({...body,pin:body.pin??pin})}:{})).json()}catch{throw{code:'offline'}}if(a.error)throw{code:a.error};return a};
+  const pull=async()=>{if(busy)return;try{const a=await ask();if(!busy)take(a)}catch(e){if(!ok&&!now)throw e}};
+  try{now=JSON.parse(localStorage.getItem(K))}catch{}
+  const change=async(local,body)=>{const was=now;busy++;now={...now,words:local(now.words)};push(false);
+    try{const a=await ask(body);busy--;if(!busy)take(a);return a}catch(e){busy--;now=was;push(false);throw e}};
+  return{shared:true,remote:true,
+    sub(c,cb,bad){subs.push([c,cb]);if(now)cb(rows(now,c),true);if(subs.length===2){pull().catch(()=>subs.length&&bad());setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})})}},
+    async check(p){await ask({op:'check',pin:p});pin=p},
+    async set(path,v){let id=path.split('/')[1];id=alias[id]||id;const old=now.words.find(x=>x.id===id),nid=idOf(v.w);
+      if(!old)return void await change(w=>[...w,{id:nid,w:v.w,h:v.h,t:v.t,said:v.said||today(),n:1e5+w.length}],{op:'add',w:v.w,h:v.h,t:v.t,said:v.said});
+      await change(w=>w.map(x=>x.id===id?{...x,id:nid,w:v.w,h:v.h,t:v.t}:x),{op:'edit',id,w:v.w,h:v.h,t:v.t});delete alias[nid];if(nid!==id)alias[id]=nid},
+    async del(path){let id=path.split('/')[1];id=alias[id]||id;await change(w=>w.filter(x=>x.id!==id),{op:'remove',id})}}};
 const queue={};
 const run=(path,job)=>queue[path]=(queue[path]||Promise.resolve()).catch(()=>{}).then(async()=>{
   try{return await job()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*900));return job()}});
 const put=(c,{id,...v})=>run(`${c}/${id}`,()=>store.set(`${c}/${id}`,v));
 const drop=id=>run(`words/${id}`,()=>store.del(`words/${id}`));
 const failed=e=>{if(e?.code==='invalid_argument'){ro=true;draw();tell('Not saved. You can look at this album but not change it.')}
+  else if(e?.code==='pin'){key4='';padlock();tell('The PIN has changed. Enter the new one and try again.')}
+  else if(e?.code==='dup')tell('That word is already in the album.')
+  else if(e?.code==='wait')tell('Too many wrong PINs. Try again in 10 minutes.')
   else tell(e?.code==='quota_exceeded'?'Not saved. The album is full.':'Not saved. Check your connection and try again.')};
 function tell(msg,undoing){clearTimeout(sayT);undo=undoing||null;
   $('say').innerHTML=`<span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}`;
@@ -217,6 +239,7 @@ const unlocked=()=>!!lock&&key4===lock.h;
 const digest=async(pin,salt)=>{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(pin),'PBKDF2',false,['deriveBits']);
   return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode(salt),iterations:200000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')};
 function gate(job){if(ro)return;if(unlocked()){job();return}
+  if(!lock&&sure&&store.remote){tell('Set a 4-digit PIN in the Google Sheet first.');return}
   if(!lock&&!sure){tell('Still connecting. Try again in a moment.');return}
   pend=job;askPin(!lock)}
 function askPin(make){making=make;$('pdh').textContent=make?(lock?'Choose a new PIN':'Choose a PIN'):'Enter the PIN';$('p-1l').textContent=make?"4 digits. You'll need it to add, change or remove words.":'4 digits';
@@ -226,6 +249,10 @@ function padlock(){const u=unlocked();$('lk').hidden=ro||!kid;$('lkp').setAttrib
 let checking=false;
 async function tryPin(){if(checking)return;const a=$('p-1').value,b=$('p-2').value,no=m=>{$('p-m').textContent=m};
   if(!/^\d{4}$/.test(a)){no('Type 4 digits.');$('p-1').focus();return}
+  if(store.remote){checking=true;$('p-m').textContent='Checking…';
+    try{await store.check(a);key4=lock.h;passed('Unlocked.')}
+    catch(e){no(e?.code==='pin'?"That's not the PIN.":e?.code==='wait'?'Too many wrong tries. Wait 10 minutes.':'Could not reach the sheet. Try again.');$('p-1').value='';$('p-1').focus()}
+    finally{checking=false}return}
   if(!globalThis.crypto?.subtle){no('This browser cannot check a PIN. Try another one.');return}
   checking=true;
   try{
@@ -243,7 +270,7 @@ $('pf').addEventListener('submit',e=>{e.preventDefault();tryPin()});
 for(const i of ['p-1','p-2'])$(i).addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');if(v!==e.target.value)e.target.value=v;if(v)$('p-m').textContent='';
   if(v.length===4){if(making&&i==='p-1')$('p-2').focus();else tryPin()}});
 $('p-x').addEventListener('click',()=>$('pd').close());$('pd').addEventListener('close',()=>{pend=null;$('p-1').value=$('p-2').value=''});
-$('lk').addEventListener('click',()=>{pend=null;if(unlocked())$('ld').showModal();else if(lock||sure)askPin(!lock)});
+$('lk').addEventListener('click',()=>{pend=null;if(unlocked()){$('l-new').hidden=!!store.remote;$('ld').showModal()}else if(store.remote&&!lock)tell('Set a 4-digit PIN in the Google Sheet first.');else if(lock||sure)askPin(!lock)});
 $('l-lock').addEventListener('click',()=>{key4='';$('ld').close();padlock();tell('Locked.')});
 $('l-new').addEventListener('click',()=>{$('ld').close();pend=null;askPin(true)});
 
@@ -258,9 +285,9 @@ function add(){
 async function commit(w){
   const hit=find(w);if(hit?.s==='says')return;
   const n=says().length+1,big=STEPS.includes(n);let id=hit?.id;
-  if(!id){const base=[...key(w)].map(c=>/[a-z0-9]/.test(c)?c:'u'+c.codePointAt(0).toString(16)).join('').slice(0,80);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
+  if(!id){const base=idOf(w);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
   const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:'says',said:today(),approx:false,added:new Date().toISOString()};
-  $('q').value='';fresh=id;
+  $('q').value='';fresh=id;if(store.remote)tell('Saving…');
   try{await put('words',x);
     tell(big?`${show(x)} makes ${n} words!`:`${show(x)}! That's word ${n}.`,()=>(hit?put('words',hit):drop(id)).then(undone,failed));party(big)}
   catch(e){fresh='';if(!$('q').value)$('q').value=w;failed(e)}
@@ -319,7 +346,7 @@ function stats(){
   if(!mix||mix.replace('?','').split(' ').some(w=>find(w)?.s!=='says'))newMix();
   if(mix)out.push(`<div class="k" ${paint(1)}><h2>Two-word mixes to try next</h2><div class="flip">${esc(mix)}</div><button class="ln" data-mix>Mix again</button></div>`);
   /* Groups */
-  const G={};for(const x of l){const t=LABEL[x.t]?x.t:'Thing';G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
+  const G={};for(const x of l){const t=LABEL[x.t]?x.t:groupOf.get(stem(key(show(x))))||'Thing';G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
   out.push(`<div class="k" ${paint(7)}><h2>${name}'s biggest group: ${esc(list(lead))}</h2><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
   el.innerHTML=out.join('');
 }
@@ -328,7 +355,7 @@ function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-sta
 
 /* ---------- Editing one sticker ---------- */
 function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
-  $('edh').textContent=show(x);$('when').textContent=okDate(x.said)?`${x.approx?'Collected by':'Collected on'} ${nice(x.said)}`:'';$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;
+  $('edh').textContent=show(x);$('when').textContent=okDate(x.said)?`${store.remote?'Since':x.approx?'Collected by':'Collected on'} ${nice(x.said)}`:'';$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;
   $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
 $('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;
   const own=names({w}),clash=all.find(y=>y.id!==editing&&y.s==='says'&&names(y).some(k=>own.includes(k)));
@@ -355,7 +382,8 @@ async function boot(was){
   if(window.claude?.use){const db=await window.claude.use('db').catch(()=>null);
     if(!db){clearTimeout(slow);$('sub').textContent='The album is not available here. Sign in to Claude and open it again.';return}
     store=fromDb(db);window.claude.use('user').then(async u=>{if(u&&await u.can?.('data.write').catch(()=>null)===false){ro=true;draw()}}).catch(()=>{});
-  }else store=await fromBrowser();
+  }else{let sheet='';try{const r=await fetch('config.json',{cache:'no-cache'});if(r.ok)sheet=(await r.json()).sheet||''}catch{}
+    store=/^https:\/\/script\.google\.com\/|^http:\/\/127\.0\.0\.1:/.test(sheet)?fromSheet(sheet):await fromBrowser()}
   let once=false;
   const got=(c,cached)=>{if(!cached||(c==='words'?all.length:kid))ready[c]=true;
     if(ready.words&&ready.settings){clearTimeout(slow);draw();

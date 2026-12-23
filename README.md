@@ -11,9 +11,7 @@ A 4-digit PIN is needed once per visit to add, change or remove a word. It is ch
 
 ## Where the words live
 
-No one's name, birth date or words are in this repository. The app asks for a name and birth date the first time it opens.
-
+- **On this site**, `words.json` is the starting album. Changes made on a phone stay on that phone.
 - **As a Claude artifact**, the album is shared: everyone invited as an Editor can add words.
-- **Opened anywhere else**, it keeps the album in that one browser and shares nothing.
 
-It is one file with no build step: open `index.html` in a browser. "Typical" is the median from Wordbank's US English parent checklists, which start at 16 months.
+There is no build step. Serve the folder with any web server. "Typical" is the median from Wordbank's US English parent checklists, which start at 16 months.

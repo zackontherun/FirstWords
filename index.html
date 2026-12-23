@@ -184,17 +184,19 @@ const find=w=>{const k=stem(key(w));return k?all.find(x=>names(x).includes(k)):n
 const start=()=>okDate(kid?.start)?kid.start:today();
 const countAt=d=>says().filter(x=>(okDate(x.said)?x.said:start())<=d).length;
 
-/* ---------- Storage: one shared album inside Claude, this browser anywhere else ---------- */
+/* ---------- Storage: one shared album inside Claude. Anywhere else, words.json is the starting album
+   and each browser keeps its own changes on top of it. ---------- */
 const fromDb=db=>({shared:true,
   sub(c,cb,bad){db.collection(c).onSnapshot(s=>cb(s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id})),s.metadata?.fromCache),bad)},
   set:(p,v)=>db.doc(p).set(v),del:p=>db.doc(p).delete()});
-const fromBrowser=()=>{const K='first-words-v1';let d={},subs=[];
+const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
+  try{const r=await fetch('words.json',{cache:'no-cache'});if(r.ok)base=await r.json()}catch{}
   const read=()=>{try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}};
-  const rows=c=>Object.entries(d[c]||{}).map(([id,v])=>({...v,id}));
+  const rows=c=>Object.entries({...base[c],...d[c]}).filter(([,v])=>v).map(([id,v])=>({...v,id}));
   const push=()=>subs.forEach(([c,cb])=>cb(rows(c),false)),save=()=>{localStorage.setItem(K,JSON.stringify(d));push()};
   read();addEventListener('storage',e=>{if(e.key===K){read();push()}});
   return{shared:false,sub(c,cb){subs.push([c,cb]);cb(rows(c),false)},
-    async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');delete d[c]?.[i];save()}}};
+    async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');if(base[c]?.[i])(d[c]??={})[i]=null;else delete d[c]?.[i];save()}}};
 const queue={};
 const run=(path,job)=>queue[path]=(queue[path]||Promise.resolve()).catch(()=>{}).then(async()=>{
   try{return await job()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*900));return job()}});
@@ -277,7 +279,7 @@ function draw(){
   $('f').hidden=ro||!kid;$('q').placeholder=kid?`${name}'s new word`:'New word';
   $('h').textContent=!kid?'First words':n?`${name} says ${n} word${n===1?'':'s'}`:`${name}'s first words`;
   if(okDate(kid?.born)){const m=months(kid.born,today());bits.push(`${m} month${m===1?'':'s'} old`)}
-  if(ro)bits.push('You can look but not add. Ask for an Editor invite.');else if(!store.shared)bits.push('Saved on this device only.');
+  if(ro)bits.push('You can look but not add. Ask for an Editor invite.');else if(!store.shared)bits.push('Changes stay on this device.');
   $('sub').textContent=bits.join('. ');
   const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;
   if(next){const [a,b,c]=$('ms').children;a.textContent=prev;c.textContent=next;b.firstChild.style.width=(n-prev)/(next-prev)*100+'%';$('ms').setAttribute('aria-label',`${n} words. Next milestone: ${next}.`)}
@@ -353,7 +355,7 @@ async function boot(was){
   if(window.claude?.use){const db=await window.claude.use('db').catch(()=>null);
     if(!db){clearTimeout(slow);$('sub').textContent='The album is not available here. Sign in to Claude and open it again.';return}
     store=fromDb(db);window.claude.use('user').then(async u=>{if(u&&await u.can?.('data.write').catch(()=>null)===false){ro=true;draw()}}).catch(()=>{});
-  }else store=fromBrowser();
+  }else store=await fromBrowser();
   let once=false;
   const got=(c,cached)=>{if(!cached||(c==='words'?all.length:kid))ready[c]=true;
     if(ready.words&&ready.settings){clearTimeout(slow);draw();

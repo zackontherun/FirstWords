@@ -55,8 +55,8 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 .pan{display:grid;gap:8px;max-height:calc(var(--vv,100dvh) - 96px);overflow:auto;overscroll-behavior:contain}.pan:not(:has(>:not([hidden]))){display:none}
 #hits{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}#hits p{align-self:center;font-weight:600;padding-inline:4px;white-space:nowrap}#hits button{flex:none}
 #hits button{padding:5px 13px;font:800 18px/1.15 var(--disp);border-radius:13px}#hits small{display:block;font:600 14px/1.2 "Nunito Sans",sans-serif}
-#ad{display:flex;flex-wrap:wrap;gap:8px;padding:0 2px 2px}#ad p{flex:1 0 100%;font-weight:600;padding-inline:2px}#ad [data-asnew]{flex:1 0 100%}
-.sg{display:flex;align-items:center;gap:7px;padding:6px 11px;border:2px solid var(--edge);font-weight:700;font-size:16px}
+#ad{display:flex;flex-wrap:wrap;gap:8px 6px;padding:0 2px 2px}#ad p{flex:1 0 100%;font-weight:600;padding-inline:2px}#ad [data-asnew]{flex:1 0 100%}
+.sg{display:flex;align-items:center;gap:6px;padding:6px 9px;border:2px solid var(--edge);font-weight:700;font-size:16px}
 #wh{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600;font-size:16px}#wh button{padding:6px 12px;border:2px solid transparent;font-weight:600}#wh [aria-pressed=true]{border-color:var(--ink);background:light-dark(#f6f1e8,#322a3e)}#wh input{width:auto;flex:1 1 9em;min-height:44px;padding-block:4px}
 #q{font:600 21px var(--disp);background:light-dark(#f6f1e8,#322a3e)}
 #ms{max-width:420px;margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
@@ -90,7 +90,7 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 <div id="bar"><div class="in">
   <form class="bub" id="f" role="search" autocomplete="off" hidden><div class="qw"><input id="q" aria-label="Find or add a word" placeholder="Find or add a word" maxlength="40" enterkeyhint="search" autocapitalize="none"><button type="button" id="qx" aria-label="Clear" hidden>×</button></div>
     <div class="pan"><div id="hits" role="group" aria-label="Words already in the album" hidden></div>
-    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><div id="wh" role="group" aria-label="First heard"><span>First heard</span><button type="button" data-when="" aria-pressed="true">Today</button><button type="button" data-when="1" aria-pressed="false">Earlier</button><input id="wh-d" type="date" aria-label="Day first heard" hidden></div><button type="button" class="sg" data-add="says"><i class="ic says"></i>Uses it</button><button type="button" class="sg" data-add="copies"><i class="ic copies"></i>Repeats it</button><button type="button" class="sg" data-add="gesture"><i class="ic gesture"></i>Gestures it</button><button type="button" class="sg" data-add="understands"><i class="ic understands"></i>Understands it</button><button type="button" class="sg" data-add="working"><i class="ic working"></i>Working on it</button><button type="button" class="ln" data-asnew hidden></button></div></div></form>
+    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><div id="wh" role="group" aria-label="First heard"><span>First heard</span><button type="button" data-when="" aria-pressed="true">Today</button><button type="button" data-when="1" aria-pressed="false">Earlier</button><input id="wh-d" type="date" aria-label="Day first heard" hidden></div><button type="button" class="sg" data-add="says"><i class="ic says"></i>Uses it</button><button type="button" class="sg" data-add="copies"><i class="ic copies"></i>Repeats it</button><button type="button" class="sg" data-add="gesture"><i class="ic gesture"></i>Gesture</button><button type="button" class="sg" data-add="understands"><i class="ic understands"></i>Understands it</button><button type="button" class="sg" data-add="working"><i class="ic working"></i>Working on it</button><button type="button" class="ln" data-asnew hidden></button></div></div></form>
 </div>
 <nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Changes are locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
 </div>
@@ -147,9 +147,9 @@ main{padding-block:16px 110px}
 .gr .g{stroke:var(--ink);opacity:.14}.gr .bd{fill:var(--ink);opacity:.13}.gr .md{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;opacity:.7}.gr .cr{stroke:var(--ink);opacity:.5}
 .gr .me{fill:none;stroke:var(--me);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.gr .dt{fill:var(--me);stroke:var(--c);stroke-width:2}
 .k{--me:light-dark(#c42c22,#ffa294)}
-details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}summary::before{content:"+";font:800 22px var(--disp)}details[open]>summary::before{content:"\2212"}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}summary::before{content:"+";content:"+" / "";font:800 22px var(--disp)}details[open]>summary::before{content:"\2212";content:"\2212" / ""}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid light-dark(#0002,#fff3)}th:first-child,td:first-child{text-align:left}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ch button{background:var(--card);border:2px solid var(--edge);font:600 18px var(--disp);padding:7px 14px}.ch button:not(:disabled)::before{content:"+ ";color:var(--go)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ch button{background:var(--card);border:2px solid var(--edge);font:600 18px var(--disp);padding:7px 14px}.ch button:not(:disabled)::before{content:"+ ";content:"+ " / "";color:var(--go)}
 dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}dt{font:800 20px/1.2 var(--disp)}dd{margin:0;font-weight:600}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:center;margin-top:14px;font-weight:700;line-height:1.2}
 .bars i{height:14px;border-radius:0 7px 7px 0;background:var(--b);box-shadow:inset 0 0 0 1.5px light-dark(#0004,#0000)}
@@ -440,7 +440,7 @@ function typing(){const w=$('q').value,k=key(w),R=search(w),hit=k?find(w):null,r
   $('hits').innerHTML=R.slice(0,MAX).map(({x})=>`<button type="button" class="${x.s}" data-w="${esc(x.id)}" style="--c:${ink(x)}" aria-label="${esc(`${show(x)}${sounds(x)?`, “${sounds(x)}”`:''}. ${STAGE[x.s][1]}. Open`)}">${esc(show(x))}${sounds(x)?`<small>${esc(sounds(x))}</small>`:''}</button>`).join('')+(R.length>MAX?`<p>and ${R.length-MAX} more</p>`:'');
   $('ad').hidden=!k||brief||(ro&&R.length>0);$('wh').hidden=ro||ask||rank===RANK.length-1||!store?.memo();
   if(k&&innerWidth<=700&&scrollY<document.querySelector('header').offsetHeight)scrollTo(0,document.querySelector('header').offsetHeight);
-  $('adl').textContent=ro?'That word is not in the album.':ask?`“${w.trim()}” is how ${Kid()} says ${list(same.map(show))}.`:!hit?`New word. How well does ${Kid()} know “${w.trim()}”?`:hit.s==='says'?`${Kid()} already uses ${show(hit)}.`:hit.s==='working'?`You're working on ${show(hit)}. Now ${Kid()}…`:`${Kid()} already ${STAGE[hit.s][3]} ${show(hit)}. Now she…`;
+  $('adl').textContent=ro?'That word is not in the album.':ask?`“${w.trim()}” is how ${Kid()} says ${list(same.map(show))}.`:!hit?`New word. How well does ${Kid()} know it?`:hit.s==='says'?`${Kid()} already uses ${show(hit)}.`:hit.s==='working'?`You're working on ${show(hit)}. Now ${Kid()}…`:`${Kid()} already ${STAGE[hit.s][3]} ${show(hit)}. Now she…`;
   for(const b of document.querySelectorAll('[data-add]')){b.hidden=ro||ask||rank>=RANK.indexOf(b.dataset.add)}
   const n=document.querySelector('[data-asnew]');n.hidden=!ask;n.textContent=`Add “${w.trim()}” as a new word`}
 $('q').addEventListener('input',typing);
@@ -548,7 +548,7 @@ function stats(){
   else if(back2)out.push(`<div class="k" ${paint(3)}><h2>Try this today: say a bit more back</h2>${back2}</div>`);
   /* 3. How she says it: the part of the album worth the most later on */
   if(!unheard().some(x=>x.id===how))newHow();const u=!ro&&unheard().find(x=>x.id===how);
-  if(u)out.push(`<div class="k" ${paint(7)}><h2>How does ${name} say “${esc(show(u))}”?</h2><form id="hf" autocomplete="off"><input id="hi" maxlength="40" aria-label="How ${name} says ${esc(show(u))}" placeholder="The way it sounds" autocapitalize="none" enterkeyhint="done"><button class="go">Save</button></form><div class="ft two"><button class="ln" data-plain>She says it clearly</button><button class="ln" data-skip>Another word</button></div><p class="src">Filled in for ${n-unheard().length} of ${n} words.</p></div>`);
+  if(u)out.push(`<div class="k" ${paint(7)}><h2>How does ${name} say “${esc(show(u))}”?</h2><form id="hf" autocomplete="off"><input id="hi" maxlength="40" aria-label="How ${name} says ${esc(show(u))}" placeholder="The way it sounds" autocapitalize="none" enterkeyhint="done"><button class="go">Save</button></form><div class="ft two"><button class="ln" data-plain>Says it clearly</button><button class="ln" data-skip>Another word</button></div><p class="src">Filled in for ${n-unheard().length} of ${n} words.</p></div>`);
   /* 4. Guess the word */
   if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
   if(z)out.push(`<div class="k" ${paint(5)}><h2>Guess what ${name} means</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);

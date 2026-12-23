@@ -113,10 +113,15 @@ main{padding-block:20px 110px}
 .k{break-inside:avoid;margin-bottom:16px;border-radius:24px;padding:20px;background:var(--c)}
 .k h2{font-size:25px}.k p{margin-top:8px}
 .k .num{font:800 76px/1 var(--disp);margin:0 0 4px}
-.tr{position:relative;height:78px;margin:20px 28px 4px}
-.tr::before{content:"";position:absolute;left:-28px;right:-28px;top:26px;height:8px;border-radius:4px;background:light-dark(#0002,#fff3)}
-.tr b{position:absolute;top:8px;transform:translateX(-50%);height:44px;border-radius:22px;padding:3px 10px 0;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:800 18px var(--disp)}
-.tr b.me{background:#d63a2e;color:#fff}.tr span{position:absolute;top:55px;transform:translateX(-50%);font-weight:700;font-size:15px;white-space:nowrap}
+.k .h3{font-size:21px;margin-top:22px}.k .ln{min-height:46px}
+#gr{display:block;width:100%;margin-top:12px;touch-action:pan-y;overflow:visible}#gr text{font:600 11.5px "Nunito Sans",sans-serif;fill:var(--ink)}#gr .nm{font:800 14px var(--disp)}
+#gr .g{stroke:var(--ink);opacity:.14}#gr .bd{fill:var(--ink);opacity:.13}#gr .md{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 4;opacity:.7}#gr .cr{stroke:var(--ink);opacity:.5}
+#gr .me{fill:none;stroke:var(--me);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}#gr .dt{fill:var(--me);stroke:var(--c);stroke-width:2}
+.k{--me:light-dark(#c42c22,#ffa294)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}summary::before{content:"+";font:800 22px var(--disp)}details[open] summary::before{content:"\2212"}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:5px 4px;border-bottom:1px solid light-dark(#0002,#fff3)}th:first-child,td:first-child{text-align:left}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ch button{background:var(--card);font:600 18px var(--disp);padding:8px 14px}
+dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}dt{font:800 20px/1.2 var(--disp)}dd{margin:0;font-weight:600}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:center;margin-top:14px;font-weight:700;line-height:1.2}
 .bars i{height:22px;border-radius:0 8px 8px 0;background:var(--ink);opacity:.82}.bars .l{font:800 22px/1 var(--disp)}
 .flip{display:grid;place-content:center;text-align:center;width:100%;min-height:104px;margin-top:14px;padding:12px;border-radius:18px;background:var(--card);font:800 clamp(28px,8vw,38px)/1.1 var(--disp);overflow-wrap:anywhere}
@@ -175,8 +180,6 @@ const INK=['#ffb3cb','#ffd35c','#a9dcff','#b9e79c','#ffb199','#d3c0ff','#9fe5d8'
 const DARK=['#6b2b43','#5e4c0d','#1f4a70','#2f5524','#74312a','#48347d','#1d5850','#6b4116'];
 const paint=i=>`style="--c:light-dark(${INK[i]},${DARK[i]})"`;
 const STEPS=[10,25,50,75,100,150,200,300,400,500,750,1000];
-/* Median words said at each age in months: Wordbank, US English parent checklists. */
-const MEDIAN=[[16,35],[17,53],[18,76],[19,105],[20,139],[21,178],[22,223],[23,270],[24,316]];
 /* New words are sorted into groups for the stats. Anything not listed here is a Thing. */
 const GROUP={Pet:'mochi',People:'issy bun mama mummy mommy mum papa daddy dada dad grandma nana ahma popo porpor nainai grandpa yeye ahgong gonggong kongkong aunty auntie yaya uncle baby jiejie gege korkor meimei didi friend teacher girl boy',
 Action:'eat drink go come run walk jump play sit stand sleep open close up carry more done finish finished give wash bath dance sing read kick throw catch push pull stop work cough look see help cry hug kiss want clap climb draw count hide allgone alldone',
@@ -221,7 +224,7 @@ const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const list=a=>a.length<2?a.join(''):`${a.slice(0,-1).join(', ')} and ${a.at(-1)}`;
 
-let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,fresh='',quiz=null,quizOpen=false,mix=null,tryAt=0;
+let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,fresh='',quiz=null,quizOpen=false,mix=null,tryAt=0,typ=null;
 let sorting=null;
 let lock=null,sure=false,key4='',pend=null,making=false,misses=0,waitTill=0;
 const at=(...s)=>all.filter(x=>s.includes(x.s)).sort((a,b)=>(b.added||'').localeCompare(a.added||'')||a.w.localeCompare(b.w));
@@ -394,41 +397,75 @@ function wall(){document.documentElement.classList.toggle('srt',!!sorting);
   if(fresh&&all.some(x=>x.id===fresh))setTimeout(()=>{fresh=''},900)}
 function newMix(){const l=said().filter(x=>longer(x).length),p=l.filter(x=>x.id!==mix?.id),x=pick(p.length?p:l);mix=x?{id:x.id,say:pick(longer(x))}:null}
 function newQuiz(){const l=says().filter(sounds),p=l.filter(x=>x.id!==quiz);quiz=(p.length?pick(p):l[0])?.id||null;quizOpen=false}
+/* ---------- What is typical: typical.json, worked out from Wordbank's parent checklists ----------
+   A child counted as 13 months old is somewhere from 13.0 to 13.9, so each month's figures sit at its middle. */
+const col=x=>{x=Math.min(30,Math.max(12,x-.5));const a=Math.floor(x),b=Math.min(30,a+1);return typ.girls[a].map((v,i)=>v+(typ.girls[b][i]-v)*(x-a))};
+const mid=x=>Math.round(col(x)[3]);
+function percentile(x,n){const c=col(x),q=typ.q;if(n<c[0])return 0;if(n>=c[7])return 99;const i=c.findIndex(v=>v>n);return q[i-1]+(q[i]-q[i-1])*(n-c[i-1])/(c[i]-c[i-1]||1)}
+let norms=null;const norm=x=>{if(!norms)norms=new Map(Object.entries(typ.words).map(([w,v])=>[stem(key(w)),{w,v}]));return names(x).map(k=>norms.get(k)).find(Boolean)};
+const share=(v,x)=>1/(1+Math.exp(-(v[0]+v[1]*(x-.5-16))));
+function growth(name,age,l){
+  const lo=12.5,hi=Math.max(16,Math.min(30,age+2.2)),X=v=>34+(v-lo)/(hi-lo)*(330-34-14),top=Math.max(col(hi)[5],l.length*1.15),step=[10,20,50,100,200].find(v=>top/v<=4.5)||200,max=Math.ceil(top/step)*step,Y=v=>176-v/max*160;
+  const xs=[];for(let v=lo;v<hi;v+=.25)xs.push(v);xs.push(hi);const path=(i,rev)=>(rev?xs.slice().reverse():xs).map(v=>`${X(v).toFixed(1)},${Y(col(v)[i]).toFixed(1)}`).join(' ');
+  const age0=d=>(day(d)-day(kid.born))/30.4375,ds=[...new Set(l.map(x=>x.said).filter(d=>okDate(d)&&d>start()))].sort(),pts=[[start(),countAt(start())],...ds.map(d=>[d,countAt(d)]),[today(),l.length]].map(([d,n])=>[age0(d),n]).filter(([x])=>x>=lo);
+  const P=pts.map(([x,n])=>`${X(x).toFixed(1)},${Y(n).toFixed(1)}`),ex=X(age),ey=Y(l.length),ms=[];for(let m=13;m<=hi;m++)ms.push(m);const ev=hi-lo>8?2:1;
+  return `<svg id="gr" viewBox="0 0 330 200" role="img" aria-label="${name} uses ${l.length} words at ${age.toFixed(1)} months. A typical girl that age says about ${mid(age)}." data-lo="${lo}" data-hi="${hi}">
+    ${[...Array(max/step+1).keys()].map(i=>`<line x1="34" x2="316" y1="${Y(i*step)}" y2="${Y(i*step)}" class="g"/><text x="28" y="${Y(i*step)+4}" text-anchor="end">${i*step}</text>`).join('')}
+    ${ms.filter(m=>(m-13)%ev===0).map(m=>`<text x="${X(m)}" y="194" text-anchor="middle">${m}${m===13?' mo':''}</text>`).join('')}
+    <polygon class="bd" points="${path(5)} ${path(1,1)}"/><polyline class="md" points="${path(3)}"/>
+    <text x="314" y="${Math.max(12,Y(col(hi)[5])+14)}" text-anchor="end">90th</text><text x="314" y="${Y(mid(hi))-6}" text-anchor="end">typical</text>
+    ${P.length>1?`<polyline class="me" points="${P.join(' ')}"/>`:''}<circle class="dt" cx="${ex}" cy="${ey}" r="5.5"/><text x="${ex-9}" y="${ey-8}" text-anchor="end" class="nm">${name}, ${l.length}</text><line id="gx" y1="16" y2="176" class="cr" visibility="hidden"/></svg>`}
+function peek(e){const g=$('gr');if(!g)return;const b=g.getBoundingClientRect(),lo=+g.dataset.lo,hi=+g.dataset.hi,v=(e.clientX-b.left)/b.width*330,m=Math.min(hi,Math.max(lo,lo+(v-34)/(282)*(hi-lo))),c=col(m),x=34+(m-lo)/(hi-lo)*282;
+  $('gx').setAttribute('x1',x);$('gx').setAttribute('x2',x);$('gx').setAttribute('visibility','visible');$('gt').textContent=`At ${m.toFixed(1)} months: typical is ${Math.round(c[3])}, most say ${Math.round(c[1])} to ${Math.round(c[5])}.`}
+$('v-stats').addEventListener('pointermove',e=>{if(e.target.closest('#gr'))peek(e)});$('v-stats').addEventListener('pointerdown',e=>{if(e.target.closest('#gr'))peek(e)});
+
 function stats(){
   const l=says(),n=l.length,el=$('v-stats');if(!n||!kid){el.innerHTML='<p class="big">The stats turn up here once there are words in "Uses on her own".</p>';return}
-  const name=esc(kid.name),T=today(),out=[];
-  /* New words lately, and when the next milestone would land */
-  const span=Math.min(14,day(T)-day(start())),more=span>0?n-countAt(back(T,span)):0,next=STEPS.find(s=>s>n);
-  if(more>0){const left=(next-n)/(more/span),eta=new Date((day(T)+left)*864e5),d=eta.getUTCDate();
-    out.push(`<div class="k" ${paint(0)}><p class="num">+${more}</p><h2>word${more===1?'':'s'} added in the last ${span===1?'day':span+' days'}</h2>${next&&left<300&&day(T)-day(start())>=30?`<p>Keep that up and word ${next} arrives in ${d<11?'early':d<21?'mid':'late'} ${eta.toLocaleDateString('en-SG',{month:'long',timeZone:'UTC'})}.</p>`:''}</div>`)}
-  /* How well each word is known */
-  const S=RANK.slice().reverse().map(s=>[STAGE[s][0],at(s).length]).filter(r=>r[1]),st=Math.max(...S.map(r=>r[1]));
-  if(S.length>1)out.push(`<div class="k" ${paint(6)}><h2>How well ${name} knows each word</h2><div class="bars">${S.map(([t,v])=>`<span>${t}</span><i style="width:${v/st*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
-  /* One word to work on today */
-  const J=at('working','understands').sort((a,b)=>a.id<b.id?-1:1),j=J[(day(T)+tryAt)%(J.length||1)];
-  if(j)out.push(`<div class="k" ${paint(1)}><h2>Word to try today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${J.length>1?'<button class="ln" data-try>Another one</button>':''}</div>`);
-  /* Guess the word */
-  if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
-  if(z)out.push(`<div class="k" ${paint(5)}><h2>What does ${name} mean?</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
-  /* Against a typical child */
-  if(okDate(kid.born)){const a=(day(T)-day(kid.born))/30.4375;let e=null,m=null;
-    for(let i=1;i<MEDIAN.length;i++){const [x0,y0]=MEDIAN[i-1],[x1,y1]=MEDIAN[i];if(n>=y0&&n<=y1)e=x0+(x1-x0)*(n-y0)/(y1-y0);if(a>=x0&&a<=x1)m=Math.round(y0+(y1-y0)*(a-x0)/(x1-x0))}
-    const src='<p class="src">Typical is the median from Wordbank\'s US English parent checklists.</p>';
-    if(e&&e-a>.5){const lo=Math.floor(a),hi=Math.ceil(e),X=v=>(v-lo)/(hi-lo)*100,y=X(e),x=Math.min(X(a),y-34);
-      out.push(`<div class="k" ${paint(2)}><h2>A typical child says ${n} words at about ${e.toFixed(1)} months. ${name} is ${a.toFixed(1)}.</h2><div class="tr"><b class="me" style="left:${Math.max(0,x)}%">${a.toFixed(1)}</b><span style="left:${Math.max(0,x)}%">${name}</span><b style="left:${y}%">${e.toFixed(1)}</b><span style="left:${y}%">Typical</span></div>${src}</div>`)}
-    else if(m)out.push(`<div class="k" ${paint(2)}><h2>A typical child this age says about ${m} words. ${name} uses ${n}.</h2>${src}</div>`)
-    else if(a<MEDIAN[0][0])out.push(`<div class="k" ${paint(2)}><h2>A typical child says about ${MEDIAN[0][1]} words at ${MEDIAN[0][0]} months. ${name} uses ${n} at ${a.toFixed(1)}.</h2>${src}</div>`)}
-  /* Letters */
-  const L={};for(const x of l){const c=[...show(x)][0].toUpperCase();L[c]=(L[c]||0)+1}const lt=Object.entries(L).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),top=lt[0][1],fav=lt.filter(r=>r[1]===top).map(r=>r[0]);
-  if(top>1)out.push(`<div class="k" ${paint(3)}><h2>${fav.length>4?'No favourite letter yet':`${name}'s favourite letter${fav.length>1?'s are':' is'} ${esc(list(fav))}`}</h2><div class="bars">${lt.slice(0,6).map(([c,v])=>`<span class="l">${esc(c)}</span><i style="width:${v/top*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
+  const name=esc(kid.name),T=today(),out=[],age=okDate(kid.born)?(day(T)-day(kid.born))/30.4375:0,ref=typ&&age>=12&&age<=30;
+  /* Where she is for her age, and how the list is growing */
+  const span=Math.min(14,day(T)-day(start())),more=span>0?n-countAt(back(T,span)):0,added=more>0?`+${more} in the last ${span===1?'day':span+' days'}`:'';
+  if(ref){const p=percentile(age,n),q=Math.round(p/5)*5,o=q%10===1&&q!==11?'st':'th';
+    out.push(`<div class="k wide" ${paint(2)}><h2>${p>=95?'Above the 95th percentile':p<10?'Below the 10th percentile':`Around the ${q}${o} percentile`} for girls her age</h2><p>${name} uses ${n} words. A typical girl at ${age.toFixed(1)} months says about ${mid(age)}.</p>${added?`<p><b>${added}</b></p>`:''}${growth(name,age,l)}<p id="gt" class="src">Shaded: where 8 in 10 girls are. Touch the chart to see other ages.</p>
+      <details><summary>See the numbers</summary><table><tr><th>Months</th><th>10th</th><th>Typical</th><th>90th</th></tr>${[0,1,2,3,4].map(i=>Math.floor(age)+i).filter(m=>m<=30).map(m=>`<tr><td>${m}</td><td>${typ.girls[m][1]}</td><td>${typ.girls[m][3]}</td><td>${typ.girls[m][5]}</td></tr>`).join('')}</table></details>
+      <p class="src">${p<10?'Every child has their own pace, but mention it at her next check-up. ':''}A guide, not a test. It comes from checklists filled in by American parents (Wordbank, Stanford), and ${name}'s list also counts words that aren't on them.</p><button class="ln" data-share>Share a picture</button></div>`)}
+  else out.push(`<div class="k" ${paint(2)}><p class="num">${n}</p><h2>words ${name} uses</h2>${added?`<p>${added}</p>`:''}<button class="ln" data-share>Share a picture</button></div>`);
+  /* What to work on: one word from the family's list, then what children this age often say next */
+  const C=x=>ref?(norm(x)?share(norm(x).v,age):0):0,J=at('working','understands').sort((a,b)=>C(b)-C(a)||(a.id<b.id?-1:1)),j=J[(day(T)+tryAt)%(J.length||1)];
+  const nxt=ref?Object.entries(typ.words).filter(([w,v])=>v[2]&&!find(w)).sort((a,b)=>share(b[1],age)-share(a[1],age)).slice(0,8).map(([w])=>w[0].toUpperCase()+w.slice(1)):[];
+  if(j||nxt.length)out.push(`<div class="k" ${paint(1)}>${j?`<h2>Word to try today</h2><div class="flip">${esc(show(j))}</div><p>${esc(TIPS[j.id]||TIP)}</p>${J.length>1?'<button class="ln" data-try>Another one</button>':''}`:''}${nxt.length?`<h2 class="h3">Often next at her age</h2><p>Heard one? Tap it to add it.</p><div class="ch">${nxt.map(w=>`<button data-pick="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}</div>`);
   /* Say it back, a little longer */
   if(!said().some(x=>x.id===mix?.id))newMix();
   if(mix)out.push(`<div class="k" ${paint(7)}><h2>Say a bit more back</h2><p>When ${name} says “${esc(show(all.find(x=>x.id===mix.id)).toLowerCase())}”, you say:</p><div class="flip">${esc(mix.say)}</div><button class="ln" data-mix>Another one</button></div>`);
+  /* Words few children her age say */
+  const rare=ref?l.map(x=>[x,norm(x)]).filter(r=>r[1]).map(([x,m])=>[show(x),share(m.v,age)*100]).filter(r=>r[1]<8).sort((a,b)=>a[1]-b[1]).slice(0,5):[];
+  if(rare.length>2)out.push(`<div class="k" ${paint(6)}><h2>Unusual words for her age</h2><p>How many children her age say them:</p><dl>${rare.map(([w,v])=>`<dt>${esc(w)}</dt><dd>${v<1?'fewer than 1':'about '+Math.round(v)} in 100</dd>`).join('')}</dl></div>`);
+  /* Guess the word */
+  if(!l.some(x=>x.id===quiz&&sounds(x)))newQuiz();const z=l.find(x=>x.id===quiz);
+  if(z)out.push(`<div class="k" ${paint(5)}><h2>What does ${name} mean?</h2><button class="flip" data-flip><span>${quizOpen?esc(show(z)):`“${esc(sounds(z))}”`}</span><small>${quizOpen?`“${esc(sounds(z))}”`:'Tap to find out'}</small></button><button class="ln" data-next>Another one</button></div>`);
   /* Groups */
   const G={};for(const x of l){const t=LABEL[x.t]?x.t:groupOf.get(stem(key(show(x))))||'Thing';G[t]=(G[t]||0)+1}const g=Object.entries(G).sort((a,b)=>b[1]-a[1]),gt=g[0][1],lead=g.filter(r=>r[1]===gt).map(r=>LABEL[r[0]].toLowerCase());
   out.push(`<div class="k" ${paint(4)}><h2>${name}'s biggest group: ${esc(list(lead))}</h2><div class="bars">${g.map(([t,v])=>`<span>${esc(LABEL[t])}</span><i style="width:${v/gt*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
-  el.innerHTML=out.join('');
+  /* Letters */
+  const L={};for(const x of l){const c=[...show(x)][0].toUpperCase();L[c]=(L[c]||0)+1}const lt=Object.entries(L).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),most=lt[0][1],fav=lt.filter(r=>r[1]===most).map(r=>r[0]);
+  if(most>1)out.push(`<div class="k" ${paint(3)}><h2>${fav.length>4?'No favourite letter yet':`${name}'s favourite letter${fav.length>1?'s are':' is'} ${esc(list(fav))}`}</h2><div class="bars">${lt.slice(0,6).map(([c,v])=>`<span class="l">${esc(c)}</span><i style="width:${v/most*100}%"></i><span>${v}</span>`).join('')}</div></div>`);
+  const open=el.querySelector('details')?.open;el.innerHTML=out.join('');if(open)el.querySelector('details').open=true;
 }
+/* ---------- A picture to send to the family ---------- */
+async function shareCard(){
+  const c=document.createElement('canvas'),W=c.width=1080,H=c.height=1350,g=c.getContext('2d'),n=says().length,F=s=>`800 ${s}px Grandstander,"Trebuchet MS",sans-serif`;
+  try{await document.fonts.load(F(90))}catch{}
+  g.fillStyle='#ffcf33';g.fillRect(0,0,W,H);
+  const svg=$('kidpic').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','450');svg.setAttribute('height','504');svg.removeAttribute('class');
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML);await im.decode();g.drawImage(im,(W-450)/2,70,450,504);
+  g.fillStyle='#241a10';g.textAlign='center';let z=108;do{g.font=F(z);z-=4}while(g.measureText($('h').textContent).width>W-120);g.fillText($('h').textContent,W/2,700);
+  g.font='600 44px "Nunito Sans",sans-serif';g.fillText(okDate(kid.born)?`at ${months(kid.born,today())} months old`:'',W/2,768);
+  /* newest words as stickers, three rows at most */
+  g.font=F(54);const rows=[[]];let w=0;for(const x of says().slice(0,14)){const t=show(x),tw=g.measureText(t).width+72;if(w+tw>W-120){if(rows.length===3)break;rows.push([]);w=0}rows.at(-1).push([t,tw,INK[hash(x.id)%8]]);w+=tw+22}
+  rows.forEach((r,i)=>{let x=(W-r.reduce((a,b)=>a+b[1]+22,-22))/2;const y=850+i*140;for(const [t,tw,k] of r){g.fillStyle='#fff';g.beginPath();g.roundRect(x-8,y-8,tw+16,112,34);g.fill();g.fillStyle=k;g.beginPath();g.roundRect(x,y,tw,96,26);g.fill();g.fillStyle='#241a10';g.fillText(t,x+tw/2,y+68);x+=tw+22}});
+  g.font='600 36px "Nunito Sans",sans-serif';g.fillText('Newest words first',W/2,1300);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],`${key(kid.name)||'first'}-${n}-words.png`,{type:'image/png'});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')tell('Could not share the picture. Try again.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);tell('Picture saved to your downloads.')}
 function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-stats').hidden=!s;
   for(const [k,on] of [['words',!s],['stats',s]])on?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}
 
@@ -459,7 +496,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if('flip' in d){quizOpen=!quizOpen;again('[data-flip]')}
   else if('next' in d){newQuiz();again('[data-next]')}
   else if('mix' in d){newMix();again('[data-mix]')}
-  else if('try' in d){tryAt++;again('[data-try]')}});
+  else if('try' in d){tryAt++;again('[data-try]')}
+  else if(d.pick){$('q').value=d.pick;history.replaceState(null,'','#words');route();typing();scrollTo(0,0)}
+  else if('share' in d)shareCard().catch(()=>tell('Could not make the picture. Try again.'))});
 addEventListener('hashchange',()=>{route();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
 
 /* ---------- Start ---------- */
@@ -475,6 +514,7 @@ async function boot(was){
     if(ready.words&&ready.settings){clearTimeout(slow);draw();
       if(!once&&!cached){once=true;if(was?.q&&!ro){$('q').value=was.q;typing()}if(was?.e&&!ro)peel(was.e.id,was.e);else if(!kid&&!ro){$('k-b').max=today();$('kd').showModal()}}}};
   const bad=()=>{clearTimeout(slow);$('wall').textContent='';$('f').hidden=true;$('sub').textContent='Lost the connection. Close this page and open it again.'};
+  fetch('typical.json').then(r=>r.ok?r.json():null).then(j=>{if(j){typ=j;if(ready.words&&ready.settings)stats()}}).catch(()=>{});
   store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;lock=l.find(x=>x.id==='lock'&&x.h&&x.salt)||null;if(!c)sure=true;got('settings',c)},bad);
   store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w);got('words',c)},bad);
 }

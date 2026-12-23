@@ -3,7 +3,7 @@
 A sticker album of a toddler's first words. Type a word, tap how well the child knows it, and it becomes a sticker.
 
 - **Words**: every word collected so far, newest first, in four groups. **Uses**: says it for a reason, without hearing it first. **Repeats**: says it only right after hearing it. **Understands**: reacts to it but doesn't say it. **Working on**: not yet. Only the first group counts in the headline; stars count the first two. Tap a sticker to change it, or **Mark repeats** to move many at once.
-- **Fun stats**: words added lately, a word to try today, a guess-the-word game, longer ways to say a word back, favourite letters, and the count next to a typical child's.
+- **Fun stats**: where she is for her age, a word to try today, words children often say next, longer ways to say a word back, unusual words, a guess-the-word game, and a picture to share.
 
 It won't add the same word twice, and every change can be undone.
 
@@ -18,4 +18,7 @@ The page picks the first of these that is set up:
 
 As a Claude artifact it uses the artifact's own database instead.
 
-There is no build step. Serve the folder with any web server. "Typical" is the median from Wordbank's US English parent checklists, which start at 16 months.
+There is no build step. Serve the folder with any web server. 
+## Where the comparisons come from
+
+`typical.json` is worked out from [Wordbank](https://wordbank.stanford.edu) (Frank et al., Stanford; American English parent checklists, CC BY). The percentiles are smoothed curves over 3,023 records of girls aged 11 to 30 months. The share of children saying each word is a smoothed curve per word, both sexes. The checklists hold a fixed set of words and this list counts any word, so read the percentile as a guide, not a test.

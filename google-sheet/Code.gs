@@ -1,7 +1,8 @@
 /**
  * First words: makes this Google Sheet the family's shared album.
  *
- * "Words" tab:    Word | How it sounds | Type | Since   (only Word is needed)
+ * "Words" tab:    Word | How it sounds | How well | Since   (only Word is needed)
+ *                 How well is Uses, Repeats, Understands or Working on. Blank counts as Uses.
  * "Settings" tab: Name, Age counted from, PIN           (label in A, value in B)
  *
  * The website reads the words. Adding, changing or removing one needs the PIN,
@@ -36,6 +37,7 @@ function doPost(e) {
       return json_({ error: 'gone' });
     } else if (ask.op === 'edit') {
       sheet.getRange(at.row, 1, 1, 3).setValues([[text_(w), text_(h), text_(t)]]);
+      if (/^\d{4}-\d\d-\d\d$/.test(ask.said || '') && ask.said <= today_()) sheet.getRange(at.row, 4).setValue(date_(ask.said));
     } else if (ask.op === 'remove') {
       sheet.deleteRow(at.row);
     } else {

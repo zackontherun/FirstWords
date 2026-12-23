@@ -245,9 +245,11 @@ const RANK=Object.keys(STAGE),stageOf=t=>/^\s*(repeat|cop)/i.test(t)?'copies':/^
 /* "Waves" or "shakes head" under How she says it means a gesture, unless someone has said she speaks the word too. */
 const GEST=/^\s*(shakes|waves|nods|points|claps|signs|blows|raises|reaches|gestures?)\b/i;
 const tidy=x=>x.s==='says'&&!x.spoken&&GEST.test(x.h||'')?{...x,s:'gesture'}:x;
-/* Dates of the stages a word has already been through: {gesture:{d:'2026-08-31',h:'waves'}}. In the sheet that reads "Gesture 2026-08-31 waves". */
+/* Dates of the stages a word has already been through: {gesture:{d:'2026-08-31',h:'waves'}}. In the sheet they sit
+   at the end of the Memory column, as [Earlier: Gesture 2026-08-31 waves; Repeats 2026-10-02], and never show as part of the memory. */
 const pack=p=>RANK.filter(k=>p?.[k]).map(k=>`${STAGE[k][0]} ${p[k].d}${p[k].h?' '+p[k].h.replace(/;/g,','):''}`).join('; ');
 const unpack=t=>{const o={};for(const c of String(t||'').split(';')){const m=/^\s*(\D+?)\s+(\d{4}-\d\d-\d\d)\s*(.*?)\s*$/.exec(c),k=m&&stageOf(m[1]);if(m&&k!=='says')o[k]={d:m[2],h:m[3]}}return o};
+const TAIL=/\s*\[Earlier: ([^\]]*)\]\s*$/,tail=p=>{const t=pack(p).replace(/[\[\]]/g,'');return t?`[Earlier: ${t}]`:''};
 /* A word that moves up keeps the date it reached the old stage. One that moves down was marked wrongly, so it goes back to the date it had there. */
 function moved(x,s,d){const a=RANK.indexOf(x.s),b=RANK.indexOf(s),past={...x.past};
   if(a===b)return{s,said:d||x.said,past,h:x.h||'',spoken:!!x.spoken};
@@ -310,10 +312,10 @@ const fromBrowser=async()=>{const K='first-words-v1';let d={},base={},subs=[];
   return{shared:false,memo:()=>true,past:()=>true,sub(c,cb){subs.push([c,cb]);cb(rows(c),false)},
     async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');if(base[c]?.[i])(d[c]??={})[i]=null;else delete d[c]?.[i];save()}}};
 /* A Google Sheet as the shared album (google-sheet/Code.gs). It checks the PIN itself on every change.
-   Column C of the sheet holds how well a word is known; the script passes it through as t. Column E is the memory, m. Changes show at once,
+   Column C of the sheet holds how well a word is known; the script passes it through as t. Column E is the memory, m, with any earlier stages after it. Changes show at once,
    wait in line, and are sent one at a time. */
 const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,todo=[],line=Promise.resolve(),pin='',alias={},ok=false;
-  const rows=(a,c)=>c==='words'?todo.reduce((w,f)=>f(w),a.words).map(({t,p,...x})=>({...x,s:stageOf(t),past:unpack(p),spoken:/spoken/i.test(t),t:names(x).map(k=>groupOf.get(k)).find(Boolean)||'Thing',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
+  const rows=(a,c)=>c==='words'?todo.reduce((w,f)=>f(w),a.words).map(({t,m='',...x})=>({...x,m:m.replace(TAIL,''),s:stageOf(t),past:unpack(TAIL.exec(m)?.[1]),spoken:/spoken/i.test(t),t:names(x).map(k=>groupOf.get(k)).find(Boolean)||'Thing',approx:false,added:`${x.said}#${String(x.n).padStart(6,'0')}`})):
     [{id:'child',name:a.name||'Your child',born:a.born,start:okDate(since)?since:a.words.reduce((m,x)=>x.said&&x.said<m?x.said:m,today())},...(a.pinSet?[{id:'lock',h:'sheet',salt:'sheet'}]:[])];
   const push=cached=>subs.forEach(([c,cb])=>cb(rows(now,c),cached));
   const take=a=>{now=a;ok=true;try{localStorage.setItem(K,JSON.stringify(a))}catch{}};
@@ -326,13 +328,13 @@ const fromSheet=(url,since)=>{const K='first-words-sheet';let subs=[],now=null,t
   const real=id=>{while(alias[id]&&alias[id]!==id)id=alias[id];return id};
   return{shared:true,remote:true,
     memo:()=>!!now?.memo,                        // only once the sheet's script knows about memories
-    past:()=>!!now?.past,
+    past:()=>!!now?.memo,
     refresh:()=>pull().catch(()=>{}),
     sub(c,cb,bad){subs.push([c,cb]);if(now)cb(rows(now,c),true);if(subs.length===2){pull().catch(()=>subs.length&&bad());setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})})}},
     async check(p){await ask({op:'check',pin:p});pin=p},
-    async set(path,v){const id=real(path.split('/')[1]),nid=idOf(v.w),t=STAGE[v.s][0]+(v.s==='says'&&v.spoken?', spoken':''),said=okDate(v.said)?v.said:today(),p=now?.past?{p:pack(v.past)}:{};
-      if(!rows(now,'words').some(x=>x.id===id))return void await change(w=>w.some(x=>x.id===nid)?w:[...w,{id:nid,w:v.w,h:v.h,m:v.m||'',t,said,...p,n:1e5+w.length}],()=>({op:'add',w:v.w,h:v.h,m:v.m||'',t,said,...p}));
-      await change(w=>w.map(x=>x.id===id?{...x,id:nid,w:v.w,h:v.h,m:v.m||'',t,said,...p}:x),()=>({op:'edit',id,w:v.w,h:v.h,m:v.m||'',t,said,...p}));delete alias[nid];if(nid!==id)alias[id]=nid},
+    async set(path,v){const id=real(path.split('/')[1]),nid=idOf(v.w),t=STAGE[v.s][0]+(v.s==='says'&&v.spoken?', spoken':''),said=okDate(v.said)?v.said:today(),e=now?.memo?tail(v.past):'',m=[(v.m||'').slice(0,e?499-e.length:500).trim(),e].filter(Boolean).join('\n');
+      if(!rows(now,'words').some(x=>x.id===id))return void await change(w=>w.some(x=>x.id===nid)?w:[...w,{id:nid,w:v.w,h:v.h,m,t,said,n:1e5+w.length}],()=>({op:'add',w:v.w,h:v.h,m,t,said}));
+      await change(w=>w.map(x=>x.id===id?{...x,id:nid,w:v.w,h:v.h,m,t,said}:x),()=>({op:'edit',id,w:v.w,h:v.h,m,t,said}));delete alias[nid];if(nid!==id)alias[id]=nid},
     async del(path){const id=real(path.split('/')[1]);await change(w=>w.filter(x=>x.id!==id),()=>({op:'remove',id}))}}};
 const queue={};
 const run=(path,job)=>queue[path]=(queue[path]||Promise.resolve()).catch(()=>{}).then(async()=>{
@@ -615,7 +617,7 @@ $('wd').addEventListener('click',e=>{if(e.target===$('wd'))$('wd').close()});
 
 function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
   $('edh').textContent=show(x);$('when').hidden=store.memo();$('when').textContent=heard(x)?`${DID[x.s]}: ${heard(x)}`:'';
-  $('e-dl').hidden=$('e-ml').hidden=!store.memo();$('e-dt').textContent=DID[x.s];$('e-d').max=today();$('e-d').value=v?.d??(okDate(x.said)?x.said:'');$('e-m').value=v?.m??x.m??'';$('e-mn').textContent=store.remote?'Anyone with the link can read this.':'';
+  $('e-dl').hidden=$('e-ml').hidden=!store.memo();$('e-dt').textContent=DID[x.s];$('e-d').max=today();$('e-d').value=v?.d??(okDate(x.said)?x.said:'');$('e-m').value=v?.m??x.m??'';$('e-m').maxLength=store.remote?360:500;$('e-mn').textContent=store.remote?'Anyone with the link can read this.':'';
   const hl=()=>{$('e-hl').textContent=$('ef').elements.s.value==='gesture'?`What ${kid?.name||'your child'} does`:`How ${kid?.name||'your child'} says it`};$('ef').onchange=e=>{hl();if(e.target.name!=='s')return;const y=moved(x,e.target.value);$('e-dt').textContent=DID[y.s];if(!dt)$('e-d').value=okDate(y.said)?y.said:'';if($('e-h').value===fill)$('e-h').value=fill=y.h};let dt=false,fill=v?.h??x.h??'';$('e-d').oninput=()=>{dt=true};$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;hl();
   $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,textarea,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
 $('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;

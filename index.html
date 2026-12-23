@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First words</title>
+<meta name="claude:search" content="A family log of a toddler's first words. People type a word the child said and it is saved with the date, a type and a Mandarin translation. Three views: a colourful wall of words, a list of words to try next with tips, and a growth chart. Also called a baby vocabulary tracker or speech milestone tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Board-book look: sunflower header, a child talking, and a wall of flat colour blocks. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#191420);--ink:light-dark(#241a10,#f7f0e4);--soft:light-dark(#6a5c4c,#b9aebf);--line:light-dark(#e4dccf,#3a3145);
+--sun:light-dark(#ffcf33,#33265c);--head:light-dark(#241a10,#ffd75a);--card:light-dark(#fff,#241d2e);--go:light-dark(#2447d8,#a9b9ff);--goink:light-dark(#fff,#141026);--bad:light-dark(#b3261e,#ff9d94);
+--disp:Grandstander,"Trebuchet MS",sans-serif;--body:"Nunito Sans",system-ui,"PingFang SC","Noto Sans SC",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}h1,h2,h3{font-family:var(--disp);line-height:1.08;text-wrap:balance}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:8px 16px;background:none}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.go{background:var(--go);color:var(--goink);font-weight:700}.go:disabled{opacity:.45;cursor:default}
+.ln{border:2px solid var(--line);font-weight:600}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);padding-block:20px 24px}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end}
+.who svg{width:clamp(88px,17vw,148px);display:block}
+h1{color:var(--head);font-weight:800;font-size:clamp(32px,6.4vw,52px)}
+#sub{margin-top:6px;font-weight:600}
+.bub{position:relative;background:var(--card);border-radius:22px;padding:14px;margin-top:18px;max-width:760px}
+.bub::before{content:"";position:absolute;left:44px;top:-15px;border:solid transparent;border-width:0 6px 16px 22px;border-bottom-color:var(--card)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#q{font-family:var(--disp);font-weight:600;font-size:20px;border-color:transparent;background:light-dark(#f6f1e8,#322a3e)}
+#qx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#hint{margin:8px 4px 0;font-size:15px}#hint button{min-height:44px;padding:4px 6px;text-decoration:underline;font-weight:700}
+#note{margin-top:14px;font-weight:600;max-width:70ch}
+@media(max-width:480px){#qx{grid-template-columns:1fr 1fr}#qx label:last-child{grid-column:1/-1}}
+</style>
+<header><div class="in">
+  <div class="who">
+    <svg viewBox="0 -28 150 168" aria-hidden="true">
+      <path d="M20 140c4-24 24-34 55-34s51 10 55 34z" fill="#e8483b"/><path d="M75 106c31 0 51 10 55 34H88c4-14 0-26-13-34z" fill="#c93a2f"/>
+      <circle cx="17" cy="72" r="13" fill="#e9b088"/><circle cx="133" cy="72" r="13" fill="#dda077"/>
+      <circle cx="75" cy="66" r="58" fill="#f7c9a3"/><path d="M75 8a58 58 0 0 1 0 116c26-14 40-34 40-60S101 20 75 8z" fill="#efb98f"/>
+      <path d="M18 58C20 24 44 4 76 5c32 1 55 22 56 53-10-4-17-12-21-23-10 12-30 17-47 12 2-4 3-7 3-11-12 4-19 18-49 22z" fill="#2d1c14"/>
+      <path d="M74 2C60-4 54-16 62-24c4 5 8 6 11 5 1-5 5-8 10-9 0 5 1 8 4 10 4 1 8-1 11-5 5 10-3 21-17 25z" fill="#2d1c14"/><rect x="66" y="-4" width="19" height="11" rx="5" fill="#e8483b"/>
+      <circle cx="52" cy="70" r="6" fill="#2d1c14"/><circle cx="97" cy="70" r="6" fill="#2d1c14"/><circle cx="54" cy="68" r="2" fill="#fff"/><circle cx="99" cy="68" r="2" fill="#fff"/>
+      <circle cx="37" cy="87" r="9" fill="#f29a86" opacity=".75"/><circle cx="112" cy="87" r="9" fill="#e88a76" opacity=".75"/>
+      <path d="M58 86h33c1 17-7 25-17 25S57 103 58 86z" fill="#7c2018"/><path d="M66 106c5-6 13-6 18 0-5 6-13 6-18 0z" fill="#f0766b"/><path d="M69 86h12v5H69z" fill="#fff"/>
+    </svg>
+    <div><h1 id="h">First words</h1><p id="sub">Opening the list…</p></div>
+  </div>
+  <form class="bub" id="f" autocomplete="off" hidden>
+    <div class="row"><input id="q" aria-label="Add or find a word" placeholder="Add or find a word" maxlength="60" enterkeyhint="done"><button class="go" id="add" disabled>Add</button></div>
+    <div id="qx" hidden>
+      <label>Type<select id="qt"></select></label>
+      <label>Status<select id="qs"></select></label>
+      <label>Sounds like (optional)<input id="qh" maxlength="60" placeholder="e.g. wawa"></label>
+    </div>
+    <p id="hint" aria-live="polite" hidden></p>
+  </form>
+  <p id="note" role="status" hidden></p>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .in{display:flex;gap:4px}
+nav a{flex:0 1 auto;padding:12px 14px 9px;min-height:48px;color:var(--soft);text-decoration:none;font:600 18px/1.4 var(--disp);border-bottom:4px solid transparent;white-space:nowrap}
+nav a[aria-current]{color:var(--ink);border-color:var(--go)}
+main{padding-block:24px 110px}
+#wall{columns:290px;column-gap:14px}
+.blk{break-inside:avoid;margin-bottom:14px;border-radius:18px;padding:14px 10px 10px;background:var(--c)}
+.blk h2{font-size:16px;font-weight:600;padding-inline:8px;display:flex;justify-content:space-between}
+.blk div{display:flex;flex-wrap:wrap;align-items:flex-start}
+.blk button{font:800 clamp(22px,3vw,27px)/1.1 var(--disp);padding:8px;text-align:left;border-radius:10px}
+.blk button:hover{background:light-dark(#ffffff80,#ffffff1c)}
+.blk small{display:block;font:600 14px/1.3 var(--body);opacity:.8}
+.new small::after{content:"new";margin-left:6px;padding:0 6px;border-radius:6px;background:var(--ink);color:var(--bg)}
+.empty{max-width:46ch;font-size:18px}
+</style>
+<nav><div class="in"><a href="#says" id="t-says">Says</a><a href="#next" id="t-next">Try next</a><a href="#growth" id="t-growth">Growth</a></div></nav>
+<main class="in">
+<section id="v-says"><div id="wall"></div></section>
+
+<style>
+.nx h2{font-size:24px;margin:28px 0 4px}.nx h2:first-child{margin-top:0}
+.nx li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+.nx .w{font:800 21px/1.2 var(--disp);padding:4px 0;min-height:36px;text-align:left}
+.nx .w span{font:600 15px var(--body);color:var(--soft);margin-left:6px}
+.up{border-color:var(--go);color:var(--go);font-weight:700}
+.nx p{color:var(--soft);max-width:62ch}
+</style>
+<section id="v-next" class="nx" hidden></section>
+
+<style>
+#v-growth h2{font-size:clamp(24px,3.6vw,34px);max-width:26ch}
+#v-growth h3{font-size:22px;margin-bottom:12px}
+#ch{width:100%;height:clamp(260px,42vw,380px);display:block;margin-top:14px}#ch text{font:600 14px var(--body);fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.src{font-size:14px;color:var(--soft);max-width:72ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px;margin-top:36px}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr) 1.8em;gap:10px;align-items:center;padding:4px 0;line-height:1.2}
+.bar i{display:block;height:20px;border-radius:0 6px 6px 0;background:var(--c);filter:saturate(1.25)}.bar b{text-align:right}
+.lst li{list-style:none;padding:9px 0;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.lst b{font-family:var(--disp)}.lst span{color:var(--soft);font-size:15px;text-align:right}
+.ar{display:block;width:100%;text-align:left;padding:10px 0;border-radius:0;border-bottom:2px solid var(--line)}
+.ar b{font-family:var(--disp);font-size:18px}.ar em{font-style:normal;font-weight:700;float:right;padding:1px 10px;border-radius:8px;background:var(--c)}.ar span{display:block;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+</style>
+<section id="v-growth" hidden>
+  <h2 id="gt"></h2>
+  <svg id="ch" role="img" aria-labelledby="gt"></svg>
+  <p class="src" id="gs"></p>
+  <div class="two">
+    <div><h3>Words by type</h3><div id="bars"></div></div>
+    <div><h3>Latest words</h3><ul class="lst" id="late"></ul></div>
+    <div><h3>Development notes</h3><div id="areas"></div></div>
+  </div>
+  <div class="act"><button class="ln" id="csv">Download as CSV</button><button class="ln" id="kid">Child's details</button></div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:22px;padding:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#120c18a6}
+dialog h2{font-size:26px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g .f{grid-column:1/-1}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px}.ck input{width:22px;min-height:22px;flex:none;accent-color:var(--go)}
+.ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ft .sp{margin-left:auto;color:var(--bad)}
+textarea{min-height:72px;resize:vertical}
+#toast{position:fixed;z-index:9;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:4px;padding:4px 8px 4px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600}
+#toast button{text-decoration:underline;font-weight:700;padding:8px 10px;flex:none}
+</style>
+<dialog id="ed" aria-labelledby="edh"><form id="ef" method="dialog">
+  <h2 id="edh">Edit word</h2>
+  <div class="g">
+    <label class="f">Word<input id="e-w" required maxlength="60"></label>
+    <label>Status<select id="e-s"></select></label>
+    <label>Type<select id="e-t"></select></label>
+    <label>Sounds like<input id="e-h" maxlength="60"></label>
+    <label>Mandarin<input id="e-m" maxlength="60"></label>
+    <label id="e-dl">First said<input id="e-d" type="date"></label>
+    <label class="ck" id="e-bl"><input id="e-b" type="checkbox">Exact day not known</label>
+    <label class="f">Tip<textarea id="e-p" maxlength="300"></textarea></label>
+    <label class="f">Note<input id="e-n" maxlength="200"></label>
+  </div>
+  <div class="ft"><button class="go" value="save">Save</button><button class="ln" type="button" data-x>Cancel</button><button class="sp" type="button" id="del">Delete</button></div>
+</form></dialog>
+<dialog id="ad" aria-labelledby="adh"><form id="af" method="dialog">
+  <h2 id="adh"></h2>
+  <div class="g"><label class="f">Status<select id="a-s"></select></label><label class="f">What you've seen<textarea id="a-n" maxlength="300"></textarea></label></div>
+  <div class="ft"><button class="go" value="save">Save</button><button class="ln" type="button" data-x>Cancel</button></div>
+</form></dialog>
+<dialog id="kd" aria-labelledby="kdh"><form id="kf" method="dialog">
+  <h2 id="kdh">Child's details</h2>
+  <div class="g"><label>Name to show<input id="k-n" required maxlength="40"></label><label>Birth date<input id="k-b" type="date" required></label></div>
+  <div class="ft"><button class="go" value="save">Save</button><button class="ln" type="button" data-x>Cancel</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Reference data ---------- */
+const TYPES={People:['#ffc2d4','#6b2b43'],Animals:['#bfe6a8','#2f5524'],Food:['#ffcf9e','#6b4116'],Things:['#b5dcff','#1f4a70'],Actions:['#ffb5a6','#74312a'],
+Social:['#ffe48a','#5e4c0d'],Sounds:['#d9c8ff','#48347d'],Body:['#f7d3bd','#64402e'],Feelings:['#f5b8ee','#63305f'],'Questions & places':['#a9e6dc','#1d5850'],Phrases:['#dcd6cc','#4a4350']};
+const colour=t=>{const c=TYPES[t]||TYPES.Things;return `--c:light-dark(${c[0]},${c[1]})`};
+const STATUS={says:'Says',copies:'Copies',gesture:'Gesture',understands:'Understands',working:'Working on'};
+const LEVEL={'Ahead':['#bfe6a8','#2f5524'],'On track':['#b5dcff','#1f4a70'],'Watch':['#ffcf9e','#6b4116'],'Not yet logged':['#e6e0d6','#4a4350']};
+const AREAS={language:'Language',social:'Social',movement:'Movement',problem:'Problem-solving'};
+const TIPS={People:'Name them every time they come into the room, then pause.',Animals:'Point it out in a book or on a walk, say it, then wait.',Food:'Hold it up, name it, and wait a beat before handing it over.',
+Things:'Name it each time you pick it up, then pause for a try.',Actions:'Say it as you do it together.',Social:'Use it at the same moment every day so it becomes a routine.',Sounds:'Make the sound, then stop and leave a gap to fill.',
+Body:'Touch it, name it, then ask "where is it?"',Feelings:'Name the feeling as it happens.','Questions & places':'Play hide and find, and say it each time.',Phrases:'Say the pair when it fits what is happening. No need to ask for a repeat.'};
+/* Median words said at each age in months: Wordbank, US English parent checklists. */
+const MEDIAN=[[16,35],[17,53],[18,76],[19,105],[20,139],[21,178],[22,223],[23,270],[24,316]];
+/* Common first words: "names|Mandarin", used to suggest a type and a translation. */
+const DICT={
+People:'mama,mummy,mommy,mum|妈妈 māma;papa,daddy,dada,dad|爸爸 bàba;grandma,nana,ah ma,popo,por por,nainai|奶奶 nǎinai;grandpa,yeye,ah gong,gong gong,kong kong|爷爷 yéye;aunty,auntie,yaya|阿姨 āyí;uncle|叔叔 shūshu;baby|宝宝 bǎobao;jiejie|姐姐 jiějie;gege,korkor|哥哥 gēge;meimei|妹妹 mèimei;didi|弟弟 dìdi;friend|朋友 péngyou;teacher|老师 lǎoshī',
+Animals:'dog,doggy,doggie,puppy|狗 gǒu;cat,kitty|猫 māo;bird|鸟 niǎo;fish|鱼 yú;cow|牛 niú;duck|鸭子 yāzi;pig|猪 zhū;horse|马 mǎ;sheep|羊 yáng;chicken,hen|鸡 jī;rabbit,bunny|兔子 tùzi;bear,teddy|熊 xióng;lion|狮子 shīzi;tiger|老虎 lǎohǔ;elephant|大象 dàxiàng;monkey|猴子 hóuzi;frog|青蛙 qīngwā;owl|猫头鹰 māotóuyīng;crow|乌鸦 wūyā;butterfly|蝴蝶 húdié;bee|蜜蜂 mìfēng;ant|蚂蚁 mǎyǐ;mouse|老鼠 lǎoshǔ;snake|蛇 shé;turtle,tortoise|乌龟 wūguī;giraffe|长颈鹿 chángjǐnglù;otter|水獭 shuǐtǎ;bug,insect|虫子 chóngzi',
+Food:'milk|牛奶 niúnǎi;water|水 shuǐ;banana|香蕉 xiāngjiāo;apple|苹果 píngguǒ;orange|橙子 chéngzi;grape|葡萄 pútao;strawberry|草莓 cǎoméi;mango|芒果 mángguǒ;bread|面包 miànbāo;rice|饭 fàn;noodle|面 miàn;egg|鸡蛋 jīdàn;cheese|奶酪 nǎilào;biscuit,cookie,cracker|饼干 bǐnggān;porridge|粥 zhōu;cereal|麦片 màipiàn;yoghurt,yogurt|酸奶 suānnǎi;juice|果汁 guǒzhī;carrot|胡萝卜 húluóbo;potato|土豆 tǔdòu;cake|蛋糕 dàngāo;ice cream|冰淇淋 bīngqílín;meat|肉 ròu;snack|零食 língshí',
+Things:'ball|球 qiú;book|书 shū;car|车 chē;bus|巴士 bāshì;train|火车 huǒchē;mrt|地铁 dìtiě;plane,aeroplane,airplane|飞机 fēijī;bike,bicycle|脚踏车 jiǎotàchē;lorry,truck|卡车 kǎchē;boat,ship|船 chuán;shoe|鞋 xié;sock|袜子 wàzi;hat,cap|帽子 màozi;bag|包 bāo;cup|杯子 bēizi;bottle|奶瓶 nǎipíng;spoon|汤匙 tāngchí;bowl|碗 wǎn;chair|椅子 yǐzi;table|桌子 zhuōzi;bed,cot|床 chuáng;door|门 mén;light|灯 dēng;fan|风扇 fēngshàn;lift|电梯 diàntī;key|钥匙 yàoshi;phone|电话 diànhuà;toy|玩具 wánjù;block|积木 jīmù;doll|娃娃 wáwa;bubble|泡泡 pàopao;balloon|气球 qìqiú;rain|雨 yǔ;sun|太阳 tàiyáng;moon|月亮 yuèliang;star|星星 xīngxing;tree|树 shù;flower|花 huā;diaper,nappy|尿布 niàobù;towel|毛巾 máojīn;blanket|被子 bèizi;pillow|枕头 zhěntou;slide|滑梯 huátī;swing|秋千 qiūqiān;clothes,shirt|衣服 yīfu',
+Actions:'eat|吃 chī;drink|喝 hē;go|走 zǒu;come|来 lái;run|跑 pǎo;walk|走路 zǒulù;jump|跳 tiào;play|玩 wán;sit|坐 zuò;stand|站 zhàn;sleep|睡觉 shuìjiào;open|开 kāi;close|关 guān;up,carry|抱抱 bàobao;more|还要 hái yào;done,finish,finished|好了 hǎo le;all gone|没有了 méiyǒu le;give|给 gěi;wash|洗 xǐ;bath|洗澡 xǐzǎo;dance|跳舞 tiàowǔ;sing|唱歌 chànggē;read|看书 kàn shū;kick|踢 tī;throw|丢 diū;catch|接 jiē;push|推 tuī;pull|拉 lā;stop|停 tíng;work|上班 shàngbān;cough|咳嗽 késou;look,see|看 kàn;help|帮忙 bāngmáng;cry|哭 kū;hug|抱 bào;kiss|亲亲 qīnqin;want|要 yào;clap|拍手 pāishǒu;climb|爬 pá',
+Social:'hi,hello|你好 nǐ hǎo;bye,bye bye|拜拜 bàibai;no|不要 bú yào;yes|好 hǎo;please|请 qǐng;thank you,thanks,ta|谢谢 xièxie;sorry|对不起 duìbuqǐ;uh oh|哎呀 āiyā;wow|哇 wā;night night,good night|晚安 wǎn\'ān;good morning,morning|早安 zǎo\'ān;no more|没有了 méiyǒu le;gentle|轻轻 qīngqīng;peekaboo,boo|;sayang|;muack,muah|;ok,okay|;cheers|干杯 gānbēi',
+Sounds:'woof,woof woof|汪汪 wāngwāng;meow|喵 miāo;moo|哞 mōu;quack|嘎嘎 gāgā;baa|咩 miē;vroom,beep,beep beep|嘟嘟 dūdū;yum,yum yum|好吃 hǎochī;choo choo|;roar|;oink|;neigh|;tick tock|滴答 dīdā;shh|嘘 xū;nom nom|',
+Body:'eye|眼睛 yǎnjing;ear|耳朵 ěrduo;nose|鼻子 bízi;mouth|嘴巴 zuǐba;teeth,tooth|牙齿 yáchǐ;hair|头发 tóufa;head|头 tóu;hand|手 shǒu;finger|手指 shǒuzhǐ;feet,foot|脚 jiǎo;leg|腿 tuǐ;toe|脚趾 jiǎozhǐ;tummy,belly,stomach|肚子 dùzi;belly button|肚脐 dùqí;knee|膝盖 xīgài;face|脸 liǎn;tongue|舌头 shétou;neck|脖子 bózi;bum,backside|屁股 pìgu',
+Feelings:'scared|怕 pà;happy|开心 kāixīn;sad|难过 nánguò;angry|生气 shēngqì;tired|累 lèi;hungry|饿 è;hot|热 rè;cold|冷 lěng;pain,ouch|痛 tòng;wet|湿 shī;dirty|脏 zāng;yucky|;nice|',
+'Questions & places':'where|哪里 nǎlǐ;there|那里 nàlǐ;here|这里 zhèlǐ;out|出去 chūqù;outside|外面 wàimiàn;in,inside|里面 lǐmiàn;down|下 xià;what|什么 shénme;who|谁 shéi;that|那个 nàge;this|这个 zhège;on|;off|;home|家 jiā;park|公园 gōngyuán;school|学校 xuéxiào'};
+
+/* ---------- Words and dates ---------- */
+const key=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const stem=k=>k.length>3&&/[^s]s$/.test(k)?k.slice(0,-1):k;
+const names=x=>[...new Set([x.w,...x.w.replace(/\(.*?\)/g,'').split('/')].map(key).filter(Boolean).map(stem))];
+const look=new Map();
+for(const t in DICT)for(const e of DICT[t].split(';')){const [n,m]=e.split('|');for(const a of n.split(','))look.set(stem(key(a)),{t,m})}
+const guess=w=>look.get(stem(key(w)))||{t:/\S\s+\S/.test(w.trim())?'Phrases':'Things',m:'',unsure:!/\S\s+\S/.test(w.trim())};
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const today=()=>iso(new Date());
+const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+const dayNo=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const shift=(s,n)=>new Date((dayNo(s)+n)*864e5).toISOString().slice(0,10);
+const nice=s=>okDate(s)?new Date(dayNo(s)*864e5).toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'';
+const age=(born,on)=>(dayNo(on)-dayNo(born))/30.4375;
+const wholeMonths=(born,on)=>{const [a,b,c]=born.split('-').map(Number),[y,m,d]=on.split('-').map(Number);return (y-a)*12+m-b-(d<c?1:0)};
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+
+/* ---------- State ---------- */
+let words=[],kid=null,areas={},store=null,ro=false,me=null,userApi=null,people={},ready={},editing=null,areaId=null,undoFn=null,toastT=0;
+const counted=x=>x.s==='says'&&x.t!=='Phrases';
+const start=()=>okDate(kid?.start)?kid.start:today();
+const saidOn=x=>okDate(x.said)?x.said:start();
+const countAt=d=>words.filter(x=>counted(x)&&saidOn(x)<=d).length;
+const find=w=>{const k=stem(key(w));return k?words.find(x=>names(x).includes(k)):null};
+const bySound=w=>{const k=key(w);return k?words.find(x=>x.h&&key(x.h)===k):null};
+const newId=w=>{const base=[...key(w)].map(c=>/[a-z0-9]/.test(c)?c:'u'+c.codePointAt(0).toString(16)).join('').slice(0,80)||'word';
+  let id=base,n=2;while(words.some(x=>x.id===id))id=base+'-'+n++;return id};
+
+/* ---------- Storage: shared database inside Claude, this browser anywhere else ---------- */
+const fromDb=db=>({shared:true,
+  sub(c,cb,bad){db.collection(c).onSnapshot(s=>cb(s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id})),s.metadata?.fromCache),bad)},
+  set:(p,v)=>db.doc(p).set(v),del:p=>db.doc(p).delete()});
+const fromBrowser=()=>{const K='first-words-v1';let d={},subs=[];
+  const read=()=>{try{d=JSON.parse(localStorage.getItem(K))||{}}catch{}};
+  const list=c=>Object.entries(d[c]||{}).map(([id,v])=>({...v,id}));
+  const push=()=>subs.forEach(([c,cb])=>cb(list(c),false));
+  const save=()=>{localStorage.setItem(K,JSON.stringify(d));push()};
+  read();addEventListener('storage',e=>{if(e.key===K){read();push()}});
+  return{shared:false,sub(c,cb){subs.push([c,cb]);cb(list(c),false)},
+    async set(p,v){const [c,i]=p.split('/');(d[c]??={})[i]=v;save()},async del(p){const [c,i]=p.split('/');delete d[c]?.[i];save()}}};
+const queue={};
+const run=(path,job)=>{const next=(queue[path]||Promise.resolve()).catch(()=>{}).then(async()=>{
+    try{return await job()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*900));return job()}});
+  queue[path]=next;return next};
+const strip=({id,...v})=>v;
+const put=(c,x)=>run(`${c}/${x.id}`,()=>store.set(`${c}/${x.id}`,strip(x)));
+const drop=(c,id)=>run(`${c}/${id}`,()=>store.del(`${c}/${id}`));
+const failed=e=>{
+  if(e?.code==='invalid_argument'){ro=true;draw();toast('Not saved. You can look at this list but not change it.');return}
+  toast(e?.code==='quota_exceeded'?'Not saved. The list is full.':'Not saved. Check your connection and try again.')};
+
+/* ---------- Messages ---------- */
+function toast(msg,undo,edit){clearTimeout(toastT);undoFn=undo||null;const t=$('toast');
+  t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo>Undo</button>':''}${edit?`<button data-open="${esc(edit)}">Edit</button>`:''}`;
+  t.hidden=false;toastT=setTimeout(()=>{t.hidden=true;undoFn=null},undo?9000:6000)}
+function note(m){$('note').textContent=m||'';$('note').hidden=!m}
+
+/* ---------- Actions ---------- */
+async function save(x,before,msg){
+  try{await put('words',x);toast(msg,()=>(before?put('words',before):drop('words',x.id)).then(()=>toast('Undone'),failed),x.id);return true}
+  catch(e){failed(e);return false}}
+function promote(x){return save({...x,s:'says',said:today(),approx:false,who:me||x.who||''},x,`${short(x)} moved to Says`)}
+const short=x=>x.w.split('/')[0].trim();
+async function submit(){
+  const w=$('q').value.trim().replace(/\s+/g,' ');if(!key(w)||!store||ro)return;
+  const hit=find(w);
+  if(hit&&hit.s==='says'){openWord(hit.id);return}
+  const keep={q:w,t:$('qt').value,s:$('qs').value,h:$('qh').value};
+  clearAdd();
+  let ok;
+  if(hit)ok=await promote(hit);
+  else{const s=keep.s,x={id:newId(w),w:w[0].toUpperCase()+w.slice(1),s,h:keep.h.trim(),t:keep.t,m:guess(w).m||'',tip:'',note:'',said:s==='says'?today():'',approx:false,added:new Date().toISOString(),who:me||''};
+    ok=await save(x,null,`Added ${x.w}`)}
+  if(!ok&&!$('q').value&&!ro){$('q').value=keep.q;typed();$('qt').value=keep.t;$('qs').value=keep.s;$('qh').value=keep.h}
+}
+function clearAdd(){$('q').value='';$('qh').value='';$('qs').value='says';typed()}
+let typedKey='';
+function typed(){
+  const w=$('q').value.trim(),k=key(w),hit=find(w),snd=!hit&&bySound(w),g=guess(w);
+  if(k!==typedKey){typedKey=k;$('qt').value=g.t}
+  $('add').disabled=!k;$('qx').hidden=!k||!!hit;
+  $('add').textContent=!hit?'Add':hit.s==='says'?'Open':'Says it now';
+  let h='';
+  if(hit)h=hit.s==='says'?`${esc(short(hit))} is already on the wall${hit.said?`, first said ${hit.approx?'by ':''}${nice(hit.said)}`:''}.`:`${esc(short(hit))} is on the list as "${STATUS[hit.s]}".`;
+  else if(snd)h=`"${esc(w)}" is how ${esc(kid?.name||'your child')} says ${esc(short(snd))}. <button type="button" data-open="${esc(snd.id)}">Open ${esc(short(snd))}</button>`;
+  $('hint').innerHTML=h;$('hint').hidden=!h;
+  wall();
+}
+
+/* ---------- Drawing ---------- */
+function draw(){
+  const name=kid?.name||'Your child',n=words.filter(counted).length,ph=words.filter(x=>x.s==='says'&&x.t==='Phrases').length,loaded=ready.words&&ready.settings;
+  $('f').hidden=!loaded||ro;$('kid').hidden=ro;
+  if(!loaded)return;
+  $('h').textContent=words.length?`${name} says ${plural(n,'word')}`:kid?`${name}'s first words`:'First words';
+  const T=today(),bits=[];
+  if(kid&&okDate(kid.born))bits.push(`${plural(wholeMonths(kid.born,T),'month')} old`);
+  if(ph)bits.push(plural(ph,'phrase'));
+  const since=shift(T,-14)>=start()?shift(T,-14):start(),more=n-countAt(since);
+  if(more>0)bits.push(since===start()?`${more} more since ${nice(since)}`:`${more} more in the last 14 days`);
+  $('sub').textContent=bits.join(', ')||'Type the first word below.';
+  if(!kid){$('sub').textContent='Add a name and birth date to start.'}
+  note(ro?'You can look at this list but not change it. Ask the person who shared it to invite you as an Editor.':store.shared?'':'Saved in this browser only. Open it as a Claude artifact to share one list with family.');
+  const nx=words.filter(x=>x.s!=='says').length;
+  $('t-next').textContent=nx?`Try next ${nx}`:'Try next';
+  wall();next();growth();
+}
+function wall(){
+  const q=key($('q').value),el=$('wall');if(!ready.words)return;
+  const all=words.filter(x=>x.s==='says'),hits=all.filter(x=>!q||key(x.w).includes(q)||key(x.h).includes(q)||(x.m||'').includes($('q').value.trim())),show=q&&hits.length?hits:all,cut=shift(today(),-7);
+  el.innerHTML=all.length?Object.keys(TYPES).map(t=>{const l=show.filter(x=>(TYPES[x.t]?x.t:'Things')===t).sort((a,b)=>a.w.localeCompare(b.w));
+    return l.length?`<div class="blk" style="${colour(t)}"><h2>${esc(t)}<span>${l.length}</span></h2><div>${l.map(x=>{const fresh=x.said>cut&&!x.approx;
+      return `<button data-open="${esc(x.id)}"${fresh?' class="new"':''}>${esc(short(x))}${x.h&&key(x.h)!==key(short(x))||fresh?`<small>${key(x.h)!==key(short(x))?esc(x.h):''}</small>`:''}</button>`}).join('')}</div></div>`:''}).join('')
+    :`<p class="empty">${kid?`No words yet. When ${esc(kid.name)} says something, type it above.`:'The words will fill this page as you add them.'}</p>`;
+}
+function next(){
+  const g=[['understands','Understands, not saying yet'],['copy','Copies or gestures'],['working','Working on']],
+    of=k=>words.filter(x=>k==='copy'?x.s==='copies'||x.s==='gesture':x.s===k).sort((a,b)=>a.w.localeCompare(b.w));
+  $('v-next').innerHTML=g.map(([k,h])=>{const l=of(k);return l.length?`<h2>${h}</h2><ul>${l.map(x=>`<li><button class="w" data-open="${esc(x.id)}">${esc(x.w)}${x.m?`<span lang="zh">${esc(x.m)}</span>`:''}</button>${ro?'<i></i>':`<button class="ln up" data-up="${esc(x.id)}" aria-label="${esc(short(x))}: says it now">Says it now</button>`}<p>${k==='copy'&&x.h&&key(x.h)!==key(x.w)?`${esc(x.h[0].toUpperCase()+x.h.slice(1))}. `:''}${esc(x.tip||TIPS[x.t]||'')}</p></li>`).join('')}</ul>`:''}).join('')
+    ||'<p class="empty">Nothing here yet. Add a word and set its status to Understands or Working on.</p>';
+}
+const medianAt=a=>{for(let i=1;i<MEDIAN.length;i++){const [x0,y0]=MEDIAN[i-1],[x1,y1]=MEDIAN[i];if(a>=x0&&a<=x1)return y0+(y1-y0)*(a-x0)/(x1-x0)}return null};
+const medianAge=n=>{for(let i=1;i<MEDIAN.length;i++){const [x0,y0]=MEDIAN[i-1],[x1,y1]=MEDIAN[i];if(n>=y0&&n<=y1)return x0+(x1-x0)*(n-y0)/(y1-y0)}return null};
+function growth(){
+  const T=today(),n=words.filter(counted).length,born=okDate(kid?.born)?kid.born:null,a=born?age(born,T):null;
+  let t=plural(n,'word');
+  if(a!==null){t+=` at ${a.toFixed(1)} months.`;const m=medianAt(a),e=medianAge(n);
+    if(m!==null)t+=` The median at this age is about ${Math.round(m)}.`;else if(a<16&&e)t+=` The median child gets there at about ${e.toFixed(1)} months.`}
+  $('gt').textContent=t;
+  $('gs').textContent=`Counted from ${nice(start())}, when this list began. The median comes from Wordbank's US English parent checklists, which start at 16 months. Those checklists prompt parents with hundreds of words, so a home list like this may run lower.`;
+  const by=Object.keys(TYPES).map(k=>[k,words.filter(x=>x.s==='says'&&(TYPES[x.t]?x.t:'Things')===k).length]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),top=by[0]?.[1]||1;
+  $('bars').innerHTML=by.map(([k,c])=>`<div class="bar" style="${colour(k)}"><span>${esc(k)}</span><i style="width:${c/top*100}%"></i><b>${c}</b></div>`).join('')||'<p>No words yet.</p>';
+  const late=words.filter(x=>x.s==='says'&&okDate(x.said)).sort((p,q)=>q.said.localeCompare(p.said)||(q.added||'').localeCompare(p.added||'')).slice(0,8);
+  $('late').innerHTML=late.map(x=>{const w=people[x.who]?.name;return `<li><b>${esc(short(x))}</b><span>${x.approx?'by ':''}${nice(x.said)}${w?`, ${esc(w)}`:''}</span></li>`}).join('')||'<li>No dated words yet.</li>';
+  $('areas').innerHTML=Object.entries(AREAS).map(([id,l])=>{const r=areas[id]||{},s=LEVEL[r.s]?r.s:'Not yet logged',c=LEVEL[s];
+    return `<button class="ar" data-area="${id}" ${ro?'disabled':''}><em style="--c:light-dark(${c[0]},${c[1]})">${s}</em><b>${l}</b><span>${esc(r.n||'Tap to add what you have seen.')}</span></button>`}).join('');
+  chart();
+}
+function chart(){
+  const s=$('ch'),W=s.clientWidth,H=s.clientHeight;if(!W||!H||!okDate(kid?.born)){s.innerHTML='';return}
+  const T=today(),st=start()<T?start():T,born=kid.born,a=age(born,T),n=countAt(T);
+  const x0=Math.min(12,Math.floor(age(born,st))),x1=Math.max(18,Math.min(Math.ceil(a)+3,a>24?Math.ceil(a)+1:24)),med=MEDIAN.filter(m=>m[0]<=x1);
+  const max=Math.max(n,med.at(-1)?.[1]||0,10),step=[5,10,20,25,50,100,200,500].find(v=>max/v<=5)||1000,y1=Math.ceil(max*1.08/step)*step;
+  const L=40,R=W-14,B=H-30,X=v=>L+(R-L)*(v-x0)/(x1-x0),Y=v=>B-(B-16)*v/y1;
+  let o='';for(let v=0;v<=y1;v+=step)o+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${v?1:2}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  const every=Math.ceil((x1-x0)/Math.max(3,Math.floor((R-L)/64)));for(let m=x0;m<=x1;m+=every)o+=`<text x="${X(m)}" y="${B+22}" text-anchor="${X(m)>R-10?'end':'middle'}">${m===x0?m+' mo':m}</text>`;
+  if(med.length>1){o+=`<path d="${med.map((m,i)=>`${i?'L':'M'}${X(m[0])} ${Y(m[1])}`).join('')}" fill="none" stroke="var(--soft)" stroke-width="3" stroke-linejoin="round"/>`;
+    const e=med.at(-1);o+=`<text x="${X(e[0])-10}" y="${Y(e[1])-8}" text-anchor="end">Median child</text>`}
+  const days=[st,...new Set(words.filter(counted).map(saidOn).filter(d=>d>st&&d<=T))].sort();
+  let d='',last=0;days.forEach((q,i)=>{const px=X(age(born,q)),c=countAt(q);d+=i?`H${px}V${Y(c)}`:`M${px} ${Y(c)}`;last=c});d+=`H${X(a)}`;
+  const ex=X(a),ey=Y(last),lab=`${kid.name}: ${last}`,left=ex>W*.6;
+  o+=`<path d="${d}" fill="none" stroke="var(--go)" stroke-width="4" stroke-linejoin="round"/><circle cx="${ex}" cy="${ey}" r="7" fill="var(--go)"/><text x="${ex+(left?-14:0)}" y="${ey-15}" text-anchor="${left?'end':'middle'}" style="fill:var(--ink);font:800 18px var(--disp)">${esc(lab)}</text>`;
+  s.innerHTML=o;
+}
+function route(){const v=['says','next','growth'].includes(location.hash.slice(1))?location.hash.slice(1):'says';
+  for(const k of ['says','next','growth']){$('v-'+k).hidden=k!==v;k===v?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}
+  if(v==='growth')chart()}
+
+/* ---------- Dialogs ---------- */
+function openWord(id,vals){const x=words.find(y=>y.id===id);if(!x)return;editing=id;const v=vals||x;
+  $('edh').textContent=ro?short(x):'Edit word';$('e-w').value=v.w;$('e-s').value=v.s;$('e-t').value=TYPES[v.t]?v.t:'Things';$('e-h').value=v.h||'';$('e-m').value=v.m||'';$('e-d').value=v.said||'';$('e-d').max=today();$('e-b').checked=!!v.approx;$('e-p').value=v.tip||'';$('e-n').value=v.note||'';
+  for(const e of $('ef').querySelectorAll('input,select,textarea,.go,.sp'))e.disabled=ro;
+  $('e-w').setCustomValidity('');dates();if(!$('ed').open)$('ed').showModal()}
+function dates(){const s=$('e-s').value==='says';$('e-dl').hidden=!s;$('e-bl').hidden=!s}
+const formWord=()=>({w:$('e-w').value.trim().replace(/\s+/g,' '),s:$('e-s').value,t:$('e-t').value,h:$('e-h').value.trim(),m:$('e-m').value.trim(),said:$('e-d').value,approx:$('e-b').checked,tip:$('e-p').value.trim(),note:$('e-n').value.trim()});
+function openArea(id,v){areaId=id;$('adh').textContent=AREAS[id];const r=v||areas[id]||{};$('a-s').value=LEVEL[r.s]?r.s:'Not yet logged';$('a-n').value=r.n||'';if(!$('ad').open)$('ad').showModal()}
+function openKid(v){$('k-n').value=v?.name??kid?.name??'';$('k-b').value=v?.born??kid?.born??'';$('k-b').max=today();if(!$('kd').open)$('kd').showModal()}
+
+/* ---------- Events ---------- */
+const opts=a=>a.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+$('qt').innerHTML=$('e-t').innerHTML=opts(Object.keys(TYPES).map(t=>[t,t]));
+$('qs').innerHTML=$('e-s').innerHTML=opts(Object.entries(STATUS));$('a-s').innerHTML=opts(Object.keys(LEVEL).map(l=>[l,l]));
+$('f').addEventListener('submit',e=>{e.preventDefault();submit()});
+$('q').addEventListener('input',typed);
+addEventListener('hashchange',()=>{route();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if('undo' in b.dataset){const f=undoFn;$('toast').hidden=true;undoFn=null;f?.();return}
+  if(b.dataset.open){$('toast').hidden=true;openWord(b.dataset.open);return}
+  if(b.dataset.up){const x=words.find(y=>y.id===b.dataset.up);if(x){b.disabled=true;promote(x).then(ok=>{if(!ok)b.disabled=false})}return}
+  if(b.dataset.area){openArea(b.dataset.area);return}
+  if('x' in b.dataset)b.closest('dialog').close('')});
+$('e-s').addEventListener('change',()=>{dates();if($('e-s').value==='says'&&!$('e-d').value)$('e-d').value=today()});
+$('e-w').addEventListener('input',()=>$('e-w').setCustomValidity(''));
+$('ef').addEventListener('submit',e=>{const v=formWord(),x=words.find(y=>y.id===editing);
+  if(ro||!x)return;
+  if(!key(v.w)){e.preventDefault();$('e-w').setCustomValidity('Type a word.');$('e-w').reportValidity();return}
+  const own=names({w:v.w}),clash=words.find(y=>y.id!==editing&&names(y).some(k=>own.includes(k)));
+  if(clash){e.preventDefault();$('e-w').setCustomValidity(`${short(clash)} is already on the list.`);$('e-w').reportValidity();return}
+  if(v.s==='says'&&!v.said)v.said=today();
+  if(v.s==='says'&&v.said>today())v.said=today();
+  save({...x,...v,who:x.s!=='says'&&v.s==='says'?me||x.who||'':x.who||''},x,`Saved ${v.w.split('/')[0].trim()}`)});
+$('del').addEventListener('click',async()=>{const x=words.find(y=>y.id===editing);$('ed').close('');if(!x||ro)return;
+  try{await drop('words',x.id);toast(`Deleted ${short(x)}`,()=>put('words',x).then(()=>toast('Undone'),failed))}catch(e){failed(e)}});
+$('af').addEventListener('submit',()=>{const id=areaId;put('areas',{id,s:$('a-s').value,n:$('a-n').value.trim()}).then(()=>toast(`Saved ${AREAS[id]}`),failed)});
+$('kid').addEventListener('click',()=>openKid());
+$('kf').addEventListener('submit',e=>{const n=$('k-n').value.trim(),b=$('k-b').value;if(!n||!okDate(b)||b>today()){e.preventDefault();return}
+  put('settings',{...(kid||{}),id:'child',name:n,born:b,start:okDate(kid?.start)?kid.start:today()}).then(()=>toast('Saved'),failed)});
+$('csv').addEventListener('click',async()=>{
+  const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const data='\ufeff'+[['Word','Status','Sounds like','First said','Exact day known','Type','Mandarin','Tip','Note'],...[...words].sort((a,b)=>a.w.localeCompare(b.w)).map(x=>[x.w,STATUS[x.s]||x.s,x.h,x.said,x.said?(x.approx?'No':'Yes'):'',x.t,x.m,x.tip,x.note])].map(r=>r.map(c).join(',')).join('\r\n'),filename=`first-words-${today()}.csv`;
+  if(store?.shared){const d=await window.claude.use('downloads').catch(()=>null);if(!d){toast('Downloads are not available in this view.');return}
+    d.save({filename,data}).then(()=>toast('Saved to your downloads'),e=>{if(e?.code!=='declined')toast('Could not save the file here. Try a browser on a computer.')});return}
+  const u=URL.createObjectURL(new Blob([data],{type:'text/csv'})),l=Object.assign(document.createElement('a'),{href:u,download:filename});l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)});
+const ro1=new ResizeObserver(()=>chart());ro1.observe($('ch'));
+
+/* ---------- Start ---------- */
+async function boot(back){
+  route();
+  const slow=setTimeout(()=>{if(!store||!ready.words)$('sub').textContent='Still connecting. Check your internet connection.'},10000);
+  if(window.claude?.use){
+    const db=await window.claude.use('db').catch(()=>null);
+    if(!db){clearTimeout(slow);$('sub').textContent='The list is not available in this view. Sign in to Claude and open it again.';return}
+    store=fromDb(db);
+    window.claude.use('user').then(async u=>{if(!u)return;userApi=u;me=await u.id().catch(()=>null);
+      if(await u.can?.('data.write').catch(()=>null)===false){ro=true;draw()}who()}).catch(()=>{});
+  }else store=fromBrowser();
+  let restored=false;
+  const got=(c,cached)=>{if(!cached){ready[c]=true}else if(c==='words'&&words.length||c==='settings'&&kid)ready[c]=true;
+    if(ready.words&&ready.settings){clearTimeout(slow);draw();
+      if(!restored){restored=true;if(back?.q&&!ro){$('q').value=back.q;typed();if(back.t)$('qt').value=back.t;if(back.s)$('qs').value=back.s;$('qh').value=back.h||''}
+        if(back?.d&&!ro){const d=back.d;d.k==='w'?openWord(d.id,d.v):d.k==='a'?openArea(d.id,d.v):openKid(d.v)}
+        else if(!kid&&!cached&&!ro)openKid()}}};
+  const bad=()=>{clearTimeout(slow);$('sub').textContent='Lost the connection to the list. Close this page and open it again.';$('f').hidden=true};
+  store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;got('settings',c)},bad);
+  store.sub('areas',l=>{areas=Object.fromEntries(l.map(x=>[x.id,x]));if(ready.words)draw()},()=>{});
+  store.sub('words',(l,c)=>{words=l.filter(x=>typeof x.w==='string'&&x.w);got('words',c);if($('q').value)typed();who()},bad);
+}
+async function who(){if(!userApi?.profiles)return;const ids=[...new Set(words.map(x=>x.who).filter(i=>i&&!(i in people)))];if(!ids.length)return;
+  ids.forEach(i=>people[i]={});try{Object.assign(people,await userApi.profiles(ids))}catch{}growth()}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({q:$('q').value,t:$('qt').value,s:$('qs').value,h:$('qh').value,
+  d:$('ed').open?{k:'w',id:editing,v:formWord()}:$('ad').open?{k:'a',id:areaId,v:{s:$('a-s').value,n:$('a-n').value}}:$('kd').open?{k:'k',v:{name:$('k-n').value,born:$('k-b').value}}:null}));
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

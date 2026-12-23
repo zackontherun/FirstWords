@@ -54,7 +54,7 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 .qw{position:relative}#qx{position:absolute;right:2px;top:2px;width:44px;padding:0;font:600 26px/1 var(--disp);color:var(--soft)}#q{padding-right:48px}
 #hits{display:flex;flex-wrap:wrap;gap:8px;max-height:158px;overflow:auto;padding:2px}#hits p{flex:1 0 100%;font-weight:600;padding-inline:2px}
 #hits button{padding:5px 13px;font:800 18px/1.15 var(--disp);border-radius:13px}#hits small{display:block;font:600 14px/1.2 "Nunito Sans",sans-serif}
-#ad{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ad p,#ad [data-asnew]{grid-column:1/-1}#ad p{font-weight:600;padding-inline:4px}#ad button{padding:8px 5px}
+#ad{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ad p,#ad [data-asnew],#ad [data-add=gesture]{grid-column:1/-1}#ad p{font-weight:600;padding-inline:4px}#ad button{padding:8px 5px}
 #q{font:600 21px var(--disp);border-color:transparent;background:light-dark(#f6f1e8,#322a3e)}
 #ms{max-width:420px;margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 #ms p{font-weight:600;font-size:15px;line-height:1.3}
@@ -87,7 +87,7 @@ h1{color:var(--head);font-size:clamp(27px,7.3vw,54px)}
 <div id="bar"><div class="in">
   <form class="bub" id="f" role="search" autocomplete="off" hidden><div class="qw"><input id="q" aria-label="Find or add a word" placeholder="Find or add a word" maxlength="40" enterkeyhint="search" autocapitalize="none"><button type="button" id="qx" aria-label="Clear" hidden>×</button></div>
     <div id="hits" role="group" aria-label="Words already in the album" hidden></div>
-    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><button type="button" class="go" data-add="says">Uses it</button><button type="button" class="go" data-add="copies">Repeats it</button><button type="button" class="go" data-add="understands">Understands it</button><button type="button" class="go" data-add="working">Working on it</button><button type="button" class="ln" data-asnew hidden></button></div></form>
+    <div id="ad" role="group" aria-labelledby="adl" hidden><p id="adl"></p><button type="button" class="go" data-add="says">Uses it</button><button type="button" class="go" data-add="copies">Repeats it</button><button type="button" class="go" data-add="understands">Understands it</button><button type="button" class="go" data-add="working">Working on it</button><button type="button" class="go" data-add="gesture">Shows it with a gesture</button><button type="button" class="ln" data-asnew hidden></button></div></form>
 </div>
 <nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Changes are locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
 </div>
@@ -328,8 +328,8 @@ function nag(){const n=stuck.length;tell(`${n>1?`${n} changes aren't`:`${stuck[0
   ['Discard',()=>{const l=stuck;stuck=[];quiet();for(const j of l)j.letGo?.()}]]);clearTimeout(sayT)}
 addEventListener('beforeunload',e=>{if(stuck.length)e.preventDefault()});
 let acts=[];
-function tell(msg,undoing,ask,more){clearTimeout(sayT);undo=undoing||null;acts=more||[];const t=$('toast');
-  t.innerHTML=`<div><span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}${acts.map(([l],i)=>`<button type="button" data-act="${i}">${esc(l)}</button>`).join('')}</div>${ask?`<form data-ask="${esc(ask)}" autocomplete="off"><input aria-label="How does ${esc(Kid())} say it?" placeholder="How does ${esc(Kid())} say it?" maxlength="40" enterkeyhint="done"><button>Save</button></form>`:''}`;
+function tell(msg,undoing,ask,more){clearTimeout(sayT);undo=undoing||null;acts=more||[];const t=$('toast'),q=esc(all.find(x=>x.id===ask)?.s==='gesture'?`What does ${Kid()} do? Like “waves”`:`How does ${Kid()} say it?`);
+  t.innerHTML=`<div><span>${esc(msg)}</span>${undoing?'<button type="button" data-undo>Undo</button>':''}${acts.map(([l],i)=>`<button type="button" data-act="${i}">${esc(l)}</button>`).join('')}</div>${ask?`<form data-ask="${esc(ask)}" autocomplete="off"><input aria-label="${q}" placeholder="${q}" maxlength="40" enterkeyhint="done"><button>Save</button></form>`:''}`;
   t.hidden=true;void t.offsetWidth;t.hidden=false;sayT=setTimeout(quiet,undoing?20000:9000)}
 function quiet(){clearTimeout(sayT);sayT=0;undo=null;acts=[];if(stuck.length){nag();return}$('toast').hidden=true;$('toast').textContent=''}
 /* Save one word, or many. Whatever fails can be tried again, and Undo puts everything back as it was. */
@@ -425,7 +425,7 @@ async function commit(w,to){
   const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:to,spoken:to==='says'&&GEST.test(hit?.h||''),said:today(),approx:false,added:new Date().toISOString()};
   if(key($('q').value)===key(w)){$('q').value='';typing();$('q').blur()}fresh=id;if(only&&only!==to)only='';if(store.remote)tell('Saving…');
   return save(x,()=>{const n=new Set([...says().map(y=>y.id),...(to==='says'?[id]:[])]).size,big=to==='says'&&STEPS.includes(n);
-    tell(big?`${show(x)} makes ${n} words!`:to==='says'?`${show(x)}! ${Kid()} uses ${n} word${n===1?'':'s'}.`:`Added. ${Kid()} ${STAGE[to][3]} ${show(x)}.`,()=>hit?undoTo(hit)():erase(x,undone),(to==='says'||to==='copies')&&!x.h?id:'',big?[['Share',()=>share(n)]]:to!=='working'&&store.memo()?[['Add a memory',()=>{quiet();peel(id);$('e-m').focus()}]]:null);party(big)})
+    tell(big?`${show(x)} makes ${n} words!`:to==='says'?`${show(x)}! ${Kid()} uses ${n} word${n===1?'':'s'}.`:`Added. ${Kid()} ${STAGE[to][3]} ${show(x)}.`,()=>hit?undoTo(hit)():erase(x,undone),(to==='says'||to==='copies'||to==='gesture')&&!x.h?id:'',big?[['Share',()=>share(n)]]:to!=='working'&&store.memo()?[['Add a memory',()=>{quiet();peel(id);$('e-m').focus()}]]:null);party(big)})
 }
 /* ---------- Sorting many at once: tap the ones that are only repeated ---------- */
 async function sorted(){const l=[...sorting].flatMap(([id,s])=>{const x=all.find(y=>y.id===id);return x&&x.s!==s?[{from:x,to:{...x,s}}]:[]});sorting=null;wall();$('v-words').scrollIntoView({block:'start'});
@@ -568,7 +568,7 @@ function heard(x){if(!okDate(x.said))return'';const mo=okDate(kid?.born)?months(
   const on=x.said<start()&&ends?`about ${new Date(day(x.said)*864e5).toLocaleDateString('en-SG',{month:'long',year:'numeric',timeZone:'UTC'})}`:nice(x.said);return old?`${old}, ${on}`:on[0].toUpperCase()+on.slice(1)}
 let seen=null;
 function view(id){const x=all.find(y=>y.id===id);if(!x)return;seen=id;const h=sounds(x),g=GEST.test(x.h||'');
-  $('w-t').style.setProperty('--c',INK[hash(x.id)%8]);$('wdh').textContent=show(x);$('w-h').textContent=h?g?`${Kid()} ${h}`:`${Kid()} says “${h}”`:'';$('w-h').hidden=!h;
+  $('w-t').style.setProperty('--c',INK[hash(x.id)%8]);$('wdh').textContent=show(x);$('w-h').textContent=h?g?`${Kid()} ${h}`:x.s==='gesture'?h[0].toUpperCase()+h.slice(1):`${Kid()} says “${h}”`:'';$('w-h').hidden=!h;
   $('w-d').innerHTML=[['How well',STAGE[x.s][1]],[DID[x.s],heard(x)],...(x.w!==show(x)?[['Also',x.w]]:[])].filter(r=>r[1]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
   $('w-m').textContent=x.m||'';$('w-m').hidden=!x.m;$('w-a').hidden=ro||!!x.m||!store.memo();$('w-e').hidden=ro;$('w-e').className=$('w-a').hidden?'go':'ln';if(!$('wd').open)$('wd').showModal()}
 $('w-x').addEventListener('click',()=>$('wd').close());
@@ -579,7 +579,7 @@ $('wd').addEventListener('click',e=>{if(e.target===$('wd'))$('wd').close()});
 function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
   $('edh').textContent=show(x);$('when').hidden=store.memo();$('when').textContent=heard(x)?`${DID[x.s]}: ${heard(x)}`:'';
   $('e-dl').hidden=$('e-ml').hidden=!store.memo();$('e-dt').textContent=DID[x.s];$('e-d').max=today();$('e-d').value=v?.d??(okDate(x.said)?x.said:'');$('e-m').value=v?.m??x.m??'';$('e-mn').textContent=store.remote?'Anyone with the link can read this.':'';
-  $('e-hl').textContent=`How ${kid?.name||'your child'} says it`;$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;
+  const hl=()=>{$('e-hl').textContent=$('ef').elements.s.value==='gesture'?`What ${kid?.name||'your child'} does`:`How ${kid?.name||'your child'} says it`};$('ef').onchange=hl;$('e-kl').textContent=`How well does ${kid?.name||'your child'} know it?`;$('ef').elements.s.value=v?.s??x.s;hl();
   $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,textarea,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
 $('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;
   const own=names({w}),clash=all.find(y=>y.id!==editing&&names(y).some(k=>own.includes(k)));

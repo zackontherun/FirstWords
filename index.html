@@ -71,6 +71,8 @@ h1{color:var(--head);font-size:clamp(34px,7.4vw,58px)}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line)}
 nav .in{display:flex;gap:6px}
 nav a{padding:12px 14px 9px;min-height:50px;color:var(--soft);text-decoration:none;font:600 20px/1.4 var(--disp);border-bottom:4px solid transparent}
+#lk{margin-left:auto;align-self:center;width:48px;padding:0;display:grid;place-items:center}
+#lk svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#lk rect{fill:light-dark(#ffcf33,#6a5410)}
 nav a[aria-current]{color:var(--ink);border-color:var(--go)}
 main{padding-block:26px 90px}
 #wall{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
@@ -81,7 +83,7 @@ main{padding-block:26px 90px}
 .jig{animation:jig .5s 2}@keyframes jig{25%{transform:rotate(-9deg) scale(1.15)}75%{transform:rotate(9deg) scale(1.15)}}
 .big{font:600 20px/1.4 var(--disp);max-width:26em}
 </style>
-<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a></div></nav>
+<nav><div class="in"><a href="#words" id="t-words">Words</a><a href="#stats" id="t-stats">Fun stats</a><button id="lk" aria-label="Locked. Enter the PIN" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="lkp" d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="11" rx="3"/></svg></button></div></nav>
 <main class="in">
 <section id="v-words"><div id="wall"></div></section>
 
@@ -109,6 +111,8 @@ dialog{border:0;border-radius:24px;padding:22px;width:min(420px,calc(100vw - 24p
 dialog::backdrop{background:#120c18a6}
 dialog h2{font-size:30px}dialog form{display:grid;gap:14px}
 .ft{display:flex;gap:10px;flex-wrap:wrap}.ft .rm{margin-left:auto;color:light-dark(#b3261e,#ff9d94);font-weight:600}
+.pin{font:800 34px/1 var(--disp);letter-spacing:.4em;text-align:center;-webkit-text-security:disc;padding-left:calc(14px + .4em)}
+#p-m{font-weight:600;min-height:26px}
 #when{color:var(--soft)}
 .cf{position:fixed;z-index:9;width:12px;height:12px;border-radius:3px;pointer-events:none}
 </style>
@@ -117,6 +121,17 @@ dialog h2{font-size:30px}dialog form{display:grid;gap:14px}
   <label>Word<input id="e-w" maxlength="40" required></label>
   <label><span id="e-hl">How it sounds</span><input id="e-h" maxlength="40" placeholder="Optional"></label>
   <div class="ft"><button class="go">Save</button><button type="button" class="ln" id="e-x">Cancel</button><button type="button" class="rm" id="e-r">Remove</button></div>
+</form></dialog>
+<dialog id="pd" aria-labelledby="pdh"><form id="pf" method="dialog" autocomplete="off">
+  <h2 id="pdh"></h2>
+  <label><span id="p-1l">4 digits</span><input class="pin" id="p-1" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-1p-ignore></label>
+  <label id="p-2l">Same again<input class="pin" id="p-2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" data-1p-ignore></label>
+  <p id="p-m" role="status"></p>
+  <div class="ft"><button class="go" id="p-go"></button><button type="button" class="ln" id="p-x">Cancel</button></div>
+</form></dialog>
+<dialog id="ld" aria-labelledby="ldh"><form method="dialog">
+  <h2 id="ldh">Words can be changed</h2><p>Lock it so the PIN is needed again.</p>
+  <div class="ft"><button type="button" class="go" id="l-lock">Lock</button><button type="button" class="ln" id="l-new">New PIN</button><button class="ln">Cancel</button></div>
 </form></dialog>
 <dialog id="kd" aria-labelledby="kdh"><form id="kf" method="dialog">
   <h2 id="kdh">Whose words are these?</h2>
@@ -163,6 +178,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const list=a=>a.length<2?a.join(''):`${a.slice(0,-1).join(', ')} and ${a.at(-1)}`;
 
 let all=[],kid=null,store=null,ro=false,ready={},editing=null,undo=null,sayT=0,fresh='',quiz=null,quizOpen=false,mix='';
+let lock=null,sure=false,key4='',pend=null,making=false,misses=0,waitTill=0;
 const says=()=>all.filter(x=>x.s==='says').sort((a,b)=>(b.added||'').localeCompare(a.added||'')||a.w.localeCompare(b.w));
 const find=w=>{const k=stem(key(w));return k?all.find(x=>names(x).includes(k)):null};
 const start=()=>okDate(kid?.start)?kid.start:today();
@@ -192,13 +208,53 @@ function tell(msg,undoing){clearTimeout(sayT);undo=undoing||null;
 function quiet(){clearTimeout(sayT);sayT=0;undo=null;const n=says().length,s=STEPS.find(v=>v>n);$('say').textContent=n&&s&&!ro?`${s-n} more word${s-n===1?'':'s'} to the next star`:''}
 const undone=()=>tell('Undone.');
 
+/* ---------- PIN: asked once per visit before anything is changed ----------
+   Only a salted hash is stored. This guards against stray taps and casual edits. It is checked in the
+   page, so it does not stop someone who already has permission to write to the album and knows how. */
+const unlocked=()=>!!lock&&key4===lock.h;
+const digest=async(pin,salt)=>{const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(pin),'PBKDF2',false,['deriveBits']);
+  return [...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode(salt),iterations:200000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+function gate(job){if(ro)return;if(unlocked()){job();return}
+  if(!lock&&!sure){tell('Still connecting. Try again in a moment.');return}
+  pend=job;askPin(!lock)}
+function askPin(make){making=make;$('pdh').textContent=make?(lock?'Choose a new PIN':'Choose a PIN'):'Enter the PIN';$('p-1l').textContent=make?"4 digits. You'll need it to add, change or remove words.":'4 digits';
+  $('p-2l').hidden=!make;$('p-go').textContent=make?'Save PIN':'Unlock';$('p-1').value=$('p-2').value='';$('p-m').textContent='';if(!$('pd').open)$('pd').showModal();$('p-1').focus()}
+function passed(msg){$('pd').close();const j=pend;pend=null;padlock();j?j():tell(msg)}
+function padlock(){const u=unlocked();$('lk').hidden=ro||!kid;$('lkp').setAttribute('d',u?'M7 11V7a5 5 0 0 1 9.6-2':'M7 11V7a5 5 0 0 1 10 0v4');$('lk').setAttribute('aria-label',!lock?'Choose a PIN':u?'Unlocked. Lock or change the PIN':'Locked. Enter the PIN')}
+let checking=false;
+async function tryPin(){if(checking)return;const a=$('p-1').value,b=$('p-2').value,no=m=>{$('p-m').textContent=m};
+  if(!/^\d{4}$/.test(a)){no('Type 4 digits.');$('p-1').focus();return}
+  if(!globalThis.crypto?.subtle){no('This browser cannot check a PIN. Try another one.');return}
+  checking=true;
+  try{
+    if(making){if(!b){no('');$('p-2').focus();return}if(a!==b){no("Those don't match. Try again.");$('p-1').value=$('p-2').value='';$('p-1').focus();return}
+      if(lock&&!unlocked()){askPin(false);return}
+      const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(v=>v.toString(16).padStart(2,'0')).join(''),h=await digest(a,salt),was=key4;key4=h;
+      try{await put('settings',{id:'lock',salt,h})}catch(e){key4=was;pend=null;$('pd').close();failed(e);return}
+      lock={id:'lock',salt,h};passed('PIN saved.');return}
+    const left=Math.ceil((waitTill-Date.now())/1000);if(left>0){no(`Too many tries. Wait ${left} seconds.`);return}
+    const h=await digest(a,lock.salt);
+    if(h===lock.h){misses=0;key4=h;passed('Unlocked.')}
+    else{if(++misses%5===0)waitTill=Date.now()+30000;no("That's not the PIN.");$('p-1').value='';$('p-1').focus()}
+  }finally{checking=false}}
+$('pf').addEventListener('submit',e=>{e.preventDefault();tryPin()});
+for(const i of ['p-1','p-2'])$(i).addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');if(v!==e.target.value)e.target.value=v;if(v)$('p-m').textContent='';
+  if(v.length===4){if(making&&i==='p-1')$('p-2').focus();else tryPin()}});
+$('p-x').addEventListener('click',()=>$('pd').close());$('pd').addEventListener('close',()=>{pend=null;$('p-1').value=$('p-2').value=''});
+$('lk').addEventListener('click',()=>{pend=null;if(unlocked())$('ld').showModal();else if(lock||sure)askPin(!lock)});
+$('l-lock').addEventListener('click',()=>{key4='';$('ld').close();padlock();tell('Locked.')});
+$('l-new').addEventListener('click',()=>{$('ld').close();pend=null;askPin(true)});
+
 /* ---------- Collecting ---------- */
-async function add(){
+function add(){
   const w=$('q').value.trim().replace(/\s+/g,' '),hit=find(w);if(!key(w)||!store||ro){$('q').focus();return}
   if(hit?.s==='says'){tell(`${kid?.name||'Your child'} already has ${show(hit)}!`);
     if(location.hash==='#stats'){location.hash='words';route()}
     const el=document.querySelector(`[data-w="${CSS.escape(hit.id)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('jig');void el.offsetWidth;el.classList.add('jig')}
     $('q').select();return}
+  gate(()=>commit(w))}
+async function commit(w){
+  const hit=find(w);if(hit?.s==='says')return;
   const n=says().length+1,big=STEPS.includes(n);let id=hit?.id;
   if(!id){const base=[...key(w)].map(c=>/[a-z0-9]/.test(c)?c:'u'+c.codePointAt(0).toString(16)).join('').slice(0,80);id=base;let i=2;while(all.some(x=>x.id===id))id=base+'-'+i++}
   const x={...(hit||{w:w[0].toUpperCase()+w.slice(1),h:'',t:groupOf.get(stem(key(w)))||'Thing'}),id,s:'says',said:today(),approx:false,added:new Date().toISOString()};
@@ -225,7 +281,7 @@ function draw(){
   $('sub').textContent=bits.join('. ');
   const next=STEPS.find(s=>s>n),prev=[0,...STEPS].filter(s=>s<=n).at(-1);$('ms').hidden=!n||!next;
   if(next){const [a,b,c]=$('ms').children;a.textContent=prev;c.textContent=next;b.firstChild.style.width=(n-prev)/(next-prev)*100+'%';$('ms').setAttribute('aria-label',`${n} words. Next milestone: ${next}.`)}
-  if(!sayT)quiet();wall();stats();
+  padlock();if(!sayT)quiet();wall();stats();
 }
 function wall(){const l=says();
   $('wall').innerHTML=l.length?l.map(x=>{const q=hash(x.id),s=sounds(x);
@@ -272,18 +328,19 @@ function route(){const s=location.hash==='#stats';$('v-words').hidden=s;$('v-sta
 function peel(id,v){const x=all.find(y=>y.id===id);if(!x)return;editing=id;
   $('edh').textContent=show(x);$('when').textContent=okDate(x.said)?`${x.approx?'Collected by':'Collected on'} ${nice(x.said)}`:'';$('e-hl').textContent=`How ${kid?.name||'your child'} says it`;
   $('e-w').value=v?.w??x.w;$('e-h').value=v?.h??x.h??'';for(const e of $('ef').querySelectorAll('input,.go,.rm'))e.disabled=ro;$('e-w').setCustomValidity('');if(!$('ed').open)$('ed').showModal()}
-$('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');if(!x||ro)return;
+$('ef').addEventListener('submit',e=>{const x=all.find(y=>y.id===editing),w=$('e-w').value.trim().replace(/\s+/g,' ');e.preventDefault();if(!x||ro)return;
   const own=names({w}),clash=all.find(y=>y.id!==editing&&y.s==='says'&&names(y).some(k=>own.includes(k)));
-  if(!key(w)||clash){e.preventDefault();$('e-w').setCustomValidity(clash?`${show(clash)} is already in the album.`:'Type a word.');$('e-w').reportValidity();return}
-  put('words',{...x,w,h:$('e-h').value.trim(),t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t}).then(()=>tell(`Saved ${show({w})}.`,()=>put('words',x).then(undone,failed)),failed)});
+  if(!key(w)||clash){$('e-w').setCustomValidity(clash?`${show(clash)} is already in the album.`:'Type a word.');$('e-w').reportValidity();return}
+  const y={...x,w,h:$('e-h').value.trim(),t:key(w)===key(x.w)?x.t:groupOf.get(stem(key(w)))||x.t};
+  gate(()=>{$('ed').close();put('words',y).then(()=>tell(`Saved ${show(y)}.`,()=>put('words',x).then(undone,failed)),failed)})});
 $('e-w').addEventListener('input',()=>$('e-w').setCustomValidity(''));
 $('e-x').addEventListener('click',()=>$('ed').close());
-$('e-r').addEventListener('click',()=>{const x=all.find(y=>y.id===editing);$('ed').close();if(x&&!ro)drop(x.id).then(()=>tell(`Removed ${show(x)}.`,()=>put('words',x).then(undone,failed)),failed)});
+$('e-r').addEventListener('click',()=>{const x=all.find(y=>y.id===editing);if(x)gate(()=>{$('ed').close();drop(x.id).then(()=>tell(`Removed ${show(x)}.`,()=>put('words',x).then(undone,failed)),failed)})});
 $('kf').addEventListener('submit',e=>{const n=$('k-n').value.trim(),b=$('k-b').value;if(!n||!okDate(b)||b>today()){e.preventDefault();return}
   put('settings',{...(kid||{}),id:'child',name:n,born:b,start:okDate(kid?.start)?kid.start:today()}).catch(failed)});
 $('f').addEventListener('submit',e=>{e.preventDefault();add()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,again=s=>{stats();document.querySelector(s)?.focus({preventScroll:true})};
-  if('undo' in d){const f=undo;quiet();f?.()}
+  if('undo' in d){const f=undo;quiet();if(f)gate(f)}
   else if(d.w)peel(d.w);
   else if('flip' in d){quizOpen=!quizOpen;again('[data-flip]')}
   else if('next' in d){newQuiz();again('[data-next]')}
@@ -302,7 +359,7 @@ async function boot(was){
     if(ready.words&&ready.settings){clearTimeout(slow);draw();
       if(!once&&!cached){once=true;if(was?.q&&!ro)$('q').value=was.q;if(was?.e&&!ro)peel(was.e.id,was.e);else if(!kid&&!ro){$('k-b').max=today();$('kd').showModal()}}}};
   const bad=()=>{clearTimeout(slow);$('f').hidden=true;$('sub').textContent='Lost the connection. Close this page and open it again.'};
-  store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;got('settings',c)},bad);
+  store.sub('settings',(l,c)=>{kid=l.find(x=>x.id==='child')||null;lock=l.find(x=>x.id==='lock'&&x.h&&x.salt)||null;if(!c)sure=true;got('settings',c)},bad);
   store.sub('words',(l,c)=>{all=l.filter(x=>typeof x.w==='string'&&x.w);got('words',c)},bad);
 }
 const hot=window.claude?.hot;

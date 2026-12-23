@@ -7,6 +7,8 @@ A sticker album of a toddler's first words. Type a word, tap Add, and it becomes
 
 It won't add the same word twice, and every change can be undone.
 
+A 4-digit PIN is needed once per visit to add, change or remove a word. It is checked in the page and stored as a salted hash, so it stops stray taps and casual edits, not someone determined who can already write to the album.
+
 ## Where the words live
 
 No one's name, birth date or words are in this repository. The app asks for a name and birth date the first time it opens.
